@@ -25,3 +25,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
+
+# Tool zips from scripts/release.py
+dist/

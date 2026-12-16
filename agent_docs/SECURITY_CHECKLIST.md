@@ -12,13 +12,17 @@ The threat surface of this project and how each part is held. Pair with
 
 ## S1. Inputs
 
-- [ ] TODO: every place untrusted input enters (files, network, IPC, CLI args)
-      and how it is validated.
+- [ ] `scripts/release.py` reads only `tools/*/*/tool.toml` and refuses
+      unknown keys, malformed versions and folder names outside the pattern.
+- [ ] Each tool's README names the files it reads and writes. A tool never
+      writes outside the folder the user picked or its host's user folder.
 
 ## S2. Credentials and secrets
 
 - [ ] No secrets in the tree; `.claude/settings.json` denies reading `.env*`.
 - [ ] Tokens used by CI are repo secrets with least privilege.
+- [ ] Shipped files (workflow JSONs, HDAs, `.blend` files) carry no API keys,
+      local paths or user names from the machine they were saved on.
 
 ## S3. Paths and processes
 

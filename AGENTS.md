@@ -1,6 +1,7 @@
 # Bricolage
 
-Tools and workflows for 3D projects
+Small tools and workflows for 3D work, one folder per tool. Each tool is
+released and downloaded on its own.
 
 <!-- Project-owned. Seeded once from sandrogekeler/AllesSandro; rewrite freely.
 The one agent file: Codex reads it directly, CLAUDE.md and GEMINI.md import it.
@@ -12,28 +13,75 @@ not load that directory itself reads `working.md`, `writing.md` and
 `simplicity.md` there before starting.
 
 ## Stack
-- Python 3
-- TODO: frameworks and versions that matter
+
+- Python 3.13 for the repo's own scripts and tests (`scripts/`, `tests/`).
+- Tool code runs on the Python its host ships, which can be older. Check the
+  host's version before using newer syntax.
+- pytest for unit tests, ruff through aislop for lint.
 
 ## Project structure
 
-TODO: what the layout does not show: where each kind of change goes and what
-is generated.
+- `tools/<host>/<tool>/`: one tool. `<host>` is one of `blender`, `comfyui`,
+  `houdini`, `prism`, `standalone`. `<tool>` is lowercase words joined by
+  hyphens. Every tool folder holds:
+  - `tool.toml`: `version` (`MAJOR.MINOR.PATCH`) and `summary` (one line),
+    no other keys.
+  - `README.md`: what the tool does, how to install it, which host versions
+    it was tried in.
+  - `tests/` (optional): unit tests that run without the host. Never zipped.
+  - the tool's files, laid out the way its host loads them (below).
+- `scripts/release.py`: checks every tool, zips one, publishes releases.
+- `tests/`: tests for `scripts/`.
+- `README.md`: the tool index. Every tool folder is linked from it.
+- `agent_docs/`: roadmap, dependencies, health and security checklists.
+
+How each host loads a tool:
+
+- `houdini`: a Houdini package: `<tool>.json`, which the user copies into
+  `$HOUDINI_USER_PREF_DIR/packages`, beside the folders Houdini reads from
+  `HOUDINI_PATH` (`otls/`, `toolbar/`, `scripts/`, `python<X.Y>libs/`).
+  See [packages](https://www.sidefx.com/docs/houdini/ref/plugins.html).
+- `blender`: a Blender extension with a `blender_manifest.toml`
+  ([extensions](https://docs.blender.org/manual/en/latest/advanced/extensions/getting_started.html)).
+- `comfyui`: workflow JSON files. A custom node package gets its own repo:
+  `comfy node publish` packs every git-tracked file of the repo it runs in
+  ([Comfy docs](https://docs.comfy.org/registry/publishing)).
+- `prism`: a Prism plugin: one `<Name>.py` holding class `Prism_<Name>`, or
+  the folder Prism's Create Plugin dialog makes
+  ([Prism docs](https://prism-pipeline.com/docs/latest/development/developingPlugins)).
+- `standalone`: a script that runs outside any host.
 
 ## Architecture rules
 
-TODO: the few rules a change must not break (layering, IPC boundaries, where
-state lives). Short and checkable beats long and aspirational.
+- Every tool is GPL-3.0-or-later. The licence lives only in the root
+  `LICENSE`; a tool folder holds no `LICENSE` of its own.
+- A tool never imports from another tool. Each zip must work alone.
+- Nothing outside `tools/<host>/<tool>/` ships in that tool's zip.
+- HDAs are committed in Houdini's unpacked (expanded) format, so git can diff
+  them ([hotl](https://www.sidefx.com/docs/houdini/ref/utils/hotl.html)).
+- No `eval` or `exec`.
+
+## Releases
+
+A tool's version lives only in its `tool.toml`. Merging a change to main that
+gives a tool a new version releases it: `.github/workflows/tool-release.yml`
+creates the tag `<host>/<tool>-v<version>` and a GitHub release holding
+`<tool>-<version>.zip`, which unpacks to a `<tool>/` folder with the repo's
+`LICENSE` copied in. No tool's release becomes the repo's "latest". Bump the
+version in the pull request that makes the change it ships.
 
 ## Build & dev commands
 
 ```sh
-python3 -m pytest -q
-python3 .claude/suite-check.py   # every health check in .claude/suite.json
+python3 .claude/suite-check.py           # every health check in .claude/suite.json
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -q                     # unit tests for scripts and tools
+python3 scripts/release.py check         # every tool.toml and README link
+python3 scripts/release.py zip houdini/<tool>   # dist/<tool>-<version>.zip
 ```
 
-Run the last one before calling a task done. A check it reports as skipped did
-not pass.
+Run the first one before calling a task done. A check it reports as skipped did
+not pass. CI (`.github/workflows/checks.yml`) runs the tests and the tool check.
 
 ## Task tracking
 Work is tracked in GitHub Issues. Every issue carries a `type:`, an `area:` and

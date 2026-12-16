@@ -15,9 +15,12 @@ the reason, so the same discussion does not happen twice.
 
 ### Python
 
+Development only (`requirements-dev.txt`). Tools ship no dependencies: each
+runs on what its host provides.
+
 | Package | Why |
 |---|---|
-| | |
+| pytest | Runs `tests/` and each tool's `tests/` without the host. |
 
 ## Removed
 

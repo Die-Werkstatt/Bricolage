@@ -5,15 +5,19 @@ file says what is next and why. Unchecked items are not done.
 
 ## Now
 
-- [ ] TODO
+- [ ] First tool in `tools/`, released through `tool-release.yml` to prove the
+      workflow end to end.
 
 ## Next
 
-- [ ] TODO
+- [ ] A check that a Blender tool's `blender_manifest.toml` version matches its
+      `tool.toml`. Blender installs the zip as it is (an extension may sit in
+      one folder inside the archive), but the version is written twice.
+      Arrives with the first Blender tool.
 
 ## Later
 
-- [ ] TODO
+- [ ] A download page on the website that lists each tool's latest release.
 
 ## Ideas
 
