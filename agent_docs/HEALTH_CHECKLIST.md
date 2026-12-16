@@ -23,7 +23,8 @@ issue or PR that taught it.
 
 ## 4. Performant
 
-- [ ] TODO: the budgets that matter here (bundle size, startup, memory).
+- [ ] A tool runs only when the user starts it: nothing runs on import, scene
+      load or every frame.
 
 ## Open backlog
 

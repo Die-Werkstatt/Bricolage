@@ -12,18 +12,22 @@ not load that directory itself reads `working.md`, `writing.md` and
 `simplicity.md` there before starting.
 
 ## Stack
-- Python 3
-- TODO: frameworks and versions that matter
+- Houdini 22, Maya 2027 and Blender 5.3, all on Python 3.13. Each tool runs
+  in its app's own Python.
+- ComfyUI workflows as JSON.
+- pytest for logic that runs without an app.
 
 ## Project structure
 
-TODO: what the layout does not show: where each kind of change goes and what
-is generated.
+- `tools/<app>/<tool or workflow>/`: one folder per tool or workflow, for
+  `houdini`, `maya`, `blender` and `comfyui`. Each holds everything it needs,
+  its install file and its test.
 
 ## Architecture rules
 
-TODO: the few rules a change must not break (layering, IPC boundaries, where
-state lives). Short and checkable beats long and aspirational.
+- Before writing a tool, read `.claude/rules/dcc.md`; before writing a
+  workflow, `.claude/rules/comfyui.md`. They load only when a file under
+  `tools/` is opened, and code sent to an app through an MCP server opens none.
 
 ## Build & dev commands
 

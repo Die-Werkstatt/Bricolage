@@ -2,3 +2,9 @@
 *.png binary
 *.jpg binary
 *.ico binary
+*.hda binary
+*.otl binary
+*.hip binary
+*.hiplc binary
+*.mb binary
+*.blend binary
