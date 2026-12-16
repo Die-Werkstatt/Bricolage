@@ -39,9 +39,13 @@ How each host loads a tool:
 
 - `houdini`: a Houdini package: `<tool>.json`, which the user copies into
   `$HOUDINI_USER_PREF_DIR/packages`, beside the folders Houdini reads from
-  `HOUDINI_PATH`: `toolbar/` (shelf tools), `python<X.Y>libs/` (Python
-  modules), `scripts/`. Solaris and USD tools are Python plus `.usda` files.
-  See [packages](https://www.sidefx.com/docs/houdini/ref/plugins.html).
+  `HOUDINI_PATH`: `toolbar/` (shelf tools) and `scripts/python/` (Python
+  modules; `pythonX.Ylibs/` would need one folder per Python version). Solaris
+  and USD tools are Python plus `.usda` files. Tools target Houdini 22 and 21:
+  Python 3.11 syntax, NumPy 1.26 and 2.3 both. See
+  [packages](https://www.sidefx.com/docs/houdini/ref/plugins.html),
+  [H22](https://www.sidefx.com/docs/houdini/news/22/platforms.html) and
+  [H21](https://www.sidefx.com/docs/houdini/news/21/platforms.html) platforms.
 - `blender`: a Blender extension with a `blender_manifest.toml`
   ([extensions](https://docs.blender.org/manual/en/latest/advanced/extensions/getting_started.html)).
 - `comfyui`: a workflow JSON, or a custom node package the user unzips into
