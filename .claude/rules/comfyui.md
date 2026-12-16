@@ -7,10 +7,13 @@ paths:
 
 ComfyUI makes images from a workflow, a node graph saved as JSON.
 
-- One workflow, one folder: `tools/comfyui/<workflow>/` holds the workflow JSON
-  and a `README.md` listing each model and custom node it needs, with where to
+- One workflow, one folder: `tools/comfyui/<workflow>/` holds
+  `<workflow>.json`, saved from the editor so it opens there again, and a
+  `README.md` listing each model and custom node it needs, with where to
   download it and its licence. Many models are non-commercial, such as
   FLUX.1 [dev]: say so in that list.
+- A script or MCP server queues a workflow through `/prompt`, which takes the
+  API format: add `<workflow>.api.json` from File > Export (API) only then.
 - Models and generated images never go in the repo. Models stay in ComfyUI's
   `models/` folder or one `extra_model_paths.yaml` adds.
 - Seeds in a committed workflow are fixed, never randomised, so a run repeats.

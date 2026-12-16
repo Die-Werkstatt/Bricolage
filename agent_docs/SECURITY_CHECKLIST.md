@@ -12,8 +12,12 @@ The threat surface of this project and how each part is held. Pair with
 
 ## S1. Inputs
 
-- [ ] TODO: every place untrusted input enters (files, network, IPC, CLI args)
-      and how it is validated.
+- [ ] A ComfyUI custom node or workflow from someone else runs Python with the
+      user's rights: installed only with a yes, after naming its repo
+      (`.claude/rules/comfyui.md`).
+- [ ] An HDA or scene from someone else can run Python when loaded: opened
+      only with a yes.
+- [ ] A tool reads only the scene it is run on and paths the user picked.
 
 ## S2. Credentials and secrets
 
