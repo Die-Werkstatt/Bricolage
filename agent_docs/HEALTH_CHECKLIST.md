@@ -23,6 +23,8 @@ issue or PR that taught it.
 
 ## 4. Performant
 
+- [ ] A tool's zip holds only what its host loads: no test data, renders,
+      caches or backup files.
 - [ ] A tool runs only when the user starts it: nothing runs on import, scene
       load or every frame.
 
