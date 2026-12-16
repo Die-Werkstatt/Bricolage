@@ -66,12 +66,14 @@ def test_zip_holds_tool_folder_without_tests(tmp_path):
     (folder / "otls").mkdir()
     (folder / "otls" / "scatter.hda").write_text("asset")
     (folder / "test_scatter_tools.py").write_text("")
-    licence = tmp_path / "LICENSE"
-    licence.write_text("GPL")
-    path = release.make_zip(release.read_tool(folder), tmp_path / "dist", licence)
+    licences = (tmp_path / "LICENSE", tmp_path / "LICENSE-EXCEPTION")
+    for licence in licences:
+        licence.write_text("GPL")
+    path = release.make_zip(release.read_tool(folder), tmp_path / "dist", licences)
     assert path.name == "scatter-tools-1.2.0.zip"
     assert sorted(zipfile.ZipFile(path).namelist()) == [
         "scatter-tools/LICENSE",
+        "scatter-tools/LICENSE-EXCEPTION",
         "scatter-tools/README.md",
         "scatter-tools/otls/scatter.hda",
         "scatter-tools/tool.toml",

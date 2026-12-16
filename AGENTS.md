@@ -60,8 +60,9 @@ A new host gets a line here and its folder name in `HOSTS` in
 - Before writing a tool, read `.claude/rules/dcc.md`; before writing a
   workflow, `.claude/rules/comfyui.md`. They load only when a file under
   `tools/` is opened, and code sent to an app through an MCP server opens none.
-- Every tool is GPL-3.0-or-later. The licence lives only in the root
-  `LICENSE`; a tool folder holds no `LICENSE` of its own.
+- Every tool is GPL-3.0-or-later with the section 7 permission in
+  `LICENSE-EXCEPTION` for proprietary hosts. Both files live only at the
+  root; a tool folder holds no licence file of its own.
 - A tool never imports from another tool. Each zip must work alone.
 - Nothing outside `tools/<host>/<tool>/` ships in that tool's zip.
 - No `eval` or `exec`.
@@ -71,8 +72,8 @@ A new host gets a line here and its folder name in `HOSTS` in
 A tool's version lives only in its `tool.toml`. Merging a change to main that
 gives a tool a new version releases it: `.github/workflows/tool-release.yml`
 creates the tag `<host>/<tool>-v<version>` and a GitHub release holding
-`<tool>-<version>.zip`, which unpacks to a `<tool>/` folder with the repo's
-`LICENSE` copied in. No tool's release becomes the repo's "latest". Bump the
+`<tool>-<version>.zip`, which unpacks to a `<tool>/` folder with both licence
+files copied in. No tool's release becomes the repo's "latest". Bump the
 version in the pull request that makes the change it ships.
 
 ## Build & dev commands

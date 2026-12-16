@@ -16,7 +16,9 @@ None yet.
 ## Licence
 
 Every tool is licensed under the
-[GNU General Public License v3.0 or later](LICENSE).
+[GNU General Public License v3.0 or later](LICENSE), with an
+[added permission](LICENSE-EXCEPTION) to use it with proprietary apps such as
+Houdini, Maya and DaVinci Resolve.
 
 ## Development
 

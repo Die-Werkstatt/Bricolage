@@ -53,7 +53,7 @@ def read_tool(folder):
         raise ValueError(f"{where}: version must be MAJOR.MINOR.PATCH, got {version!r}")
     if not isinstance(summary, str) or not summary.strip() or "\n" in summary:
         raise ValueError(f"{where}: summary must be one non-empty line")
-    if (folder / "LICENSE").exists():
+    if any(folder.glob("LICENSE*")):
         raise ValueError(
             f"{where}: LICENSE belongs at the repo root, the zip copies it in"
         )
@@ -90,8 +90,11 @@ def check(tools=TOOLS, readme=ROOT / "README.md"):
     return problems
 
 
-def make_zip(tool, out=DIST, licence=ROOT / "LICENSE"):
-    """Zip the tool folder as <tool>/..., with the repo's licence, and return the zip's path."""
+LICENCES = (ROOT / "LICENSE", ROOT / "LICENSE-EXCEPTION")
+
+
+def make_zip(tool, out=DIST, licences=LICENCES):
+    """Zip the tool folder as <tool>/..., with the repo's licence files, and return the zip's path."""
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{tool['name']}-{tool['version']}.zip"
     folder = tool["folder"]
@@ -104,7 +107,8 @@ def make_zip(tool, out=DIST, licence=ROOT / "LICENSE"):
                 and not file.name.startswith("test_")
             ):
                 archive.write(file, Path(tool["name"]) / relative)
-        archive.write(licence, Path(tool["name"]) / "LICENSE")
+        for licence in licences:
+            archive.write(licence, Path(tool["name"]) / licence.name)
     return path
 
 
