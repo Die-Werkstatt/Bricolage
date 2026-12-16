@@ -31,7 +31,7 @@ def test_read_tool_builds_tag(tmp_path):
 @pytest.mark.parametrize(
     "where, toml",
     [
-        ("maya/scatter", 'version = "1.0.0"\nsummary = "x"\n'),
+        ("nuke/scatter", 'version = "1.0.0"\nsummary = "x"\n'),
         ("houdini/Scatter", 'version = "1.0.0"\nsummary = "x"\n'),
         ("houdini/scatter", 'version = "1.0"\nsummary = "x"\n'),
         ("houdini/scatter", 'version = "1.0.0"\nsummary = ""\n'),
@@ -65,8 +65,7 @@ def test_zip_holds_tool_folder_without_tests(tmp_path):
     folder = make_tool(tmp_path / "tools")
     (folder / "otls").mkdir()
     (folder / "otls" / "scatter.hda").write_text("asset")
-    (folder / "tests").mkdir()
-    (folder / "tests" / "test_scatter.py").write_text("")
+    (folder / "test_scatter_tools.py").write_text("")
     licence = tmp_path / "LICENSE"
     licence.write_text("GPL")
     path = release.make_zip(release.read_tool(folder), tmp_path / "dist", licence)

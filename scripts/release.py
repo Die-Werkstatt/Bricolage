@@ -20,12 +20,12 @@ import tomllib
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 DIST = ROOT / "dist"
-HOSTS = {"blender", "comfyui", "houdini", "prism", "standalone"}
+HOSTS = {"blender", "comfyui", "houdini", "maya", "prism", "standalone"}
 NAME = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 VERSION = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 KEYS = {"version", "summary"}
 # Kept out of the zip: development files that never reach a user.
-SKIPPED = {"tests", "__pycache__", ".pytest_cache"}
+SKIPPED = {"__pycache__", ".pytest_cache"}
 
 
 def tool_dirs(tools=TOOLS):
@@ -98,7 +98,11 @@ def make_zip(tool, out=DIST, licence=ROOT / "LICENSE"):
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
         for file in sorted(folder.rglob("*")):
             relative = file.relative_to(folder)
-            if file.is_file() and not SKIPPED.intersection(relative.parts):
+            if (
+                file.is_file()
+                and not SKIPPED.intersection(relative.parts)
+                and not file.name.startswith("test_")
+            ):
                 archive.write(file, Path(tool["name"]) / relative)
         archive.write(licence, Path(tool["name"]) / "LICENSE")
     return path

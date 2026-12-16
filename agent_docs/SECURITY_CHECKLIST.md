@@ -14,8 +14,12 @@ The threat surface of this project and how each part is held. Pair with
 
 - [ ] `scripts/release.py` reads only `tools/*/*/tool.toml` and refuses
       unknown keys, malformed versions and folder names outside the pattern.
-- [ ] Each tool's README names the files it reads and writes. A tool never
-      writes outside the folder the user picked or its host's user folder.
+- [ ] A ComfyUI custom node or workflow from someone else runs Python with the
+      user's rights: installed only with a yes, after naming its repo
+      (`.claude/rules/comfyui.md`).
+- [ ] An HDA or scene from someone else can run Python when loaded: opened
+      only with a yes.
+- [ ] A tool reads only the scene it is run on and paths the user picked.
 
 ## S2. Credentials and secrets
 

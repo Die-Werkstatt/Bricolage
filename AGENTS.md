@@ -14,21 +14,22 @@ not load that directory itself reads `working.md`, `writing.md` and
 
 ## Stack
 
+- Houdini 22 and 21, Maya 2027, Blender 5.3. Each tool runs in its app's own
+  Python: 3.13, except Houdini 21 on 3.11 (below).
+- ComfyUI workflows as JSON.
 - Python 3.13 for the repo's own scripts and tests (`scripts/`, `tests/`).
-- Tool code runs on the Python its host ships, which can be older. Check the
-  host's version before using newer syntax.
-- pytest for unit tests, ruff through aislop for lint.
+- pytest for logic that runs without an app, ruff through aislop for lint.
 
 ## Project structure
 
 - `tools/<host>/<tool>/`: one tool. `<host>` is one of `blender`, `comfyui`,
-  `houdini`, `prism`, `standalone`. `<tool>` is lowercase words joined by
-  hyphens. Every tool folder holds:
+  `houdini`, `maya`, `prism`, `standalone`. `<tool>` is lowercase words joined
+  by hyphens. Every tool folder holds:
   - `tool.toml`: `version` (`MAJOR.MINOR.PATCH`) and `summary` (one line),
     no other keys.
   - `README.md`: what the tool does, how to install it, which host versions
     it was tried in.
-  - `tests/` (optional): unit tests that run without the host. Never zipped.
+  - `test_<tool>.py`: unit tests that run without the host. Never zipped.
   - the tool's files, laid out the way its host loads them (below).
 - `scripts/release.py`: checks every tool, zips one, publishes releases.
 - `tests/`: tests for `scripts/`.
@@ -37,15 +38,9 @@ not load that directory itself reads `working.md`, `writing.md` and
 
 How each host loads a tool:
 
-- `houdini`: a Houdini package: `<tool>.json`, which the user copies into
-  `$HOUDINI_USER_PREF_DIR/packages`, beside the folders Houdini reads from
-  `HOUDINI_PATH`: `toolbar/` (shelf tools) and `scripts/python/` (Python
-  modules; `pythonX.Ylibs/` would need one folder per Python version). Solaris
-  and USD tools are Python plus `.usda` files. Tools target Houdini 22 and 21:
-  Python 3.11 syntax, NumPy 1.26 and 2.3 both. See
-  [packages](https://www.sidefx.com/docs/houdini/ref/plugins.html),
-  [H22](https://www.sidefx.com/docs/houdini/news/22/platforms.html) and
-  [H21](https://www.sidefx.com/docs/houdini/news/21/platforms.html) platforms.
+- `houdini`: a Houdini package `<tool>.json` beside `toolbar/` (shelf tools)
+  and `scripts/python/` (modules). Details in `.claude/rules/dcc.md`.
+- `maya`: a Maya module, installed by its `.mod` file.
 - `blender`: a Blender extension with a `blender_manifest.toml`
   ([extensions](https://docs.blender.org/manual/en/latest/advanced/extensions/getting_started.html)).
 - `comfyui`: a workflow JSON, or a custom node package the user unzips into
@@ -62,15 +57,13 @@ A new host gets a line here and its folder name in `HOSTS` in
 
 ## Architecture rules
 
+- Before writing a tool, read `.claude/rules/dcc.md`; before writing a
+  workflow, `.claude/rules/comfyui.md`. They load only when a file under
+  `tools/` is opened, and code sent to an app through an MCP server opens none.
 - Every tool is GPL-3.0-or-later. The licence lives only in the root
   `LICENSE`; a tool folder holds no `LICENSE` of its own.
 - A tool never imports from another tool. Each zip must work alone.
 - Nothing outside `tools/<host>/<tool>/` ships in that tool's zip.
-- A Houdini tool ships no `.hda`, `.hip` or other Houdini-saved file. Its
-  licence tier (Indie, Education) is saved into the file and downgrades the
-  user's session
-  ([SideFX FAQ](https://www.sidefx.com/faq/question/indie-or-commercial-session-downgrades-to-non-commercial/)).
-  A tool that needs nodes builds them with Python when it runs.
 - No `eval` or `exec`.
 
 ## Releases
