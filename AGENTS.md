@@ -39,17 +39,22 @@ How each host loads a tool:
 
 - `houdini`: a Houdini package: `<tool>.json`, which the user copies into
   `$HOUDINI_USER_PREF_DIR/packages`, beside the folders Houdini reads from
-  `HOUDINI_PATH` (`otls/`, `toolbar/`, `scripts/`, `python<X.Y>libs/`).
+  `HOUDINI_PATH`: `toolbar/` (shelf tools), `python<X.Y>libs/` (Python
+  modules), `scripts/`. Solaris and USD tools are Python plus `.usda` files.
   See [packages](https://www.sidefx.com/docs/houdini/ref/plugins.html).
 - `blender`: a Blender extension with a `blender_manifest.toml`
   ([extensions](https://docs.blender.org/manual/en/latest/advanced/extensions/getting_started.html)).
-- `comfyui`: workflow JSON files. A custom node package gets its own repo:
-  `comfy node publish` packs every git-tracked file of the repo it runs in
+- `comfyui`: a workflow JSON, or a custom node package the user unzips into
+  `ComfyUI/custom_nodes/`. Custom nodes are not on the Comfy Registry:
+  `comfy node publish` packs the whole repo it runs in
   ([Comfy docs](https://docs.comfy.org/registry/publishing)).
 - `prism`: a Prism plugin: one `<Name>.py` holding class `Prism_<Name>`, or
   the folder Prism's Create Plugin dialog makes
   ([Prism docs](https://prism-pipeline.com/docs/latest/development/developingPlugins)).
 - `standalone`: a script that runs outside any host.
+
+A new host gets a line here and its folder name in `HOSTS` in
+`scripts/release.py`.
 
 ## Architecture rules
 
@@ -57,8 +62,11 @@ How each host loads a tool:
   `LICENSE`; a tool folder holds no `LICENSE` of its own.
 - A tool never imports from another tool. Each zip must work alone.
 - Nothing outside `tools/<host>/<tool>/` ships in that tool's zip.
-- HDAs are committed in Houdini's unpacked (expanded) format, so git can diff
-  them ([hotl](https://www.sidefx.com/docs/houdini/ref/utils/hotl.html)).
+- A Houdini tool ships no `.hda`, `.hip` or other Houdini-saved file. Its
+  licence tier (Indie, Education) is saved into the file and downgrades the
+  user's session
+  ([SideFX FAQ](https://www.sidefx.com/faq/question/indie-or-commercial-session-downgrades-to-non-commercial/)).
+  A tool that needs nodes builds them with Python when it runs.
 - No `eval` or `exec`.
 
 ## Releases

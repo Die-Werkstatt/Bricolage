@@ -17,6 +17,8 @@ file says what is next and why. Unchecked items are not done.
 
 ## Later
 
+- [ ] Tools for Maya, Nuke and DaVinci Resolve: a host folder and a line in
+      `AGENTS.md` each, with the first tool.
 - [ ] A download page on the website that lists each tool's latest release.
 
 ## Ideas

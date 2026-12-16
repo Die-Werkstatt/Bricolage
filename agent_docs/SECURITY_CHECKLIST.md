@@ -21,7 +21,7 @@ The threat surface of this project and how each part is held. Pair with
 
 - [ ] No secrets in the tree; `.claude/settings.json` denies reading `.env*`.
 - [ ] Tokens used by CI are repo secrets with least privilege.
-- [ ] Shipped files (workflow JSONs, HDAs, `.blend` files) carry no API keys,
+- [ ] Shipped files (workflow JSONs, `.usda`, `.blend` files) carry no API keys,
       local paths or user names from the machine they were saved on.
 
 ## S3. Paths and processes
