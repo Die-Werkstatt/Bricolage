@@ -1,0 +1,17 @@
+# Changes here will be overwritten by Copier. Do not edit by hand.
+_commit: v0.14.0
+_src_path: https://github.com/sandrogekeler/AllesSandro.git
+aislop: true
+claude_action: true
+default_branch: main
+description: Tools and workflows for 3D projects
+kind: other
+languages:
+- python
+license: none
+owner: Die-Werkstatt
+project_name: Bricolage
+public: true
+release_notes: false
+repo_name: Bricolage
+tracking: github-issues
