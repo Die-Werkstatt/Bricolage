@@ -19,6 +19,14 @@ paths:
 - A tool's changes are one undo step: `hou.undos.group`, Maya
   `undoInfo(openChunk=True)` closed in a `finally`, a Blender operator with
   `'UNDO'` in `bl_options`.
+- A node network (an HDA, a node group) uses as few nodes as do it clearly.
+  Code goes in a node only where it is clearer than built-in nodes, and stays
+  in one place. Name each node for what it does (`scatter_rocks`, not
+  `scatter1`).
+- A value someone would tune (an angle, a count, a strength) is set in one
+  visible place, never typed into code or repeated on several nodes. Houdini:
+  a parameter on the node, read with `chf("angle")`. Blender: a Group Input
+  socket.
 - Importing a module changes nothing. Work starts in a function that a shelf
   button, menu entry or operator calls.
 - Standard library and the app's own modules only. Never `pip install` into an
