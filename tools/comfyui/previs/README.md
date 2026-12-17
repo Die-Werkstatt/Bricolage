@@ -6,10 +6,13 @@ building), the location, and the light, colour and style. Every reference is
 optional. Open `previs.json` in ComfyUI 0.49.0 or
 later; the note inside the workflow explains each control.
 
+- **Prompt.** Two text nodes, joined before encoding: Image roles says what
+  each image is for, one line per image, and rarely changes; Scene describes
+  the shot.
 - **References.** Select an image node and press Ctrl+B (bypass) to leave it
-  out. The prompt names the references that are on by position, "image 1" to
-  "image 4": with image 2 off, image 3 becomes "image 2", so renumber the
-  prompt ([BFL multi-reference guide](https://docs.bfl.ai/guides/prompting_editing_multi_reference)).
+  out. The model names the references that are on by position: with image 2
+  off, image 3 becomes "image 2", so delete that line in Image roles and
+  renumber ([BFL multi-reference guide](https://docs.bfl.ai/guides/prompting_editing_multi_reference)).
 - **Subject.** The prompt asks for whatever image 3 mainly shows, so a
   building stays the subject even with a person somewhere in the picture.
 - **Frame.** An aspect ratio dropdown (core Resolution Selector) sets the

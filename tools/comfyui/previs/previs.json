@@ -1,8 +1,8 @@
 {
-  "id": "6ab7c48d-8424-43db-9aa5-abfebffa6e26",
+  "id": "133530cd-2e09-4d4a-b9a5-32c0e98595e3",
   "revision": 0,
-  "last_node_id": 20,
-  "last_link_id": 22,
+  "last_node_id": 23,
+  "last_link_id": 25,
   "nodes": [
     {
       "id": 1,
@@ -23,10 +23,10 @@
       "title": "How to use",
       "properties": {},
       "widgets_values": [
-        "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Pick an aspect ratio on Frame size. Keep megapixels at 1.\n\n**4. Choose how many.** 1 to 4 images, two ways:\n\n- **At once:** batch_size on Images. Faster, needs more VRAM.\n- **One after another:** set Seed to increment, then the number next to Run. Each image shows when it is done.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
+        "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Describe the scene** in Scene. Image roles stays as it is, except: numbers count only images that are on. With 2 off, delete its line and renumber, so 3 becomes \"image 2\".\n\n**3. Set the frame.** Pick an aspect ratio on Frame size. Keep megapixels at 1.\n\n**4. Choose how many.** 1 to 4 images, two ways:\n\n- **At once:** batch_size on Images. Faster, needs more VRAM.\n- **One after another:** set Seed to increment, then the number next to Run. Each image shows when it is done.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
       ],
       "widgets_values_named": {
-        "text": "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Pick an aspect ratio on Frame size. Keep megapixels at 1.\n\n**4. Choose how many.** 1 to 4 images, two ways:\n\n- **At once:** batch_size on Images. Faster, needs more VRAM.\n- **One after another:** set Seed to increment, then the number next to Run. Each image shows when it is done.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
+        "text": "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Describe the scene** in Scene. Image roles stays as it is, except: numbers count only images that are on. With 2 off, delete its line and renumber, so 3 becomes \"image 2\".\n\n**3. Set the frame.** Pick an aspect ratio on Frame size. Keep megapixels at 1.\n\n**4. Choose how many.** 1 to 4 images, two ways:\n\n- **At once:** batch_size on Images. Faster, needs more VRAM.\n- **One after another:** set Seed to increment, then the number next to Run. Each image shows when it is done.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -71,7 +71,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            12
+            15
           ]
         }
       ],
@@ -138,7 +138,7 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            22
+            25
           ]
         }
       ],
@@ -188,8 +188,8 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            2,
-            20
+            5,
+            23
           ]
         }
       ],
@@ -206,24 +206,184 @@
     },
     {
       "id": 5,
-      "type": "CLIPTextEncode",
+      "type": "PrimitiveStringMultiline",
       "pos": [
         480,
         560
       ],
       "size": [
         360,
-        260
+        220
       ],
       "flags": {},
       "order": 4,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Image roles",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element.\nImage 2 sets the camera angle and perspective.\nImage 3 shows the subject: whatever it mainly shows, such as a person, a creature, a prop or a building. Keep it as it is.\nImage 4 is the location.\nImage 5 sets the lighting, colours and visual style."
+      ],
+      "widgets_values_named": {
+        "value": "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element.\nImage 2 sets the camera angle and perspective.\nImage 3 shows the subject: whatever it mainly shows, such as a person, a creature, a prop or a building. Keep it as it is.\nImage 4 is the location.\nImage 5 sets the lighting, colours and visual style."
+      }
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        480,
+        840
+      ],
+      "size": [
+        360,
+        160
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Scene",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "A cinematic previs frame."
+      ],
+      "widgets_values_named": {
+        "value": "A cinematic previs frame."
+      }
+    },
+    {
+      "id": 7,
+      "type": "StringConcatenate",
+      "pos": [
+        480,
+        1060
+      ],
+      "size": [
+        360,
+        166
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "string_a",
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 1
+        },
+        {
+          "localized_name": "string_b",
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 2
+        },
+        {
+          "localized_name": "delimiter",
+          "name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Roles + scene",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        "\n"
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "string_b": "",
+        "delimiter": "\n"
+      }
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [
+        480,
+        1276
+      ],
+      "size": [
+        360,
+        88
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
           "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
-          "link": 22
+          "link": 25
         },
         {
           "localized_name": "text",
@@ -232,7 +392,7 @@
           "widget": {
             "name": "text"
           },
-          "link": null
+          "link": 3
         }
       ],
       "outputs": [
@@ -241,89 +401,26 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            1
+            4
           ]
         }
       ],
-      "title": "Prompt",
+      "title": "Encode prompt",
       "properties": {
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element. Use the camera angle and perspective of image 2. The subject is whatever image 3 mainly shows, such as a person, a creature, a prop or a building: keep it as it is. The location comes from image 4. The lighting, colours and visual style come from image 5. Result: a cinematic previs frame."
+        ""
       ],
       "widgets_values_named": {
-        "text": "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element. Use the camera angle and perspective of image 2. The subject is whatever image 3 mainly shows, such as a person, a creature, a prop or a building: keep it as it is. The location comes from image 4. The lighting, colours and visual style come from image 5. Result: a cinematic previs frame."
+        "text": ""
       }
     },
     {
-      "id": 6,
+      "id": 9,
       "type": "LoadImage",
       "pos": [
         920,
-        60
-      ],
-      "size": [
-        310,
-        340
-      ],
-      "flags": {},
-      "order": 5,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image",
-          "name": "image",
-          "type": "COMBO",
-          "widget": {
-            "name": "image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "choose file to upload",
-          "name": "upload",
-          "type": "IMAGEUPLOAD",
-          "widget": {
-            "name": "upload"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            3
-          ]
-        },
-        {
-          "localized_name": "MASK",
-          "name": "MASK",
-          "type": "MASK",
-          "links": null
-        }
-      ],
-      "title": "Image 1: layout",
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
-      "widgets_values": [
-        "layout.png",
-        "image"
-      ],
-      "widgets_values_named": {
-        "image": "layout.png",
-        "upload": "image"
-      }
-    },
-    {
-      "id": 7,
-      "type": "LoadImage",
-      "pos": [
-        1260,
         60
       ],
       "size": [
@@ -332,132 +429,6 @@
       ],
       "flags": {},
       "order": 6,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image",
-          "name": "image",
-          "type": "COMBO",
-          "widget": {
-            "name": "image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "choose file to upload",
-          "name": "upload",
-          "type": "IMAGEUPLOAD",
-          "widget": {
-            "name": "upload"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            4
-          ]
-        },
-        {
-          "localized_name": "MASK",
-          "name": "MASK",
-          "type": "MASK",
-          "links": null
-        }
-      ],
-      "title": "Image 2: camera",
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
-      "widgets_values": [
-        "camera.png",
-        "image"
-      ],
-      "widgets_values_named": {
-        "image": "camera.png",
-        "upload": "image"
-      }
-    },
-    {
-      "id": 8,
-      "type": "LoadImage",
-      "pos": [
-        920,
-        450
-      ],
-      "size": [
-        310,
-        340
-      ],
-      "flags": {},
-      "order": 7,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image",
-          "name": "image",
-          "type": "COMBO",
-          "widget": {
-            "name": "image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "choose file to upload",
-          "name": "upload",
-          "type": "IMAGEUPLOAD",
-          "widget": {
-            "name": "upload"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            5
-          ]
-        },
-        {
-          "localized_name": "MASK",
-          "name": "MASK",
-          "type": "MASK",
-          "links": null
-        }
-      ],
-      "title": "Image 3: subject",
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
-      "widgets_values": [
-        "subject.png",
-        "image"
-      ],
-      "widgets_values_named": {
-        "image": "subject.png",
-        "upload": "image"
-      }
-    },
-    {
-      "id": 9,
-      "type": "LoadImage",
-      "pos": [
-        1260,
-        450
-      ],
-      "size": [
-        310,
-        340
-      ],
-      "flags": {},
-      "order": 8,
       "mode": 0,
       "inputs": [
         {
@@ -495,16 +466,16 @@
           "links": null
         }
       ],
-      "title": "Image 4: location",
+      "title": "Image 1: layout",
       "properties": {
         "Node name for S&R": "LoadImage"
       },
       "widgets_values": [
-        "location.png",
+        "layout.png",
         "image"
       ],
       "widgets_values_named": {
-        "image": "location.png",
+        "image": "layout.png",
         "upload": "image"
       }
     },
@@ -512,15 +483,15 @@
       "id": 10,
       "type": "LoadImage",
       "pos": [
-        920,
-        840
+        1260,
+        60
       ],
       "size": [
         310,
         340
       ],
       "flags": {},
-      "order": 9,
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
@@ -558,6 +529,195 @@
           "links": null
         }
       ],
+      "title": "Image 2: camera",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "camera.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "camera.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 11,
+      "type": "LoadImage",
+      "pos": [
+        920,
+        450
+      ],
+      "size": [
+        310,
+        340
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Image 3: subject",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "subject.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "subject.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 12,
+      "type": "LoadImage",
+      "pos": [
+        1260,
+        450
+      ],
+      "size": [
+        310,
+        340
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Image 4: location",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "location.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "location.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 13,
+      "type": "LoadImage",
+      "pos": [
+        920,
+        840
+      ],
+      "size": [
+        310,
+        340
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
       "title": "Image 5: style",
       "properties": {
         "Node name for S&R": "LoadImage"
@@ -572,7 +732,7 @@
       }
     },
     {
-      "id": 11,
+      "id": 14,
       "type": "ReferenceMultiLatent",
       "pos": [
         1660,
@@ -583,14 +743,14 @@
         242
       ],
       "flags": {},
-      "order": 14,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 1
+          "link": 4
         },
         {
           "localized_name": "negative",
@@ -604,42 +764,42 @@
           "name": "vae",
           "shape": 7,
           "type": "VAE",
-          "link": 2
+          "link": 5
         },
         {
           "localized_name": "image0",
           "name": "images.image0",
           "shape": 7,
           "type": "IMAGE",
-          "link": 3
+          "link": 6
         },
         {
           "localized_name": "image1",
           "name": "images.image1",
           "shape": 7,
           "type": "IMAGE",
-          "link": 4
+          "link": 7
         },
         {
           "localized_name": "image2",
           "name": "images.image2",
           "shape": 7,
           "type": "IMAGE",
-          "link": 5
+          "link": 8
         },
         {
           "localized_name": "image3",
           "name": "images.image3",
           "shape": 7,
           "type": "IMAGE",
-          "link": 6
+          "link": 9
         },
         {
           "localized_name": "image4",
           "name": "images.image4",
           "shape": 7,
           "type": "IMAGE",
-          "link": 7
+          "link": 10
         },
         {
           "localized_name": "image5",
@@ -673,7 +833,7 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            13
+            16
           ]
         },
         {
@@ -703,7 +863,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 15,
       "type": "ResolutionSelector",
       "pos": [
         2040,
@@ -714,7 +874,7 @@
         150
       ],
       "flags": {},
-      "order": 10,
+      "order": 11,
       "mode": 0,
       "inputs": [
         {
@@ -761,8 +921,8 @@
           "name": "width",
           "type": "INT",
           "links": [
-            8,
-            10
+            11,
+            13
           ]
         },
         {
@@ -770,8 +930,8 @@
           "name": "height",
           "type": "INT",
           "links": [
-            9,
-            11
+            12,
+            14
           ]
         }
       ],
@@ -791,7 +951,7 @@
       }
     },
     {
-      "id": 13,
+      "id": 16,
       "type": "EmptyFlux2LatentImage",
       "pos": [
         2040,
@@ -802,7 +962,7 @@
         106
       ],
       "flags": {},
-      "order": 15,
+      "order": 16,
       "mode": 0,
       "inputs": [
         {
@@ -812,7 +972,7 @@
           "widget": {
             "name": "width"
           },
-          "link": 8
+          "link": 11
         },
         {
           "localized_name": "height",
@@ -821,7 +981,7 @@
           "widget": {
             "name": "height"
           },
-          "link": 9
+          "link": 12
         },
         {
           "localized_name": "batch_size",
@@ -839,7 +999,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            18
+            21
           ]
         }
       ],
@@ -859,7 +1019,7 @@
       }
     },
     {
-      "id": 14,
+      "id": 17,
       "type": "Flux2Scheduler",
       "pos": [
         2040,
@@ -870,7 +1030,7 @@
         106
       ],
       "flags": {},
-      "order": 16,
+      "order": 17,
       "mode": 0,
       "inputs": [
         {
@@ -889,7 +1049,7 @@
           "widget": {
             "name": "width"
           },
-          "link": 10
+          "link": 13
         },
         {
           "localized_name": "height",
@@ -898,7 +1058,7 @@
           "widget": {
             "name": "height"
           },
-          "link": 11
+          "link": 14
         }
       ],
       "outputs": [
@@ -907,7 +1067,7 @@
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
-            17
+            20
           ]
         }
       ],
@@ -927,7 +1087,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 18,
       "type": "KSamplerSelect",
       "pos": [
         2040,
@@ -938,7 +1098,7 @@
         58
       ],
       "flags": {},
-      "order": 11,
+      "order": 12,
       "mode": 0,
       "inputs": [
         {
@@ -957,7 +1117,7 @@
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
-            16
+            19
           ]
         }
       ],
@@ -973,7 +1133,7 @@
       }
     },
     {
-      "id": 16,
+      "id": 19,
       "type": "RandomNoise",
       "pos": [
         2040,
@@ -984,7 +1144,7 @@
         82
       ],
       "flags": {},
-      "order": 12,
+      "order": 13,
       "mode": 0,
       "inputs": [
         {
@@ -1003,7 +1163,7 @@
           "name": "NOISE",
           "type": "NOISE",
           "links": [
-            14
+            17
           ]
         }
       ],
@@ -1021,7 +1181,7 @@
       }
     },
     {
-      "id": 17,
+      "id": 20,
       "type": "BasicGuider",
       "pos": [
         2040,
@@ -1032,20 +1192,20 @@
         46
       ],
       "flags": {},
-      "order": 17,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 12
+          "link": 15
         },
         {
           "localized_name": "conditioning",
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 13
+          "link": 16
         }
       ],
       "outputs": [
@@ -1054,7 +1214,7 @@
           "name": "GUIDER",
           "type": "GUIDER",
           "links": [
-            15
+            18
           ]
         }
       ],
@@ -1064,7 +1224,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 21,
       "type": "SamplerCustomAdvanced",
       "pos": [
         2040,
@@ -1075,38 +1235,38 @@
         106
       ],
       "flags": {},
-      "order": 18,
+      "order": 21,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "noise",
           "name": "noise",
           "type": "NOISE",
-          "link": 14
+          "link": 17
         },
         {
           "localized_name": "guider",
           "name": "guider",
           "type": "GUIDER",
-          "link": 15
+          "link": 18
         },
         {
           "localized_name": "sampler",
           "name": "sampler",
           "type": "SAMPLER",
-          "link": 16
+          "link": 19
         },
         {
           "localized_name": "sigmas",
           "name": "sigmas",
           "type": "SIGMAS",
-          "link": 17
+          "link": 20
         },
         {
           "localized_name": "latent_image",
           "name": "latent_image",
           "type": "LATENT",
-          "link": 18
+          "link": 21
         }
       ],
       "outputs": [
@@ -1115,7 +1275,7 @@
           "name": "output",
           "type": "LATENT",
           "links": [
-            19
+            22
           ]
         },
         {
@@ -1131,7 +1291,7 @@
       }
     },
     {
-      "id": 19,
+      "id": 22,
       "type": "VAEDecode",
       "pos": [
         2420,
@@ -1142,20 +1302,20 @@
         46
       ],
       "flags": {},
-      "order": 19,
+      "order": 22,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "samples",
           "name": "samples",
           "type": "LATENT",
-          "link": 19
+          "link": 22
         },
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 20
+          "link": 23
         }
       ],
       "outputs": [
@@ -1164,7 +1324,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            21
+            24
           ]
         }
       ],
@@ -1174,7 +1334,7 @@
       }
     },
     {
-      "id": 20,
+      "id": 23,
       "type": "SaveImage",
       "pos": [
         2420,
@@ -1185,14 +1345,14 @@
         460
       ],
       "flags": {},
-      "order": 13,
+      "order": 14,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 21
+          "link": 24
         },
         {
           "localized_name": "filename_prefix",
@@ -1227,175 +1387,199 @@
       1,
       5,
       0,
-      11,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      6,
+      0,
+      7,
+      1,
+      "STRING"
+    ],
+    [
+      3,
+      7,
+      0,
+      8,
+      1,
+      "STRING"
+    ],
+    [
+      4,
+      8,
+      0,
+      14,
       0,
       "CONDITIONING"
     ],
     [
-      2,
+      5,
       4,
       0,
-      11,
+      14,
       2,
       "VAE"
     ],
     [
-      3,
-      6,
-      0,
-      11,
-      3,
-      "IMAGE"
-    ],
-    [
-      4,
-      7,
-      0,
-      11,
-      4,
-      "IMAGE"
-    ],
-    [
-      5,
-      8,
-      0,
-      11,
-      5,
-      "IMAGE"
-    ],
-    [
       6,
       9,
       0,
-      11,
-      6,
+      14,
+      3,
       "IMAGE"
     ],
     [
       7,
       10,
       0,
-      11,
-      7,
+      14,
+      4,
       "IMAGE"
     ],
     [
       8,
-      12,
+      11,
       0,
-      13,
-      0,
-      "INT"
+      14,
+      5,
+      "IMAGE"
     ],
     [
       9,
       12,
-      1,
-      13,
-      1,
-      "INT"
+      0,
+      14,
+      6,
+      "IMAGE"
     ],
     [
       10,
-      12,
+      13,
       0,
       14,
-      1,
-      "INT"
+      7,
+      "IMAGE"
     ],
     [
       11,
-      12,
-      1,
-      14,
-      2,
+      15,
+      0,
+      16,
+      0,
       "INT"
     ],
     [
       12,
-      2,
+      15,
+      1,
+      16,
+      1,
+      "INT"
+    ],
+    [
+      13,
+      15,
       0,
       17,
+      1,
+      "INT"
+    ],
+    [
+      14,
+      15,
+      1,
+      17,
+      2,
+      "INT"
+    ],
+    [
+      15,
+      2,
+      0,
+      20,
       0,
       "MODEL"
     ],
     [
-      13,
-      11,
+      16,
+      14,
       0,
-      17,
+      20,
       1,
       "CONDITIONING"
     ],
     [
-      14,
-      16,
+      17,
+      19,
       0,
-      18,
+      21,
       0,
       "NOISE"
     ],
     [
-      15,
-      17,
-      0,
       18,
+      20,
+      0,
+      21,
       1,
       "GUIDER"
     ],
     [
-      16,
-      15,
-      0,
+      19,
       18,
+      0,
+      21,
       2,
       "SAMPLER"
     ],
     [
+      20,
       17,
-      14,
       0,
-      18,
+      21,
       3,
       "SIGMAS"
     ],
     [
-      18,
-      13,
+      21,
+      16,
       0,
-      18,
+      21,
       4,
       "LATENT"
     ],
     [
-      19,
-      18,
+      22,
+      21,
       0,
-      19,
+      22,
       0,
       "LATENT"
     ],
     [
-      20,
+      23,
       4,
       0,
-      19,
+      22,
       1,
       "VAE"
     ],
     [
-      21,
-      19,
+      24,
+      22,
       0,
-      20,
+      23,
       0,
       "IMAGE"
     ],
     [
-      22,
+      25,
       3,
       0,
-      5,
+      8,
       0,
       "CLIP"
     ]
@@ -1432,7 +1616,7 @@
         460,
         480,
         400,
-        360
+        904
       ],
       "color": "#3f789e",
       "flags": {}
