@@ -22,7 +22,8 @@ paths:
 - A node network (an HDA, a node group) uses as few nodes as do it clearly.
   Code goes in a node only where it is clearer than built-in nodes, and stays
   in one place. Name each node for what it does (`scatter_rocks`, not
-  `scatter1`).
+  `scatter1`). Nodes that do one job together sit in one box labelled with
+  that job: a Houdini network box, a Blender frame.
 - A value someone would tune (an angle, a count, a strength) is set in one
   visible place, never typed into code or repeated on several nodes. Houdini:
   a parameter on the node, read with `chf("angle")`. Blender: a Group Input
