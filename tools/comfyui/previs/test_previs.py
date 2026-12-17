@@ -21,6 +21,6 @@ def test_every_reference_is_an_optional_input():
     (refs,) = [n for n in WORKFLOW["nodes"] if n["type"] == "ReferenceMultiLatent"]
     images = [n for n in WORKFLOW["nodes"] if n["type"] == "LoadImage"]
     linked = {i["link"] for i in refs["inputs"] if i["name"].startswith("images.")}
-    assert len(images) == 4
+    assert len(images) == 5
     for image in images:
         assert set(image["outputs"][0]["links"]) <= linked

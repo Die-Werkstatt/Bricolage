@@ -1,21 +1,25 @@
 # Previs
 
-Makes a previs frame from a layout or blockout and up to three more reference
-images: a camera angle or pose, a character or prop, and a place, light or
-style. Every reference is optional. Open `previs.json` in ComfyUI 0.49.0 or
+Makes a previs frame from a layout or blockout and up to four more reference
+images: a camera angle or pose, the subject (a person, creature, prop or
+building), the location, and the light, colour and style. Every reference is
+optional. Open `previs.json` in ComfyUI 0.49.0 or
 later; the note inside the workflow explains each control.
 
 - **References.** Select an image node and press Ctrl+B (bypass) to leave it
   out. The prompt names the references that are on by position, "image 1" to
   "image 4": with image 2 off, image 3 becomes "image 2", so renumber the
   prompt ([BFL multi-reference guide](https://docs.bfl.ai/guides/prompting_editing_multi_reference)).
+- **Subject.** The prompt asks for whatever image 3 mainly shows, so a
+  building stays the subject even with a person somewhere in the picture.
 - **Frame.** Width and height set the frame. Keep them near 1 megapixel and
   divisible by 16.
 - **Images.** `batch_size` on the Frame node: 2 makes two variations of the
   same shot.
 
-FLUX.2 klein takes up to 4 references
-([BFL](https://docs.bfl.ai/flux_2/flux2_overview)).
+Switch on at most four at a time: BFL lists FLUX.2 klein for up to 4
+references ([BFL](https://docs.bfl.ai/flux_2/flux2_overview)). ComfyUI does
+not stop a fifth, and how klein handles one is untested.
 
 ## Models
 
@@ -35,5 +39,5 @@ The workflow uses no custom nodes.
 ## Tried in
 
 ComfyUI 0.49.2 with frontend 1.58.5: the workflow opens, and the server
-accepts it with all references on, with some or all of them bypassed, and with
+accepts it with all five references on, with some or all of them bypassed, and with
 `batch_size` 2. No image has been generated with it yet.

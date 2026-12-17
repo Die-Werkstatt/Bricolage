@@ -1,8 +1,8 @@
 {
-  "id": "28406d47-8bdd-404b-8edd-eb6d156e7046",
+  "id": "0925eeb9-8789-4cf5-96e7-099b35605ff7",
   "revision": 0,
-  "last_node_id": 20,
-  "last_link_id": 21,
+  "last_node_id": 21,
+  "last_link_id": 22,
   "nodes": [
     {
       "id": 1,
@@ -23,10 +23,10 @@
       "title": "How to use",
       "properties": {},
       "widgets_values": [
-        "## Previs from references\n\nTurns a layout and up to three more reference images into a previs frame with FLUX.2 klein 4B.\n\n**References.** Image 1 is a layout or blockout, image 2 a camera angle or pose, image 3 a character or prop, image 4 a place, light or style. Every slot is optional: select an image node and press Ctrl+B to leave it out, again to bring it back.\n\n**Prompt.** Say what each image is for. The model counts only the images that are switched on: with image 2 off, image 3 becomes \"image 2\". Renumber the prompt when you switch one off.\n\n**Frame.** Width and height set the size of every image. Keep them near 1 megapixel and divisible by 16: 1344 x 768 is 16:9, 1024 x 1024 is square, 1536 x 640 is 2.39:1.\n\n**Images.** batch_size on the Frame node: 1 makes one image, 2 makes two variations.\n\n**Steps.** 4, the number the distilled model is made for.\n\n**Seed.** Fixed, so a run repeats. Change it by hand for a new version.\n"
+        "## Previs from references\n\nTurns a layout and up to four more reference images into a previs frame with FLUX.2 klein 4B.\n\n**References.** Image 1 is a layout or blockout, image 2 a camera angle or pose, image 3 the subject (a person, creature, prop or building), image 4 the location, image 5 the light, colour and style. Every slot is optional: select an image node and press Ctrl+B to leave it out, again to bring it back. Use at most four at a time: klein is made for up to four references.\n\n**Prompt.** Say what each image is for. The model counts only the images that are switched on: with image 2 off, image 3 becomes \"image 2\". Renumber the prompt when you switch one off.\n\n**Frame.** Width and height set the size of every image. Keep them near 1 megapixel and divisible by 16: 1344 x 768 is 16:9, 1024 x 1024 is square, 1536 x 640 is 2.39:1.\n\n**Images.** batch_size on the Frame node: 1 makes one image, 2 makes two variations.\n\n**Steps.** 4, the number the distilled model is made for.\n\n**Seed.** Fixed, so a run repeats. Change it by hand for a new version.\n"
       ],
       "widgets_values_named": {
-        "text": "## Previs from references\n\nTurns a layout and up to three more reference images into a previs frame with FLUX.2 klein 4B.\n\n**References.** Image 1 is a layout or blockout, image 2 a camera angle or pose, image 3 a character or prop, image 4 a place, light or style. Every slot is optional: select an image node and press Ctrl+B to leave it out, again to bring it back.\n\n**Prompt.** Say what each image is for. The model counts only the images that are switched on: with image 2 off, image 3 becomes \"image 2\". Renumber the prompt when you switch one off.\n\n**Frame.** Width and height set the size of every image. Keep them near 1 megapixel and divisible by 16: 1344 x 768 is 16:9, 1024 x 1024 is square, 1536 x 640 is 2.39:1.\n\n**Images.** batch_size on the Frame node: 1 makes one image, 2 makes two variations.\n\n**Steps.** 4, the number the distilled model is made for.\n\n**Seed.** Fixed, so a run repeats. Change it by hand for a new version.\n"
+        "text": "## Previs from references\n\nTurns a layout and up to four more reference images into a previs frame with FLUX.2 klein 4B.\n\n**References.** Image 1 is a layout or blockout, image 2 a camera angle or pose, image 3 the subject (a person, creature, prop or building), image 4 the location, image 5 the light, colour and style. Every slot is optional: select an image node and press Ctrl+B to leave it out, again to bring it back. Use at most four at a time: klein is made for up to four references.\n\n**Prompt.** Say what each image is for. The model counts only the images that are switched on: with image 2 off, image 3 becomes \"image 2\". Renumber the prompt when you switch one off.\n\n**Frame.** Width and height set the size of every image. Keep them near 1 megapixel and divisible by 16: 1344 x 768 is 16:9, 1024 x 1024 is square, 1536 x 640 is 2.39:1.\n\n**Images.** batch_size on the Frame node: 1 makes one image, 2 makes two variations.\n\n**Steps.** 4, the number the distilled model is made for.\n\n**Seed.** Fixed, so a run repeats. Change it by hand for a new version.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -71,7 +71,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            11
+            12
           ]
         }
       ],
@@ -138,7 +138,7 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            21
+            22
           ]
         }
       ],
@@ -189,7 +189,7 @@
           "type": "VAE",
           "links": [
             2,
-            19
+            20
           ]
         }
       ],
@@ -223,7 +223,7 @@
           "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
-          "link": 21
+          "link": 22
         },
         {
           "localized_name": "text",
@@ -250,10 +250,10 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element. Use the camera angle and perspective of image 2. The character is the one in image 3. The location, lighting and colours come from image 4. Result: a cinematic previs frame, realistic, soft overcast light."
+        "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element. Use the camera angle and perspective of image 2. The subject is whatever image 3 mainly shows, such as a person, a creature, a prop or a building: keep it as it is. The location comes from image 4. The lighting, colours and visual style come from image 5. Result: a cinematic previs frame."
       ],
       "widgets_values_named": {
-        "text": "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element. Use the camera angle and perspective of image 2. The character is the one in image 3. The location, lighting and colours come from image 4. Result: a cinematic previs frame, realistic, soft overcast light."
+        "text": "Image 1 is a rough layout sketch: keep its composition, framing and the position of every element. Use the camera angle and perspective of image 2. The subject is whatever image 3 mainly shows, such as a person, a creature, a prop or a building: keep it as it is. The location comes from image 4. The lighting, colours and visual style come from image 5. Result: a cinematic previs frame."
       }
     },
     {
@@ -495,7 +495,70 @@
           "links": null
         }
       ],
-      "title": "Image 4: style",
+      "title": "Image 4: location",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "location.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "location.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [
+        920,
+        840
+      ],
+      "size": [
+        310,
+        340
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Image 5: style",
       "properties": {
         "Node name for S&R": "LoadImage"
       },
@@ -509,7 +572,7 @@
       }
     },
     {
-      "id": 10,
+      "id": 11,
       "type": "ReferenceMultiLatent",
       "pos": [
         1660,
@@ -517,10 +580,10 @@
       ],
       "size": [
         300,
-        222
+        242
       ],
       "flags": {},
-      "order": 14,
+      "order": 15,
       "mode": 0,
       "inputs": [
         {
@@ -576,6 +639,13 @@
           "name": "images.image4",
           "shape": 7,
           "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "localized_name": "image5",
+          "name": "images.image5",
+          "shape": 7,
+          "type": "IMAGE",
           "link": null
         },
         {
@@ -603,7 +673,7 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            12
+            13
           ]
         },
         {
@@ -633,60 +703,11 @@
       }
     },
     {
-      "id": 11,
-      "type": "PrimitiveInt",
-      "pos": [
-        2040,
-        830
-      ],
-      "size": [
-        300,
-        82
-      ],
-      "flags": {},
-      "order": 9,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "value",
-          "name": "value",
-          "type": "INT",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "INT",
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            7,
-            9
-          ]
-        }
-      ],
-      "title": "Width",
-      "properties": {
-        "Node name for S&R": "PrimitiveInt"
-      },
-      "widgets_values": [
-        1344,
-        "fixed"
-      ],
-      "widgets_values_named": {
-        "value": 1344,
-        "control_after_generate": "fixed"
-      }
-    },
-    {
       "id": 12,
       "type": "PrimitiveInt",
       "pos": [
         2040,
-        950
+        830
       ],
       "size": [
         300,
@@ -717,6 +738,55 @@
           ]
         }
       ],
+      "title": "Width",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        1344,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 1344,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 13,
+      "type": "PrimitiveInt",
+      "pos": [
+        2040,
+        950
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "INT",
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            9,
+            11
+          ]
+        }
+      ],
       "title": "Height",
       "properties": {
         "Node name for S&R": "PrimitiveInt"
@@ -731,7 +801,7 @@
       }
     },
     {
-      "id": 13,
+      "id": 14,
       "type": "EmptyFlux2LatentImage",
       "pos": [
         2040,
@@ -742,7 +812,7 @@
         106
       ],
       "flags": {},
-      "order": 15,
+      "order": 16,
       "mode": 0,
       "inputs": [
         {
@@ -752,7 +822,7 @@
           "widget": {
             "name": "width"
           },
-          "link": 7
+          "link": 8
         },
         {
           "localized_name": "height",
@@ -761,7 +831,7 @@
           "widget": {
             "name": "height"
           },
-          "link": 8
+          "link": 9
         },
         {
           "localized_name": "batch_size",
@@ -779,7 +849,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            17
+            18
           ]
         }
       ],
@@ -799,7 +869,7 @@
       }
     },
     {
-      "id": 14,
+      "id": 15,
       "type": "Flux2Scheduler",
       "pos": [
         2040,
@@ -810,7 +880,7 @@
         106
       ],
       "flags": {},
-      "order": 16,
+      "order": 17,
       "mode": 0,
       "inputs": [
         {
@@ -829,7 +899,7 @@
           "widget": {
             "name": "width"
           },
-          "link": 9
+          "link": 10
         },
         {
           "localized_name": "height",
@@ -838,7 +908,7 @@
           "widget": {
             "name": "height"
           },
-          "link": 10
+          "link": 11
         }
       ],
       "outputs": [
@@ -847,7 +917,7 @@
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
-            16
+            17
           ]
         }
       ],
@@ -867,7 +937,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 16,
       "type": "KSamplerSelect",
       "pos": [
         2040,
@@ -878,7 +948,7 @@
         58
       ],
       "flags": {},
-      "order": 11,
+      "order": 12,
       "mode": 0,
       "inputs": [
         {
@@ -897,7 +967,7 @@
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
-            15
+            16
           ]
         }
       ],
@@ -913,7 +983,7 @@
       }
     },
     {
-      "id": 16,
+      "id": 17,
       "type": "RandomNoise",
       "pos": [
         2040,
@@ -924,7 +994,7 @@
         82
       ],
       "flags": {},
-      "order": 12,
+      "order": 13,
       "mode": 0,
       "inputs": [
         {
@@ -943,7 +1013,7 @@
           "name": "NOISE",
           "type": "NOISE",
           "links": [
-            13
+            14
           ]
         }
       ],
@@ -961,7 +1031,7 @@
       }
     },
     {
-      "id": 17,
+      "id": 18,
       "type": "BasicGuider",
       "pos": [
         2040,
@@ -972,20 +1042,20 @@
         46
       ],
       "flags": {},
-      "order": 17,
+      "order": 18,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 11
+          "link": 12
         },
         {
           "localized_name": "conditioning",
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 12
+          "link": 13
         }
       ],
       "outputs": [
@@ -994,7 +1064,7 @@
           "name": "GUIDER",
           "type": "GUIDER",
           "links": [
-            14
+            15
           ]
         }
       ],
@@ -1004,7 +1074,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 19,
       "type": "SamplerCustomAdvanced",
       "pos": [
         2040,
@@ -1015,38 +1085,38 @@
         106
       ],
       "flags": {},
-      "order": 18,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "noise",
           "name": "noise",
           "type": "NOISE",
-          "link": 13
+          "link": 14
         },
         {
           "localized_name": "guider",
           "name": "guider",
           "type": "GUIDER",
-          "link": 14
+          "link": 15
         },
         {
           "localized_name": "sampler",
           "name": "sampler",
           "type": "SAMPLER",
-          "link": 15
+          "link": 16
         },
         {
           "localized_name": "sigmas",
           "name": "sigmas",
           "type": "SIGMAS",
-          "link": 16
+          "link": 17
         },
         {
           "localized_name": "latent_image",
           "name": "latent_image",
           "type": "LATENT",
-          "link": 17
+          "link": 18
         }
       ],
       "outputs": [
@@ -1055,7 +1125,7 @@
           "name": "output",
           "type": "LATENT",
           "links": [
-            18
+            19
           ]
         },
         {
@@ -1071,7 +1141,7 @@
       }
     },
     {
-      "id": 19,
+      "id": 20,
       "type": "VAEDecode",
       "pos": [
         2420,
@@ -1082,20 +1152,20 @@
         46
       ],
       "flags": {},
-      "order": 19,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "samples",
           "name": "samples",
           "type": "LATENT",
-          "link": 18
+          "link": 19
         },
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 19
+          "link": 20
         }
       ],
       "outputs": [
@@ -1104,7 +1174,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            20
+            21
           ]
         }
       ],
@@ -1114,7 +1184,7 @@
       }
     },
     {
-      "id": 20,
+      "id": 21,
       "type": "SaveImage",
       "pos": [
         2420,
@@ -1125,14 +1195,14 @@
         460
       ],
       "flags": {},
-      "order": 13,
+      "order": 14,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 20
+          "link": 21
         },
         {
           "localized_name": "filename_prefix",
@@ -1167,7 +1237,7 @@
       1,
       5,
       0,
-      10,
+      11,
       0,
       "CONDITIONING"
     ],
@@ -1175,7 +1245,7 @@
       2,
       4,
       0,
-      10,
+      11,
       2,
       "VAE"
     ],
@@ -1183,7 +1253,7 @@
       3,
       6,
       0,
-      10,
+      11,
       3,
       "IMAGE"
     ],
@@ -1191,7 +1261,7 @@
       4,
       7,
       0,
-      10,
+      11,
       4,
       "IMAGE"
     ],
@@ -1199,7 +1269,7 @@
       5,
       8,
       0,
-      10,
+      11,
       5,
       "IMAGE"
     ],
@@ -1207,29 +1277,29 @@
       6,
       9,
       0,
-      10,
+      11,
       6,
       "IMAGE"
     ],
     [
       7,
+      10,
+      0,
       11,
-      0,
-      13,
-      0,
-      "INT"
+      7,
+      "IMAGE"
     ],
     [
       8,
       12,
       0,
-      13,
-      1,
+      14,
+      0,
       "INT"
     ],
     [
       9,
-      11,
+      13,
       0,
       14,
       1,
@@ -1239,92 +1309,100 @@
       10,
       12,
       0,
-      14,
-      2,
+      15,
+      1,
       "INT"
     ],
     [
       11,
+      13,
+      0,
+      15,
+      2,
+      "INT"
+    ],
+    [
+      12,
       2,
       0,
-      17,
+      18,
       0,
       "MODEL"
     ],
     [
-      12,
-      10,
+      13,
+      11,
       0,
-      17,
+      18,
       1,
       "CONDITIONING"
     ],
     [
-      13,
-      16,
+      14,
+      17,
       0,
-      18,
+      19,
       0,
       "NOISE"
     ],
     [
-      14,
-      17,
-      0,
+      15,
       18,
+      0,
+      19,
       1,
       "GUIDER"
     ],
     [
-      15,
-      15,
+      16,
+      16,
       0,
-      18,
+      19,
       2,
       "SAMPLER"
     ],
     [
-      16,
-      14,
+      17,
+      15,
       0,
-      18,
+      19,
       3,
       "SIGMAS"
     ],
     [
-      17,
-      13,
-      0,
       18,
+      14,
+      0,
+      19,
       4,
       "LATENT"
     ],
     [
-      18,
-      18,
-      0,
       19,
+      19,
+      0,
+      20,
       0,
       "LATENT"
     ],
     [
-      19,
+      20,
       4,
       0,
-      19,
+      20,
       1,
       "VAE"
     ],
     [
+      21,
       20,
-      19,
       0,
-      20,
+      21,
       0,
       "IMAGE"
     ],
     [
-      21,
+      22,
       3,
       0,
       5,
@@ -1376,7 +1454,7 @@
         900,
         -20,
         1080,
-        830
+        1220
       ],
       "color": "#3f789e",
       "flags": {}
