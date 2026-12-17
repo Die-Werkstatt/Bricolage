@@ -1,5 +1,5 @@
 {
-  "id": "0925eeb9-8789-4cf5-96e7-099b35605ff7",
+  "id": "0d8b424a-228e-4161-b7a3-2e1844e13d03",
   "revision": 0,
   "last_node_id": 21,
   "last_link_id": 22,
@@ -13,7 +13,7 @@
       ],
       "size": [
         420,
-        700
+        430
       ],
       "flags": {},
       "order": 0,
@@ -23,10 +23,10 @@
       "title": "How to use",
       "properties": {},
       "widgets_values": [
-        "## Previs from references\n\nTurns a layout and up to four more reference images into a previs frame with FLUX.2 klein 4B.\n\n**References.** Image 1 is a layout or blockout, image 2 a camera angle or pose, image 3 the subject (a person, creature, prop or building), image 4 the location, image 5 the light, colour and style. Every slot is optional: select an image node and press Ctrl+B to leave it out, again to bring it back. Use at most four at a time: klein is made for up to four references.\n\n**Prompt.** Say what each image is for. The model counts only the images that are switched on: with image 2 off, image 3 becomes \"image 2\". Renumber the prompt when you switch one off.\n\n**Frame.** Width and height set the size of every image. Keep them near 1 megapixel and divisible by 16: 1344 x 768 is 16:9, 1024 x 1024 is square, 1536 x 640 is 2.39:1.\n\n**Images.** batch_size on the Frame node: 1 makes one image, 2 makes two variations.\n\n**Steps.** 4, the number the distilled model is made for.\n\n**Seed.** Fixed, so a run repeats. Change it by hand for a new version.\n"
+        "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Width and height, about 1 MP, divisible by 16.\n\n- 1344 x 768: 16:9\n- 1024 x 1024: square\n- 1536 x 640: 2.39:1\n\n**4. Choose how many.** batch_size on Frame: 1 or 2 images.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
       ],
       "widgets_values_named": {
-        "text": "## Previs from references\n\nTurns a layout and up to four more reference images into a previs frame with FLUX.2 klein 4B.\n\n**References.** Image 1 is a layout or blockout, image 2 a camera angle or pose, image 3 the subject (a person, creature, prop or building), image 4 the location, image 5 the light, colour and style. Every slot is optional: select an image node and press Ctrl+B to leave it out, again to bring it back. Use at most four at a time: klein is made for up to four references.\n\n**Prompt.** Say what each image is for. The model counts only the images that are switched on: with image 2 off, image 3 becomes \"image 2\". Renumber the prompt when you switch one off.\n\n**Frame.** Width and height set the size of every image. Keep them near 1 megapixel and divisible by 16: 1344 x 768 is 16:9, 1024 x 1024 is square, 1536 x 640 is 2.39:1.\n\n**Images.** batch_size on the Frame node: 1 makes one image, 2 makes two variations.\n\n**Steps.** 4, the number the distilled model is made for.\n\n**Seed.** Fixed, so a run repeats. Change it by hand for a new version.\n"
+        "text": "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Width and height, about 1 MP, divisible by 16.\n\n- 1344 x 768: 16:9\n- 1024 x 1024: square\n- 1536 x 640: 2.39:1\n\n**4. Choose how many.** batch_size on Frame: 1 or 2 images.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -1418,7 +1418,7 @@
         -20,
         -20,
         460,
-        800
+        530
       ],
       "color": "#3f789e",
       "flags": {}
