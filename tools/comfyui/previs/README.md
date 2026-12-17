@@ -1,0 +1,39 @@
+# Previs
+
+Makes a previs frame from a layout or blockout and up to three more reference
+images: a camera angle or pose, a character or prop, and a place, light or
+style. Every reference is optional. Open `previs.json` in ComfyUI 0.49.0 or
+later; the note inside the workflow explains each control.
+
+- **References.** Select an image node and press Ctrl+B (bypass) to leave it
+  out. The prompt names the references that are on by position, "image 1" to
+  "image 4": with image 2 off, image 3 becomes "image 2", so renumber the
+  prompt ([BFL multi-reference guide](https://docs.bfl.ai/guides/prompting_editing_multi_reference)).
+- **Frame.** Width and height set the frame. Keep them near 1 megapixel and
+  divisible by 16.
+- **Images.** `batch_size` on the Frame node: 2 makes two variations of the
+  same shot.
+
+FLUX.2 klein takes up to 4 references
+([BFL](https://docs.bfl.ai/flux_2/flux2_overview)).
+
+## Models
+
+All three are Apache-2.0, so they can be used commercially. They go in the
+`models/` folder named in the first column, or in the matching folder of an
+`extra_model_paths.yaml`. The links are the ones Comfy's "FLUX.2 [Klein] 4B
+Distilled: Image Edit" template uses.
+
+| Folder | File | Size | Source | Licence |
+|---|---|---|---|---|
+| `diffusion_models` | `flux-2-klein-4b-fp8.safetensors` | 3.8 GB | [black-forest-labs/FLUX.2-klein-4b-fp8](https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors) | Apache-2.0 |
+| `text_encoders` | `qwen_3_4b.safetensors` | 8.0 GB | [Comfy-Org/z_image_turbo](https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors) | Apache-2.0 (Qwen3-4B) |
+| `vae` | `flux2-vae.safetensors` | 336 MB | [Comfy-Org/flux2-dev](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors) | Apache-2.0 ([BFL](https://bfl.ai/blog/flux-2)) |
+
+The workflow uses no custom nodes.
+
+## Tried in
+
+ComfyUI 0.49.2 with frontend 1.58.5: the workflow opens, and the server
+accepts it with all references on, with some or all of them bypassed, and with
+`batch_size` 2. No image has been generated with it yet.
