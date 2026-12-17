@@ -12,10 +12,11 @@ later; the note inside the workflow explains each control.
   prompt ([BFL multi-reference guide](https://docs.bfl.ai/guides/prompting_editing_multi_reference)).
 - **Subject.** The prompt asks for whatever image 3 mainly shows, so a
   building stays the subject even with a person somewhere in the picture.
-- **Frame.** Width and height set the frame. Keep them near 1 megapixel and
-  divisible by 16.
-- **Images.** `batch_size` on the Frame node: 2 makes two variations of the
-  same shot.
+- **Frame.** An aspect ratio dropdown (core Resolution Selector) sets the
+  frame at 1 megapixel, rounded to multiples of 16.
+- **Images.** 1 to 4 variations of the same shot. `batch_size` on the Images
+  node makes them at once, in one pass. For one after another, set the Seed
+  to increment and raise the run count next to Run.
 
 Switch on at most four at a time: BFL lists FLUX.2 klein for up to 4
 references ([BFL](https://docs.bfl.ai/flux_2/flux2_overview)). ComfyUI does

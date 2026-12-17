@@ -1,7 +1,7 @@
 {
-  "id": "0d8b424a-228e-4161-b7a3-2e1844e13d03",
+  "id": "6ab7c48d-8424-43db-9aa5-abfebffa6e26",
   "revision": 0,
-  "last_node_id": 21,
+  "last_node_id": 20,
   "last_link_id": 22,
   "nodes": [
     {
@@ -23,10 +23,10 @@
       "title": "How to use",
       "properties": {},
       "widgets_values": [
-        "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Width and height, about 1 MP, divisible by 16.\n\n- 1344 x 768: 16:9\n- 1024 x 1024: square\n- 1536 x 640: 2.39:1\n\n**4. Choose how many.** batch_size on Frame: 1 or 2 images.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
+        "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Pick an aspect ratio on Frame size. Keep megapixels at 1.\n\n**4. Choose how many.** 1 to 4 images, two ways:\n\n- **At once:** batch_size on Images. Faster, needs more VRAM.\n- **One after another:** set Seed to increment, then the number next to Run. Each image shows when it is done.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
       ],
       "widgets_values_named": {
-        "text": "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Width and height, about 1 MP, divisible by 16.\n\n- 1344 x 768: 16:9\n- 1024 x 1024: square\n- 1536 x 640: 2.39:1\n\n**4. Choose how many.** batch_size on Frame: 1 or 2 images.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
+        "text": "**1. Load references.** All optional. Ctrl+B on a node switches it off or on. At most four on.\n\n- **Image 1:** layout or blockout\n- **Image 2:** camera angle or pose\n- **Image 3:** subject (person, creature, prop, building)\n- **Image 4:** location\n- **Image 5:** light, colour, style\n\n**2. Write the prompt.** Say what each image is for. Numbers count only images that are on: with 2 off, 3 becomes \"image 2\".\n\n**3. Set the frame.** Pick an aspect ratio on Frame size. Keep megapixels at 1.\n\n**4. Choose how many.** 1 to 4 images, two ways:\n\n- **At once:** batch_size on Images. Faster, needs more VRAM.\n- **One after another:** set Seed to increment, then the number next to Run. Each image shows when it is done.\n\n**5. Run.** Seed is fixed; change it for a new version.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -583,7 +583,7 @@
         242
       ],
       "flags": {},
-      "order": 15,
+      "order": 14,
       "mode": 0,
       "inputs": [
         {
@@ -704,82 +704,70 @@
     },
     {
       "id": 12,
-      "type": "PrimitiveInt",
+      "type": "ResolutionSelector",
       "pos": [
         2040,
         830
       ],
       "size": [
         300,
-        82
+        150
       ],
       "flags": {},
       "order": 10,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "value",
-          "name": "value",
+          "localized_name": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "megapixels",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "multiple",
+          "name": "multiple",
           "type": "INT",
           "widget": {
-            "name": "value"
+            "name": "multiple"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preview",
+          "name": "preview",
+          "shape": 7,
+          "type": "RESOLUTION_PREVIEW",
+          "widget": {
+            "name": "preview"
           },
           "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "INT",
-          "name": "INT",
+          "localized_name": "width",
+          "name": "width",
           "type": "INT",
           "links": [
             8,
             10
           ]
-        }
-      ],
-      "title": "Width",
-      "properties": {
-        "Node name for S&R": "PrimitiveInt"
-      },
-      "widgets_values": [
-        1344,
-        "fixed"
-      ],
-      "widgets_values_named": {
-        "value": 1344,
-        "control_after_generate": "fixed"
-      }
-    },
-    {
-      "id": 13,
-      "type": "PrimitiveInt",
-      "pos": [
-        2040,
-        950
-      ],
-      "size": [
-        300,
-        82
-      ],
-      "flags": {},
-      "order": 11,
-      "mode": 0,
-      "inputs": [
+        },
         {
-          "localized_name": "value",
-          "name": "value",
-          "type": "INT",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "INT",
-          "name": "INT",
+          "localized_name": "height",
+          "name": "height",
           "type": "INT",
           "links": [
             9,
@@ -787,32 +775,34 @@
           ]
         }
       ],
-      "title": "Height",
+      "title": "Frame size",
       "properties": {
-        "Node name for S&R": "PrimitiveInt"
+        "Node name for S&R": "ResolutionSelector"
       },
       "widgets_values": [
-        768,
-        "fixed"
+        "16:9 (Widescreen)",
+        1,
+        16
       ],
       "widgets_values_named": {
-        "value": 768,
-        "control_after_generate": "fixed"
+        "aspect_ratio": "16:9 (Widescreen)",
+        "megapixels": 1,
+        "multiple": 16
       }
     },
     {
-      "id": 14,
+      "id": 13,
       "type": "EmptyFlux2LatentImage",
       "pos": [
         2040,
-        1070
+        1030
       ],
       "size": [
         300,
         106
       ],
       "flags": {},
-      "order": 16,
+      "order": 15,
       "mode": 0,
       "inputs": [
         {
@@ -853,7 +843,7 @@
           ]
         }
       ],
-      "title": "Frame",
+      "title": "Images",
       "properties": {
         "Node name for S&R": "EmptyFlux2LatentImage"
       },
@@ -869,7 +859,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 14,
       "type": "Flux2Scheduler",
       "pos": [
         2040,
@@ -880,7 +870,7 @@
         106
       ],
       "flags": {},
-      "order": 17,
+      "order": 16,
       "mode": 0,
       "inputs": [
         {
@@ -937,7 +927,7 @@
       }
     },
     {
-      "id": 16,
+      "id": 15,
       "type": "KSamplerSelect",
       "pos": [
         2040,
@@ -948,7 +938,7 @@
         58
       ],
       "flags": {},
-      "order": 12,
+      "order": 11,
       "mode": 0,
       "inputs": [
         {
@@ -983,7 +973,7 @@
       }
     },
     {
-      "id": 17,
+      "id": 16,
       "type": "RandomNoise",
       "pos": [
         2040,
@@ -994,7 +984,7 @@
         82
       ],
       "flags": {},
-      "order": 13,
+      "order": 12,
       "mode": 0,
       "inputs": [
         {
@@ -1031,7 +1021,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 17,
       "type": "BasicGuider",
       "pos": [
         2040,
@@ -1042,7 +1032,7 @@
         46
       ],
       "flags": {},
-      "order": 18,
+      "order": 17,
       "mode": 0,
       "inputs": [
         {
@@ -1074,7 +1064,7 @@
       }
     },
     {
-      "id": 19,
+      "id": 18,
       "type": "SamplerCustomAdvanced",
       "pos": [
         2040,
@@ -1085,7 +1075,7 @@
         106
       ],
       "flags": {},
-      "order": 19,
+      "order": 18,
       "mode": 0,
       "inputs": [
         {
@@ -1141,7 +1131,7 @@
       }
     },
     {
-      "id": 20,
+      "id": 19,
       "type": "VAEDecode",
       "pos": [
         2420,
@@ -1152,7 +1142,7 @@
         46
       ],
       "flags": {},
-      "order": 20,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
@@ -1184,7 +1174,7 @@
       }
     },
     {
-      "id": 21,
+      "id": 20,
       "type": "SaveImage",
       "pos": [
         2420,
@@ -1195,7 +1185,7 @@
         460
       ],
       "flags": {},
-      "order": 14,
+      "order": 13,
       "mode": 0,
       "inputs": [
         {
@@ -1293,15 +1283,15 @@
       8,
       12,
       0,
-      14,
+      13,
       0,
       "INT"
     ],
     [
       9,
+      12,
+      1,
       13,
-      0,
-      14,
       1,
       "INT"
     ],
@@ -1309,15 +1299,15 @@
       10,
       12,
       0,
-      15,
+      14,
       1,
       "INT"
     ],
     [
       11,
-      13,
-      0,
-      15,
+      12,
+      1,
+      14,
       2,
       "INT"
     ],
@@ -1325,7 +1315,7 @@
       12,
       2,
       0,
-      18,
+      17,
       0,
       "MODEL"
     ],
@@ -1333,55 +1323,55 @@
       13,
       11,
       0,
-      18,
+      17,
       1,
       "CONDITIONING"
     ],
     [
       14,
-      17,
+      16,
       0,
-      19,
+      18,
       0,
       "NOISE"
     ],
     [
       15,
-      18,
+      17,
       0,
-      19,
+      18,
       1,
       "GUIDER"
     ],
     [
       16,
-      16,
+      15,
       0,
-      19,
+      18,
       2,
       "SAMPLER"
     ],
     [
       17,
-      15,
+      14,
       0,
-      19,
+      18,
       3,
       "SIGMAS"
     ],
     [
       18,
-      14,
+      13,
       0,
-      19,
+      18,
       4,
       "LATENT"
     ],
     [
       19,
-      19,
+      18,
       0,
-      20,
+      19,
       0,
       "LATENT"
     ],
@@ -1389,15 +1379,15 @@
       20,
       4,
       0,
-      20,
+      19,
       1,
       "VAE"
     ],
     [
       21,
-      20,
+      19,
       0,
-      21,
+      20,
       0,
       "IMAGE"
     ],
@@ -1466,7 +1456,7 @@
         2020,
         750,
         340,
-        446
+        406
       ],
       "color": "#3f789e",
       "flags": {}
