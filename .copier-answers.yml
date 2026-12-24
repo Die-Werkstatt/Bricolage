@@ -1,10 +1,11 @@
 # Changes here will be overwritten by Copier. Do not edit by hand.
-_commit: v0.14.0
+_commit: v0.18.0
 _src_path: https://github.com/sandrogekeler/AllesSandro.git
 aislop: true
 claude_action: true
 default_branch: main
 description: Tools and workflows for 3D projects
+gemini_action: false
 kind: other
 languages:
 - python
