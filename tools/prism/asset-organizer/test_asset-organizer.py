@@ -5,6 +5,7 @@ What the stand-in does was copied from runs of Prism 2.1.5.
 
 import copy
 import json
+import ntpath
 import os
 import sys
 from pathlib import Path
@@ -194,6 +195,20 @@ def test_renamed_only_whole_words(before, after):
 
 def test_moved_leaves_similar_names():
     assert project.moved("Props/Carpet", "Props/Car", "X") == "Props/Carpet"
+
+
+@pytest.mark.parametrize(
+    ("path", "result"),
+    [
+        ("Car", "X\\Truck"),
+        ("Car\\Rig", "X\\Truck\\Rig"),
+        ("car/Rig", "X/Truck/Rig"),
+        ("Carpet", "Carpet"),
+    ],
+)
+def test_moved_on_windows(monkeypatch, path, result):
+    monkeypatch.setattr(project, "os", SimpleNamespace(path=ntpath, sep="\\"))
+    assert project.moved(path, "Car", "X\\Truck") == result
 
 
 def test_rename_updates_files_and_info(core):

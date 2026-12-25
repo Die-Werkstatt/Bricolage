@@ -38,7 +38,9 @@ def moved(path, old, new):
         return path
     result = os.path.join(new, rest) if rest else os.path.normpath(new)
     # Prism stores some paths with forward slashes on Windows.
-    return result.replace(os.sep, "/") if os.sep not in path else result
+    if "/" in path and os.sep not in path:
+        return result.replace(os.sep, "/")
+    return result
 
 
 def with_assets_moved(data, old, new):
