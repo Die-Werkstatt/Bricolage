@@ -14,8 +14,8 @@ not load that directory itself reads `working.md`, `writing.md` and
 
 ## Stack
 
-- Houdini 22 and 21, Maya 2027, Blender 5.3. Each tool runs in its app's own
-  Python: 3.13, except Houdini 21 on 3.11 (below).
+- Houdini 22 and 21, Maya 2027, Blender 5.3, Prism 2.1.5. Each tool runs in its
+  app's own Python: 3.13, except Houdini 21 on 3.11 (below).
 - ComfyUI workflows as JSON.
 - Python 3.13 for the repo's own scripts and tests (`scripts/`, `tests/`).
 - pytest for logic that runs without an app, ruff through aislop for lint.
