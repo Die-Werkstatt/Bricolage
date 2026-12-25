@@ -11,7 +11,7 @@ also be downloaded straight from its folder.
 
 ## Tools
 
-None yet.
+- [previs](tools/comfyui/previs/) (ComfyUI): previs frames from a layout and up to four optional reference images
 
 ## Licence
 
