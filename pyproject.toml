@@ -1,0 +1,6 @@
+# Bricolage is a collection of tools, not a package: this file only configures
+# pytest. Each tool's own tests live in tools/<host>/<tool>/tests/.
+[tool.pytest.ini_options]
+testpaths = ["tests", "tools"]
+# importlib: two tools may both have tests/test_core.py without a clash.
+addopts = "--import-mode=importlib"

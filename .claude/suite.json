@@ -11,6 +11,10 @@
         "run": "python3 -m pytest -q"
       },
       {
+        "name": "tools",
+        "run": "python3 scripts/release.py check"
+      },
+      {
         "name": "aislop",
         "run": "npx --yes aislop@0.16.0 ci"
       },
