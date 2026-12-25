@@ -26,6 +26,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# Tool zips from scripts/release.py
+dist/
+
 # App backups
 backup/
 *.blend1
