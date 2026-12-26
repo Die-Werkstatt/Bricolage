@@ -9,6 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script type="module" src="/about.js"></script>
 <script type="module" src="/main.js"></script>
 </head>
 <body>
@@ -23,7 +24,7 @@
         <p>Small tools for 3D work. Each one is its own download.</p>
       </div>
       <fieldset>
-        <legend aria-live="polite">How do you want to install it?</legend>
+        <legend aria-live="polite">How do you want to install?</legend>
         <div class="ways">
           <label class="way"><input type="radio" name="way" value="zip" checked>Manual download</label>
           <label class="way"><input type="radio" name="way" value="wizard" disabled>Install wizard<span class="status">Planned</span></label>
@@ -75,7 +76,7 @@
               <p class="about">Makes a previs frame from a layout and reference images.</p>
               <div class="actions">
                 <a class="button" href="/download/comfyui/previs.zip" download>Download zip</a>
-                <a href="https://github.com/Die-Werkstatt/Bricolage/tree/main/tools/comfyui/previs#readme" aria-label="Learn more about Previs">Learn more</a>
+                <button type="button" class="text" data-opens="about-previs" aria-haspopup="dialog" aria-label="Learn more about Previs">Learn more</button>
               </div>
             </div>
             <ol class="parts">
@@ -86,6 +87,191 @@
               <li>Light, colour and style</li>
             </ol>
           </div>
+          <dialog class="more" id="about-previs" aria-labelledby="about-previs-name" closedby="any">
+            <div class="sheet">
+              <form method="dialog"><button class="text">Close</button></form>
+              <h2 id="about-previs-name">Previs</h2>
+              <p class="host">For ComfyUI 0.49 or later</p>
+              <p class="about">Load the reference images you have, switch off the rest and describe the shot. It runs FLUX.2 klein 4B and needs no custom nodes.</p>
+              <figure>
+                <div class="scroller" tabindex="0" role="group" aria-label="Node layout">
+                  <svg class="graph" viewBox="0 -64 2420 1200" role="img" aria-label="Five image nodes, three model nodes and a prompt lead to one Generate node, which saves the picture. Image 2 is switched off.">
+                    <path d="M0 0h400v384h-400Z" class="group"/><text x="0" y="-20" class="group-name">Models</text>
+                    <path d="M0 488h400v646h-400Z" class="group"/><text x="0" y="468" class="group-name">Prompt</text>
+                    <path d="M1540 0h340v568h-340Z" class="group"/><text x="1540" y="-20" class="group-name">Generate</text>
+                    <path d="M1540 672h340v262h-340Z" class="group"/><text x="1540" y="652" class="group-name">Frame</text>
+                    <path d="M1920 0h460v468h-460Z" class="group"/><text x="1920" y="-20" class="group-name">Result</text>
+                    <path d="M1920 572h460v370h-460Z" class="group"/><text x="1920" y="552" class="group-name">Read me</text>
+                    <path d="M440 0h1064v1134h-1064Z" class="group"/><text x="440" y="-20" class="group-name">References</text>
+                    <g class="wires">
+                      <path d="M380 633C424 633 424 976 380 976"/>
+                      <path d="M380 855C424 855 424 998 380 998"/>
+                      <path d="M380 987C424 987 424 1090 380 1090"/>
+                      <path d="M380 1079C782 1079 782 49 1184 49"/>
+                      <path d="M380 314C782 314 782 83 1184 83"/>
+                      <path d="M770 195C977 195 977 116 1184 116" class="image-wire"/>
+                      <path d="M1102 195C1143 195 1143 150 1184 150" class="off-wire"/>
+                      <path d="M770 567C977 567 977 184 1184 184" class="image-wire"/>
+                      <path d="M1102 567C1143 567 1143 217 1184 217" class="image-wire"/>
+                      <path d="M770 939C977 939 977 251 1184 251" class="image-wire"/>
+                      <path d="M1860 725C1904 725 1904 847 1860 847"/>
+                      <path d="M1860 759C1904 759 1904 881 1860 881"/>
+                      <path d="M1860 725C1904 725 1904 53 1860 53"/>
+                      <path d="M1860 759C1904 759 1904 87 1860 87"/>
+                      <path d="M380 70C970 70 970 410 1560 410"/>
+                      <path d="M1484 150C1524 150 1520 432 1560 432"/>
+                      <path d="M1860 314C1904 314 1904 495 1860 495"/>
+                      <path d="M1860 421C1904 421 1904 504 1860 504"/>
+                      <path d="M1860 192C1904 192 1904 513 1860 513"/>
+                      <path d="M1860 70C1904 70 1904 522 1860 522"/>
+                      <path d="M1860 864C1904 864 1904 531 1860 531"/>
+                      <path d="M1860 513C1900 513 1900 44 1940 44"/>
+                      <path d="M380 314C1160 314 1160 66 1940 66"/>
+                      <path d="M2360 55C2404 55 2404 280 2360 280" class="image-wire"/>
+                      <path d="M380 192C424 192 424 1068 380 1068"/>
+                    </g>
+                    <g class="node" transform="translate(20 20)">
+                      <path d="M0 0H360V100H0Z"/>
+                      <text x="20" y="44">Model</text>
+                      <text x="20" y="84" class="value">FLUX.2 klein 4B</text>
+                    </g>
+                    <g class="node" transform="translate(20 142)">
+                      <path d="M0 0H360V100H0Z"/>
+                      <text x="20" y="44">Text encoder</text>
+                      <text x="20" y="84" class="value">Qwen3 4B</text>
+                    </g>
+                    <g class="node" transform="translate(20 264)">
+                      <path d="M0 0H360V100H0Z"/>
+                      <text x="20" y="44">VAE</text>
+                      <text x="20" y="84" class="value">FLUX.2 VAE</text>
+                    </g>
+                    <g class="node" transform="translate(20 508)">
+                      <path d="M0 0H360V250H0Z"/>
+                      <text x="20" y="44">Image roles</text>
+                      <text x="20" y="84" class="value">Image 1 is the layout</text>
+                      <text x="20" y="126" class="value">Image 3 is the subject</text>
+                      <text x="20" y="168" class="value">Image 4 is the location</text>
+                      <text x="20" y="210" class="value">Image 5 sets the style</text>
+                    </g>
+                    <g class="node" transform="translate(20 780)">
+                      <path d="M0 0H360V150H0Z"/>
+                      <text x="20" y="44">Scene</text>
+                      <text x="20" y="84" class="value">A cinematic previs</text>
+                      <text x="20" y="126" class="value">frame.</text>
+                    </g>
+                    <g class="node" transform="translate(20 952)">
+                      <path d="M0 0H360V70H0Z"/>
+                      <text x="20" y="48">Roles + scene</text>
+                    </g>
+                    <g class="node" transform="translate(20 1044)">
+                      <path d="M0 0H360V70H0Z"/>
+                      <text x="20" y="48">Encode prompt</text>
+                    </g>
+                    <g class="node" transform="translate(1560 20)">
+                      <path d="M0 0H300V100H0Z"/>
+                      <text x="20" y="44">Steps</text>
+                      <text x="20" y="84" class="value">4 steps</text>
+                    </g>
+                    <g class="node" transform="translate(1560 142)">
+                      <path d="M0 0H300V100H0Z"/>
+                      <text x="20" y="44">Sampler</text>
+                      <text x="20" y="84" class="value">euler</text>
+                    </g>
+                    <g class="node" transform="translate(1560 264)">
+                      <path d="M0 0H300V100H0Z"/>
+                      <text x="20" y="44">Seed</text>
+                      <text x="20" y="84" class="value">20261214</text>
+                    </g>
+                    <g class="node" transform="translate(1560 386)">
+                      <path d="M0 0H300V70H0Z"/>
+                      <text x="20" y="48">Guider</text>
+                    </g>
+                    <g class="node" transform="translate(1560 478)">
+                      <path d="M0 0H300V70H0Z"/>
+                      <text x="20" y="48">Generate</text>
+                    </g>
+                    <g class="node" transform="translate(1560 692)">
+                      <path d="M0 0H300V100H0Z"/>
+                      <text x="20" y="44">Frame size</text>
+                      <text x="20" y="84" class="value">16:9</text>
+                    </g>
+                    <g class="node" transform="translate(1560 814)">
+                      <path d="M0 0H300V100H0Z"/>
+                      <text x="20" y="44">Images</text>
+                      <text x="20" y="84" class="value">1 image</text>
+                    </g>
+                    <g class="node" transform="translate(1940 20)">
+                      <path d="M0 0H420V70H0Z"/>
+                      <text x="20" y="48">Decode</text>
+                    </g>
+                    <g class="node" transform="translate(1940 112)">
+                      <path d="M0 0H420V336H0Z"/>
+                      <text x="20" y="44">Save</text>
+                      <path d="M12 72H408V324H12Z" class="signal"/>
+                      <g transform="translate(12 101) scale(1.38)"><path d="M0 0H286V161H0Z" class="signal"/><circle cx="214" cy="62" r="34" class="ground"/><path d="M0 126L46 84 78 104 128 58 176 104 204 88 286 126Z" class="ink"/><path d="M0 126H286V161H0Z" class="soft"/><path d="M84 68h70v52h-70Z M158 84h20l14 18v18h-34Z" class="ground"/><path d="M104 120a11 11 0 1 0 .1 0Z M150 120a11 11 0 1 0 .1 0Z M176 120a11 11 0 1 0 .1 0Z" class="ground"/></g>
+                    </g>
+                    <g class="node" transform="translate(1940 592)">
+                      <path d="M0 0H420V330H0Z"/>
+                      <text x="20" y="44">How to use</text>
+                      <text x="20" y="84" class="value">1. Load references</text>
+                      <text x="20" y="130" class="value">2. Describe the scene</text>
+                      <text x="20" y="176" class="value">3. Set the frame</text>
+                      <text x="20" y="222" class="value">4. Choose how many</text>
+                      <text x="20" y="268" class="value">5. Run</text>
+                    </g>
+                    <g class="node" transform="translate(460 20)">
+                      <path d="M0 0H310V350H0Z"/>
+                      <g class="number"><circle cx="36" cy="37" r="22"/><text x="36" y="48">1</text></g>
+                      <text x="72" y="48">Layout</text>
+                      <path d="M12 72H298V338H12Z" class="picture"/>
+                      <g transform="translate(12 177) scale(1.00)"><path d="M0 126H286M0 146H286M143 126V161M60 126L20 161M226 126L266 161" class="line"/><path d="M84 74h70v46h-70Z M158 90h34v30h-34Z" class="line"/></g>
+                    </g>
+                    <g class="node off-node" transform="translate(792 20)">
+                      <path d="M0 0H310V350H0Z"/>
+                      <g class="number"><circle cx="36" cy="37" r="22"/><text x="36" y="48">2</text></g>
+                      <text x="72" y="48">Camera, off</text>
+                      <path d="M12 72H298V338H12Z" class="picture"/>
+                      <g transform="translate(12 177) scale(1.00)"><path d="M40 126L230 40V146Z" class="line"/><path d="M28 112h34v26h-34Z" class="mark"/></g>
+                    </g>
+                    <g class="node" transform="translate(460 392)">
+                      <path d="M0 0H310V350H0Z"/>
+                      <g class="number"><circle cx="36" cy="37" r="22"/><text x="36" y="48">3</text></g>
+                      <text x="72" y="48">Subject</text>
+                      <path d="M12 72H298V338H12Z" class="picture"/>
+                      <g transform="translate(12 177) scale(1.00)"><path d="M84 68h70v52h-70Z M158 84h20l14 18v18h-34Z" class="mark"/><path d="M104 120a11 11 0 1 0 .1 0Z M150 120a11 11 0 1 0 .1 0Z M176 120a11 11 0 1 0 .1 0Z" class="mark"/></g>
+                    </g>
+                    <g class="node" transform="translate(792 392)">
+                      <path d="M0 0H310V350H0Z"/>
+                      <g class="number"><circle cx="36" cy="37" r="22"/><text x="36" y="48">4</text></g>
+                      <text x="72" y="48">Location</text>
+                      <path d="M12 72H298V338H12Z" class="picture"/>
+                      <g transform="translate(12 177) scale(1.00)"><path d="M0 126L46 84 78 104 128 58 176 104 204 88 286 126Z" class="mark"/><path d="M0 126H286V161H0Z" class="soft"/></g>
+                    </g>
+                    <g class="node" transform="translate(460 764)">
+                      <path d="M0 0H310V350H0Z"/>
+                      <g class="number"><circle cx="36" cy="37" r="22"/><text x="36" y="48">5</text></g>
+                      <text x="72" y="48">Style</text>
+                      <path d="M12 72H298V338H12Z" class="picture"/>
+                      <g transform="translate(12 177) scale(1.00)"><path d="M0 -110H96V161H0Z" class="ink"/><path d="M96 -110H192V161H96Z" class="signal"/><path d="M192 -110H286V161H192Z" class="soft"/></g>
+                    </g>
+                    <g class="node" transform="translate(1184 20)">
+                      <path d="M0 0H300V260H0Z"/>
+                      <text x="20" y="44">Add references</text>
+                      <text x="20" y="84" class="value">Layout</text>
+                      <text x="20" y="126" class="value">Subject</text>
+                      <text x="20" y="168" class="value">Location</text>
+                      <text x="20" y="210" class="value">Style</text>
+                    </g>
+                  </svg>
+                </div>
+                <figcaption>The node layout, with drawn pictures. Image 2 is switched off.</figcaption>
+              </figure>
+              <div class="actions">
+                <a class="button" href="/download/comfyui/previs.zip" download>Download zip</a>
+                <a href="https://github.com/Die-Werkstatt/Bricolage/tree/main/tools/comfyui/previs#readme">Read me on GitHub</a>
+              </div>
+            </div>
+          </dialog>
         </article>
         <article data-tool="prism/asset-organizer">
           <div class="rail">
@@ -129,7 +315,7 @@
               <p class="about">Adds actions to the right-click menu of the Project Browser.</p>
               <div class="actions">
                 <a class="button" href="/download/prism/asset-organizer.zip" download>Download zip</a>
-                <a href="https://github.com/Die-Werkstatt/Bricolage/tree/main/tools/prism/asset-organizer#readme" aria-label="Learn more about Asset Organizer">Learn more</a>
+                <button type="button" class="text" data-opens="about-asset-organizer" aria-haspopup="dialog" aria-label="Learn more about Asset Organizer">Learn more</button>
               </div>
             </div>
             <ol class="parts">
@@ -139,6 +325,45 @@
               <li>Restore deleted</li>
             </ol>
           </div>
+          <dialog class="more" id="about-asset-organizer" aria-labelledby="about-asset-organizer-name" closedby="any">
+            <div class="sheet">
+              <form method="dialog"><button class="text">Close</button></form>
+              <h2 id="about-asset-organizer-name">Asset Organizer</h2>
+              <p class="host">For Prism 2.1</p>
+              <p class="about">Right-click an asset or folder in the Project Browser to rename, move or delete it. Its files and its shots follow. Scenes that load it have to be relinked by hand.</p>
+              <figure class="project" data-demo>
+                <div class="menu">
+                  <button type="button" data-do="rename"><b>1</b>Rename</button>
+                  <button type="button" data-do="move"><b>2</b>Move</button>
+                  <button type="button" data-do="remove"><b>3</b>Delete</button>
+                  <button type="button" data-do="restore" disabled><b>4</b>Restore deleted</button>
+                </div>
+                <div class="board" aria-hidden="true">
+                  <div class="tree">
+                    <h3>Assets</h3>
+                    <div class="row folder" data-row="Props">Props</div>
+                    <div class="row asset" data-row="asset">
+                      <span class="label" data-name>Car</span>
+                      <span class="file"><span data-name>Car</span>_Model_v0003.hip</span>
+                    </div>
+                    <div class="row folder inner" data-row="Crate">Crate</div>
+                    <div class="row folder" data-row="Vehicles">Vehicles</div>
+                    <div class="row folder trash" data-row="Trash">Trash</div>
+                  </div>
+                  <div class="shot">
+                    <h3>Shot sh010 uses</h3>
+                    <div class="row folder">Crate</div>
+                    <div class="row"><span class="label" data-name data-used>Car</span></div>
+                  </div>
+                </div>
+                <figcaption role="status">Try the four actions on the asset.</figcaption>
+              </figure>
+              <div class="actions">
+                <a class="button" href="/download/prism/asset-organizer.zip" download>Download zip</a>
+                <a href="https://github.com/Die-Werkstatt/Bricolage/tree/main/tools/prism/asset-organizer#readme">Read me on GitHub</a>
+              </div>
+            </div>
+          </dialog>
         </article>
       </div>
     </main>

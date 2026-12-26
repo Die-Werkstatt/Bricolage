@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tools=$(grep -oP 'href="/download/\K[a-z0-9/-]+(?=\.zip")' site/public/index.html)
+          tools=$(grep -oP 'href="/download/\K[a-z0-9/-]+(?=\.zip")' site/public/index.html | sort -u)
           for tool in $tools; do
             tag=$(python3 scripts/release.py tag "$tool")
             mkdir -p "site/public/download/${tool%/*}"

@@ -16,11 +16,11 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.45 "Barlow", sans-serif; }
-h1, h2, p, ol { margin: 0; }
+h1, h2, h3, p, ol, figure { margin: 0; }
 a { color: inherit; text-underline-offset: 3px; }
 a:hover { color: var(--signal-deep); }
-a:focus-visible, .way:has(:focus-visible) { outline: 3px solid var(--signal-deep); outline-offset: 3px; }
-h1, h2, legend, .wordmark, .button, .way, .parts li::before { font-family: "Barlow Condensed", sans-serif; font-weight: 600; }
+a:focus-visible, button:focus-visible, .scroller:focus-visible, .way:has(:focus-visible) { outline: 3px solid var(--signal-deep); outline-offset: 3px; }
+h1, h2, h3, legend, .wordmark, .button, .menu button, .label, .way, .parts li::before { font-family: "Barlow Condensed", sans-serif; font-weight: 600; }
 
 /* The tools fly past the edges of their column, but never widen the page. */
 .page { overflow: clip; min-height: 100svh; display: flex; flex-direction: column; }
@@ -83,18 +83,81 @@ h2 { font-size: 44px; line-height: 1; }
 .host { margin-top: 10px; font-weight: 500; }
 .about { margin-top: 10px; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; }
-.actions a { padding-block: 12px; }
+.actions a, .text { padding-block: 12px; }
+.text { padding-inline: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.text:hover { color: var(--signal-deep); }
 .actions .button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; background: var(--ink); color: var(--ground); font-size: 22px; text-decoration: none; }
 .actions .button:hover { background: var(--signal); color: var(--ink); }
 .parts { display: flex; flex-direction: column; gap: 5px; padding: 6px 0 0; list-style: none; counter-reset: part; }
 .parts li { display: flex; gap: 10px; align-items: baseline; counter-increment: part; }
 .parts li::before { content: counter(part); min-width: 12px; font-size: 19px; }
 
+/* The "Learn more" pop-ups. */
+.more { width: min(1140px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; background: var(--ground); color: var(--ink); overscroll-behavior: contain; opacity: 0; translate: 0 24px; transition: opacity 0.25s, translate 0.25s, overlay 0.25s allow-discrete, display 0.25s allow-discrete; }
+.more::backdrop { background: rgb(20 20 20 / 0.6); opacity: 0; transition: opacity 0.25s, overlay 0.25s allow-discrete, display 0.25s allow-discrete; }
+.more[open], .more[open]::backdrop { opacity: 1; translate: 0; }
+@starting-style {
+  .more[open] { opacity: 0; translate: 0 24px; }
+  .more[open]::backdrop { opacity: 0; }
+}
+.sheet { padding: 28px clamp(20px, 3.5vw, 40px) 32px; }
+.more form { float: right; margin-top: -8px; }
+.more .about { max-width: 62ch; }
+.more figure { margin-top: 28px; }
+.more figcaption { margin-top: 14px; color: var(--muted); font-size: 16px; }
+/* On a phone the layout is wider than the screen and scrolls. */
+.scroller { overflow-x: auto; overscroll-behavior-x: contain; }
+
+/* The node layout of a workflow. */
+.graph { display: block; width: 100%; min-width: 880px; height: auto; font: 600 38px "Barlow Condensed", sans-serif; }
+.group { fill: var(--shade); }
+.group-name { fill: var(--ink); font-size: 42px; }
+.wires { fill: none; stroke: var(--ink); stroke-width: 5; }
+.image-wire { stroke: var(--signal); stroke-width: 8; }
+.off-wire { stroke: var(--muted); stroke-dasharray: 10 14; }
+.node > path:first-child { fill: var(--ink); }
+.node > text { fill: var(--ground); }
+.node .value { font: 400 34px "Barlow", sans-serif; }
+.node .picture { fill: var(--ground); }
+.node .number text { font-size: 30px; }
+.graph .line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.graph .mark { fill: var(--ink); }
+.graph .soft { fill: var(--shade); }
+.off-node > path:first-child { fill: var(--muted); }
+.off-node .line, .off-node .mark { opacity: 0.4; }
+
+/* The project that Asset Organizer is tried on. */
+.project { --height: 44px; }
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.menu button { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border: 0; background: var(--ink); color: var(--ground); font-size: 22px; line-height: 1.1; text-align: left; cursor: pointer; }
+.menu b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ground); color: var(--ink); font-size: 17px; }
+.menu button:hover { background: var(--signal); color: var(--ink); }
+.menu button:disabled { background: var(--shade); color: var(--muted); cursor: default; }
+.board { display: grid; grid-template-columns: 1.7fr 1fr; gap: 8px; margin-top: 8px; }
+.board > div { padding: 20px 24px 24px; background: var(--shade); }
+h3 { margin-bottom: 8px; font-size: 24px; line-height: 1.2; }
+.row { display: flex; align-items: center; min-height: var(--height); }
+.tree { position: relative; height: calc(6 * var(--height) + 82px); }
+.tree .row { position: absolute; inset-inline: 24px; top: 57px; translate: 0 calc(var(--line) * var(--height)); transition: translate 0.55s cubic-bezier(0.5, 0, 0.2, 1); }
+.tree .inner { padding-left: 34px; }
+.folder::before { content: ""; width: 22px; height: 16px; margin-right: 12px; background: var(--ink); clip-path: polygon(0 0, 42% 0, 52% 18%, 100% 18%, 100% 100%, 0 100%); }
+.tree .asset { z-index: 1; display: block; margin-left: 34px; padding-top: 4px; min-height: calc(2 * var(--height)); }
+.label { display: inline-block; min-width: 1.6em; padding: 3px 12px; background: var(--signal); font-size: 22px; line-height: 30px; white-space: pre; transition: opacity 0.3s; }
+.file { display: block; padding-left: 12px; line-height: var(--height); }
+.gone { opacity: 0; }
+@media (max-width: 700px) {
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu button { padding: 0 12px; }
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .board > div { padding-inline: 16px; }
+  .tree .row { inset-inline: 16px; }
+}
+
 footer { border-top: 2.5px solid var(--ink); font-size: 16px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px 36px; }
 .maker { display: flex; align-items: center; gap: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .place { transition: none; }
+  .place, .more, .more::backdrop, .tree .row, .label { transition: none; }
   .tool, .hanger:not(.off) .place { cursor: auto; }
 }

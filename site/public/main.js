@@ -183,7 +183,7 @@ function move(event) {
   }
   const over = wayUnder(hand.x, hand.y);
   ways.forEach((way) => way.classList.toggle("under", way === over));
-  const text = over ? `Let go to download ${tool.name}` : `Drop ${tool.name} below to download it`;
+  const text = over ? `Let go to download ${tool.name}` : `Drop ${tool.name} below to download`;
   if (legend.textContent !== text) say(text);
 }
 
@@ -214,7 +214,10 @@ function downloaded(tool) {
 function start() {
   hang();
   tools.forEach((tool, index) => {
-    tool.link.addEventListener("click", () => downloaded(tools[index]));
+    // The button on the page and the one in the pop-up.
+    tool.hanger.closest("article").addEventListener("click", (event) => {
+      if (event.target.closest("[download]")) downloaded(tools[index]);
+    });
     tool.body.spin = index % 2 ? -0.5 : 0.45;
   });
   page.addEventListener("pointerdown", down);

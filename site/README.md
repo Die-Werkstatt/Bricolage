@@ -2,7 +2,7 @@
 
 `public/` is the whole site: one page, its style, fonts and favicon.
 `main.js` lets a visitor drag the tools off the rail, `swing.js` holds how a
-tool moves. Cloudflare Pages serves it at `bricolage-site.pages.dev`
+tool moves, `about.js` runs the "Learn more" pop-ups. Cloudflare Pages serves it at `bricolage-site.pages.dev`
 (`wrangler.jsonc`).
 
 `.github/workflows/site.yml` deploys it on every push to `main` that touches
@@ -13,12 +13,14 @@ to a tool that has no release fails the deploy, and the site stays as it was.
 
 ## Add a tool
 
-1. Copy an `<article>` in `public/index.html`. Set `data-tool` and the
-   download link to `<host>/<tool>`, and the "Learn more" link to its folder.
+1. Copy an `<article>` in `public/index.html`. Set `data-tool` and both
+   download links to `<host>/<tool>`, and the read me link to its folder.
 2. Draw it as a hand tool, one numbered part per feature. The first group,
    `place`, is the outline that stays behind; the second, `tool`, moves.
 3. In `DRAWINGS` in `public/main.js`, add the point it hangs from and its
    outline.
+4. In its `<dialog>`, say what it does and show it at work in a drawing. Draw
+   only what the tool really does, and call a drawn picture drawn.
 
 ## Preview
 
