@@ -1,4 +1,4 @@
-import { STEP, hold, letGo, lowest, makeTool, place, step } from "/swing.js";
+import { STEP, brush, hold, letGo, lowest, makeTool, place, step } from "/swing.js";
 
 // Where each drawing hangs, and its outline, in the units of its viewBox.
 const DRAWINGS = {
@@ -22,6 +22,7 @@ const ways = [...document.querySelectorAll(".way")].filter((way) => way.querySel
 
 let tools = [];
 let hand = null;
+let passing = { x: 0, time: 0 };
 let frame = 0;
 let last = 0;
 let owed = 0;
@@ -153,16 +154,18 @@ function down(event) {
   hand = { tool, id, x, y, from: { x, y } };
 }
 
-function brush(event) {
+function pass(event) {
+  const time = (event.timeStamp - passing.time) / 1000;
+  const way = event.clientX - passing.x;
+  passing = { x: event.clientX, time: event.timeStamp };
   const tool = event.pointerType === "mouse" && !event.buttons && toolAt(event.target);
-  if (tool?.state !== "hung") return;
-  const push = Math.max(-14, Math.min(14, event.movementX)) * 0.04;
-  tool.body.spin = Math.max(-2.5, Math.min(2.5, tool.body.spin - push));
+  if (tool?.state !== "hung" || !way || time <= 0) return;
+  brush(tool.body, way / time, time);
   wake();
 }
 
 function move(event) {
-  if (!hand) return brush(event);
+  if (!hand) return pass(event);
   if (event.pointerId !== hand.id) return;
   const { tool, from } = hand;
   hand.x = event.clientX;
@@ -212,7 +215,7 @@ function start() {
   hang();
   tools.forEach((tool, index) => {
     tool.link.addEventListener("click", () => downloaded(tools[index]));
-    tool.body.spin = index % 2 ? -1.1 : 1;
+    tool.body.spin = index % 2 ? -0.5 : 0.45;
   });
   page.addEventListener("pointerdown", down);
   page.addEventListener("pointermove", move);

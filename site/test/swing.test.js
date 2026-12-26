@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { STEP, hold, letGo, lowest, makeTool, step } from "../public/swing.js";
+import { STEP, brush, hold, letGo, lowest, makeTool, step } from "../public/swing.js";
 
 const FLOOR = 900;
 const corners = [[10, 60], [360, 34], [360, 202], [100, 300], [54, 300]].map(([x, y]) => ({ x, y }));
@@ -20,6 +20,32 @@ test("a hung tool swings out and rests", () => {
   run(tool, 12, () => { widest = Math.max(widest, Math.abs(tool.angle)); });
   assert.ok(widest > 0.1, `swung ${widest}`);
   assert.ok(Math.abs(tool.angle) < 0.01, `rests at ${tool.angle}`);
+});
+
+// The pointer crosses 350 px, the width of the tool, and reports its place every `every` seconds.
+function passOver(speed, every) {
+  const tool = hung();
+  let widest = 0;
+  let next = 0;
+  run(tool, 350 / speed + 2, (time) => {
+    if (time * speed < 350 && time >= next) {
+      brush(tool, speed, every);
+      next += every;
+    }
+    widest = Math.max(widest, Math.abs(tool.angle));
+  });
+  return widest;
+}
+
+test("a slow pointer moves a tool less than a fast one", () => {
+  const [slow, middle, fast] = [80, 400, 2000].map((speed) => passOver(speed, 1 / 60));
+  assert.ok(slow < middle && middle < fast, `swung ${slow}, ${middle}, ${fast}`);
+  assert.ok(slow < 0.05, `a slow pointer swung it ${slow}`);
+  assert.ok(fast < 0.15, `a fast pointer swung it ${fast}`);
+});
+
+test("a tool swings the same at any pointer rate", () => {
+  assert.ok(Math.abs(passOver(400, 1 / 60) - passOver(400, 1 / 120)) < 0.01);
 });
 
 test("a falling tool lands on the floor", () => {

@@ -3,6 +3,7 @@
 export const STEP = 1 / 240;
 const GRAVITY = 2200;
 const MAX_SPIN = 14;
+const MAX_BRUSH = 0.6;
 
 const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
@@ -49,6 +50,12 @@ export function place(tool, local) {
 
 export function lowest(tool) {
   return Math.max(...tool.outline.map((c) => place(tool, c).y));
+}
+
+/** A pointer passing over a hung tool at `speed` for `time` drags it along, never faster than it moves itself. */
+export function brush(tool, speed, time) {
+  const spin = clamp(-speed * 0.0004, MAX_BRUSH);
+  if (spin * (spin - tool.spin) > 0) tool.spin += (spin - tool.spin) * Math.min(1, time / 0.12);
 }
 
 function swing(tool, drag) {
