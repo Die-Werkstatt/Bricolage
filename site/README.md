@@ -2,11 +2,11 @@
 
 `public/` is the whole site: one page, its style, fonts and favicon.
 `main.js` lets a visitor drag the tools off the rail, `swing.js` holds how a
-tool moves, `about.js` runs the "Learn more" pop-ups. Cloudflare Pages serves it at `bricolage-site.pages.dev`
-(`wrangler.jsonc`).
+tool moves, `about.js` runs the "Learn more" pop-ups. It is not online yet. Its address on
+Cloudflare Pages will be `bricolage-site.pages.dev` (`wrangler.jsonc`).
 
-`.github/workflows/site.yml` deploys it on every push to `main` that touches
-`site/`, and after `tool-release` has released a tool. It copies the zip of
+`.github/workflows/site.yml` deploys it, only when started by hand (Actions >
+site > Run workflow). It copies the zip of
 each tool's current release to `download/<host>/<tool>.zip`, for every
 download link in `index.html`. The links never change with a version. A link
 to a tool that has no release fails the deploy, and the site stays as it was.

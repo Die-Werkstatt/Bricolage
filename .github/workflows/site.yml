@@ -1,16 +1,8 @@
 # Project-owned. Deploys site/ to Cloudflare Pages with the zip of each tool's
-# current release. A release made with the workflow token starts no `release`
-# event, so the deploy follows the tool-release workflow instead.
+# current release. Starts only by hand until the site is public.
 name: site
 
 on:
-  push:
-    branches: [main]
-    paths: ['site/**', '.github/workflows/site.yml']
-  workflow_run:
-    workflows: [tool-release]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +13,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
