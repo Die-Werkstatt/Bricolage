@@ -26,8 +26,9 @@ let passing = { x: 0, time: 0 };
 let frame = 0;
 let last = 0;
 let owed = 0;
-let width = 0;
+let size = "";
 let floor = 0;
+let fits = false;
 let said = 0;
 
 function say(text) {
@@ -42,7 +43,10 @@ function announce(name) {
 
 /** Reads where the tools hang on the page and puts every one on its hook. */
 function hang() {
-  width = page.offsetWidth;
+  size = `${page.offsetWidth} ${page.offsetHeight}`;
+  // Without a page to scroll, a finger can pull a tool in any direction.
+  fits = page.offsetHeight <= innerHeight;
+  page.classList.toggle("fits", fits);
   tools = [...document.querySelectorAll("[data-tool]")].map((article) => {
     const hanger = article.querySelector(".hanger");
     const svg = hanger.querySelector("svg");
@@ -173,7 +177,7 @@ function move(event) {
   const dx = Math.abs(hand.x - from.x);
   const dy = Math.abs(hand.y - from.y);
   if (tool.state !== "held") {
-    const scrolling = event.pointerType === "touch" && dy > dx;
+    const scrolling = !fits && event.pointerType === "touch" && dy > dx;
     if (scrolling || Math.hypot(dx, dy) < 5) return;
     page.setPointerCapture(event.pointerId);
     floor = footer.getBoundingClientRect().top + scrollY;
@@ -225,7 +229,7 @@ function start() {
   page.addEventListener("pointerup", up);
   page.addEventListener("pointercancel", up);
   new ResizeObserver(() => {
-    if (page.offsetWidth === width) return;
+    if (size === `${page.offsetWidth} ${page.offsetHeight}`) return;
     hang();
     tools.forEach(draw);
   }).observe(page);

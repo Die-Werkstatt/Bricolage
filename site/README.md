@@ -21,6 +21,8 @@ to a tool that has no release fails the deploy, and the site stays as it was.
    outline.
 4. In its `<dialog>`, say what it does and show it at work in a drawing. Draw
    only what the tool really does, and call a drawn picture drawn.
+5. The page and each pop-up fill one screen without a scroll bar. Check them
+   from 360 x 640 to a large monitor.
 
 ## Preview
 
