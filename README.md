@@ -11,7 +11,7 @@ also be downloaded straight from its folder.
 
 ## Tools
 
-None yet.
+- [video-depth](tools/comfyui/video-depth/) (ComfyUI): a depth map for every frame of a video, for DaVinci Resolve
 
 ## Licence
 
