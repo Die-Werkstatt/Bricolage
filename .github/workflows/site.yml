@@ -1,0 +1,58 @@
+# Project-owned. Deploys site/ to Cloudflare Pages with the zip of each tool's
+# current release. A release made with the workflow token starts no `release`
+# event, so the deploy follows the tool-release workflow instead.
+name: site
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  workflow_run:
+    workflows: [tool-release]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+
+      # The site serves each tool under one name, so the download links never change.
+      - name: Put the released tools on the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tools=$(grep -oP 'href="/download/\K[a-z0-9/-]+(?=\.zip")' site/public/index.html)
+          for tool in $tools; do
+            tag=$(python3 scripts/release.py tag "$tool")
+            mkdir -p "site/public/download/${tool%/*}"
+            gh release download "$tag" --pattern '*.zip' --output "site/public/download/$tool.zip"
+          done
+
+      - name: Deploy
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # The first run creates the Pages project.
+        run: |
+          if ! npx --yes wrangler@4.154.0 pages project list --json | grep -q '"bricolage-site"'; then
+            npx --yes wrangler@4.154.0 pages project create bricolage-site --production-branch main
+          fi
+          npx --yes wrangler@4.154.0 pages deploy --branch main

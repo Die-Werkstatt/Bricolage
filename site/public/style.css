@@ -1,0 +1,100 @@
+/* Barlow is the Die Werkstatt face. Its condensed cut carries the headings and labels.
+   Both are OFL and served from /fonts. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --ground: #dadddb;
+  --ink: #141414;
+  --shade: #c5cac7;
+  --muted: #4c504e;
+  --signal: #f2542d;
+  --signal-deep: #a93213;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.45 "Barlow", sans-serif; }
+h1, h2, p, ol { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--signal-deep); }
+a:focus-visible, .way:has(:focus-visible) { outline: 3px solid var(--signal-deep); outline-offset: 3px; }
+h1, h2, legend, .wordmark, .button, .way, .parts li::before { font-family: "Barlow Condensed", sans-serif; font-weight: 600; }
+
+/* The tools fly past the edges of their column, but never widen the page. */
+.page { overflow: clip; min-height: 100svh; display: flex; flex-direction: column; }
+.wrap { width: 100%; max-width: 1300px; margin: 0 auto; padding-inline: 24px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 12px; }
+.top a { padding-block: 12px; text-decoration: none; }
+.wordmark { font-size: 20px; line-height: 1; }
+
+main { flex: 1; padding-block: 36px 96px; }
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; }
+h1 { font-size: clamp(72px, 9.6vw, 136px); line-height: 0.88; letter-spacing: -0.015em; text-wrap: balance; }
+.intro p { max-width: 24ch; margin-bottom: 14px; font-size: 21px; text-wrap: pretty; }
+
+fieldset { min-width: 0; margin: 52px 0 60px; padding: 0; border: 0; }
+legend { margin-bottom: 14px; padding: 0; font-size: 26px; line-height: 1.45; }
+.ways { display: flex; }
+.way { display: flex; flex: 1; align-items: center; gap: 14px; padding: 20px 24px; border: 2.5px solid var(--ink); font-size: 30px; line-height: 1.1; white-space: nowrap; }
+.way + .way { margin-left: -2.5px; }
+.way input { width: 20px; height: 20px; margin: 0; accent-color: var(--signal); }
+.way:has(:enabled) { cursor: pointer; }
+.way:has(:checked) { background: var(--ink); color: var(--ground); }
+.way:has(:disabled) { color: var(--muted); }
+.status { margin-left: auto; padding: 4px 10px; border-radius: 99px; background: var(--shade); color: var(--ink); font: 500 15px/1.3 "Barlow", sans-serif; }
+.carrying .way:has(:enabled) { outline: 3px dashed var(--signal); outline-offset: -11px; }
+.way.under:has(:enabled) { background: var(--signal); color: var(--ink); outline-color: var(--ink); }
+@media (max-width: 1060px) {
+  .ways { flex-direction: column; }
+  .way + .way { margin-left: 0; margin-top: -2.5px; }
+}
+
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 88px 80px; }
+.tools article { min-width: 0; }
+.rail { position: relative; padding-top: 96px; }
+.rail::before { content: ""; position: absolute; inset: 0 -100vw auto; height: 14px; background: var(--signal); }
+
+/* Swiping up or down on a tool still scrolls the page. */
+.hanger { position: relative; width: 66%; max-width: 330px; margin: 0 auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hanger svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+.hook { position: absolute; z-index: 2; left: calc(47.1% - 4px); top: -86px; bottom: 90.4%; width: 8px; border-radius: 0 0 4px 4px; background: var(--signal); }
+.off { z-index: 5; }
+.off .hook { z-index: 0; }
+
+.place { fill: var(--shade); stroke: var(--shade); stroke-width: 18; stroke-linejoin: round; transition: fill 0.2s, stroke 0.2s; }
+.off .place { fill: var(--signal); stroke: var(--signal); }
+.tool { cursor: grab; }
+.held .tool { cursor: grabbing; }
+.off .tool { filter: drop-shadow(0 10px 7px rgb(0 0 0 / 0.3)); }
+.ink { fill: var(--ink); }
+.ground { fill: var(--ground); }
+.signal { fill: var(--signal); }
+.cut { fill: none; stroke: var(--ground); stroke-width: 4; }
+.signal-cut { fill: none; stroke: var(--ink); stroke-width: 3; }
+.tape { fill: var(--ink); font: 500 25px "Barlow", sans-serif; letter-spacing: 3px; text-anchor: middle; }
+.number circle { fill: var(--ground); stroke: var(--ink); stroke-width: 2.5; }
+.number text { fill: var(--ink); font: 600 18px "Barlow Condensed", sans-serif; text-anchor: middle; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px; padding: 104px 2% 0; }
+h2 { font-size: 44px; line-height: 1; }
+.host { margin-top: 10px; font-weight: 500; }
+.about { margin-top: 10px; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; }
+.actions a { padding-block: 12px; }
+.actions .button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; background: var(--ink); color: var(--ground); font-size: 22px; text-decoration: none; }
+.actions .button:hover { background: var(--signal); color: var(--ink); }
+.parts { display: flex; flex-direction: column; gap: 5px; padding: 6px 0 0; list-style: none; counter-reset: part; }
+.parts li { display: flex; gap: 10px; align-items: baseline; counter-increment: part; }
+.parts li::before { content: counter(part); min-width: 12px; font-size: 19px; }
+
+footer { border-top: 2.5px solid var(--ink); font-size: 16px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px 36px; }
+.maker { display: flex; align-items: center; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .place { transition: none; }
+  .tool { cursor: pointer; }
+}

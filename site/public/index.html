@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bricolage, small tools for 3D work</title>
+<meta name="description" content="Small tools for ComfyUI and Prism. Download only the ones you need.">
+<meta name="theme-color" content="#dadddb">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/main.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="wrap top">
+      <span class="wordmark">Bricolage</span>
+      <a href="https://github.com/Die-Werkstatt/Bricolage">Source</a>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Take what you need</h1>
+        <p>Small tools for 3D work. Each one is its own download.</p>
+      </div>
+      <fieldset>
+        <legend aria-live="polite">How do you want to install it?</legend>
+        <div class="ways">
+          <label class="way"><input type="radio" name="way" value="zip" checked>Manual download</label>
+          <label class="way"><input type="radio" name="way" value="wizard" disabled>Install wizard<span class="status">Planned</span></label>
+          <label class="way"><input type="radio" name="way" value="hub" disabled>Bricolage Hub<span class="status">Planned</span></label>
+        </div>
+      </fieldset>
+      <div class="tools">
+        <article data-tool="comfyui/previs">
+          <div class="rail">
+            <div class="hanger">
+              <svg viewBox="0 -10 402 372" aria-hidden="true">
+                <g class="place">
+                  <path d="M22 88H52V148H22a10 10 0 0 1-10-10V98a10 10 0 0 1 10-10Z M58 74H126V162H58Z M132 62H176V174H132Z M170 58V28a19 19 0 0 1 38 0v30h-9V28a10 10 0 0 0-20 0v30Z M182 56H262V180H182Z M268 64H306L362 34V202L306 172H268Z M72 168H126L108 292a10 10 0 0 1-10 8H64a10 10 0 0 1-10-11Z"/>
+                </g>
+                <g class="tool">
+                  <path d="M22 88H52V148H22a10 10 0 0 1-10-10V98a10 10 0 0 1 10-10Z" class="ink"/>
+                  <path d="M58 74H126V162H58Z" class="ink"/>
+                  <path d="M132 62H176V174H132Z" class="signal"/>
+                  <path d="M143 62V174M154 62V174M165 62V174" class="signal-cut"/>
+                  <path d="M170 58V28a19 19 0 0 1 38 0v30h-9V28a10 10 0 0 0-20 0v30Z M182 56H262V180H182Z" class="ink"/>
+                  <path d="M196 118H248M222 106V130" class="cut"/>
+                  <path d="M268 64H306L362 34V202L306 172H268Z" class="ink"/>
+                  <path d="M342 45V191" class="cut"/>
+                  <path d="M72 168H126L108 292a10 10 0 0 1-10 8H64a10 10 0 0 1-10-11Z" class="ink"/>
+                  <g class="number">
+                    <circle cx="92" cy="118" r="14"/><text x="92" y="124">4</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="154" cy="62" r="14"/><text x="154" y="68">5</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="222" cy="152" r="14"/><text x="222" y="158">3</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="306" cy="64" r="14"/><text x="306" y="70">1</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="92" cy="262" r="14"/><text x="92" y="268">2</text>
+                  </g>
+                </g>
+              </svg>
+              <div class="hook"></div>
+            </div>
+          </div>
+          <div class="facts">
+            <div>
+              <h2>Previs</h2>
+              <p class="host">For ComfyUI 0.49 or later</p>
+              <p class="about">Makes a previs frame from a layout and reference images.</p>
+              <div class="actions">
+                <a class="button" href="/download/comfyui/previs.zip" download>Download zip</a>
+                <a href="https://github.com/Die-Werkstatt/Bricolage/tree/main/tools/comfyui/previs#readme" aria-label="Learn more about Previs">Learn more</a>
+              </div>
+            </div>
+            <ol class="parts">
+              <li>Layout or blockout</li>
+              <li>Camera angle or pose</li>
+              <li>Subject</li>
+              <li>Location</li>
+              <li>Light, colour and style</li>
+            </ol>
+          </div>
+        </article>
+        <article data-tool="prism/asset-organizer">
+          <div class="rail">
+            <div class="hanger">
+              <svg viewBox="0 -54 402 372" aria-hidden="true">
+                <g class="place">
+                  <path d="M118 122H238L262 98L292 98L400 262a12 12 0 0 1-3 16L372 294a12 12 0 0 1-16-3L262 180H118Z M150 186H254L330 288a10 10 0 0 1-2 14L312 314a10 10 0 0 1-14-2L212 212H150Z M0 134H112V168H0Z M190 15a69 69 0 1 0 .1 0Z"/>
+                  <path d="M171 30V-16a19 19 0 0 1 38 0v46h-9V-16a10 10 0 0 0-20 0v46Z"/>
+                </g>
+                <g class="tool">
+                  <path d="M171 30V-16a19 19 0 0 1 38 0v46h-9V-16a10 10 0 0 0-20 0v46Z" class="ink"/>
+                  <path d="M118 122H238L262 98L292 98L400 262a12 12 0 0 1-3 16L372 294a12 12 0 0 1-16-3L262 180H118Z" class="ink"/>
+                  <path d="M150 186H254L330 288a10 10 0 0 1-2 14L312 314a10 10 0 0 1-14-2L212 212H150Z" class="ink"/>
+                  <path d="M0 134H112V168H0Z" class="signal"/>
+                  <text class="tape" x="57" y="160">TRUCK</text>
+                  <circle cx="190" cy="84" r="76" class="ground"/>
+                  <path d="M190 15a69 69 0 1 0 .1 0Z" class="ink"/>
+                  <path d="M240.0 84.0L259.0 84.0M238.3 96.9L256.6 101.9M233.3 109.0L249.8 118.5M225.4 119.4L238.8 132.8M215.0 127.3L224.5 143.8M202.9 132.3L207.9 150.6M190.0 134.0L190.0 153.0M177.1 132.3L172.1 150.6M165.0 127.3L155.5 143.8M154.6 119.4L141.2 132.8M146.7 109.0L130.2 118.5M141.7 96.9L123.4 101.9M140.0 84.0L121.0 84.0M141.7 71.1L123.4 66.1M146.7 59.0L130.2 49.5M154.6 48.6L141.2 35.2M165.0 40.7L155.5 24.2M177.1 35.7L172.1 17.4M190.0 34.0L190.0 15.0M202.9 35.7L207.9 17.4M215.0 40.7L224.5 24.2M225.4 48.6L238.8 35.2M233.3 59.0L249.8 49.5M238.3 71.1L256.6 66.1" class="cut"/>
+                  <circle cx="190" cy="84" r="22" class="ground"/>
+                  <g class="number">
+                    <circle cx="322" cy="196" r="14"/><text x="322" y="202">2</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="238" cy="212" r="14"/><text x="238" y="218">3</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="-3" cy="125" r="14"/><text x="-3" y="131">1</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="190" cy="84" r="14"/><text x="190" y="90">4</text>
+                  </g>
+                </g>
+              </svg>
+              <div class="hook"></div>
+            </div>
+          </div>
+          <div class="facts">
+            <div>
+              <h2>Asset Organizer</h2>
+              <p class="host">For Prism 2.1</p>
+              <p class="about">Adds actions to the right-click menu of the Project Browser.</p>
+              <div class="actions">
+                <a class="button" href="/download/prism/asset-organizer.zip" download>Download zip</a>
+                <a href="https://github.com/Die-Werkstatt/Bricolage/tree/main/tools/prism/asset-organizer#readme" aria-label="Learn more about Asset Organizer">Learn more</a>
+              </div>
+            </div>
+            <ol class="parts">
+              <li>Rename</li>
+              <li>Move</li>
+              <li>Delete</li>
+              <li>Restore deleted</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span class="maker"><svg viewBox="4 4 56 56" width="28" height="28" aria-hidden="true"><path fill="none" stroke="#141414" stroke-width="3.25" d="M5.63 16V58.37H58.37V29.22M23.21 29.22V16M40.79 29.22V16"/><path fill="#d9431f" d="M4 12.63L24.84 29.22V33.37L4 16.78ZM21.59 12.63L42.41 29.22V33.37L21.59 16.78ZM39.16 12.63L59.99 29.22V33.37L39.16 16.78Z"/></svg>Die Werkstatt</span>
+        <span>GPL-3.0-or-later</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

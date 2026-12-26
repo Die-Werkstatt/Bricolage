@@ -22,7 +22,17 @@ runs on what its host provides.
 |---|---|
 | pytest | Runs `tests/` and each tool's `tests/` without the host. |
 
+### Website
+
+`site/public/` runs no package. The motion of the tools is `swing.js`.
+
+| Dependency | Why |
+|---|---|
+| Barlow 400 and 500, Barlow Condensed 600 (`site/public/fonts/`, OFL) | The Die Werkstatt face. Files from Fontsource 6.0.0, served by the site itself. |
+| wrangler (`npx`, pinned in `site.yml`) | Uploads the site to Cloudflare Pages. Runs in CI with the Cloudflare token. |
+
 ## Removed
 
 | Dependency | Removed in | Why |
 |---|---|---|
+| matter-js 0.20 | Before the first site release | Tools leaned on every solid text line and twitched. The page needs one solid line, the footer. |

@@ -19,7 +19,10 @@ file says what is next and why. Unchecked items are not done.
 
 - [ ] Tools for Maya, Nuke and DaVinci Resolve: a host folder and a line in
       `AGENTS.md` each, with the first tool.
-- [ ] A download page on the website that lists each tool's latest release.
+- [ ] Bricolage Hub: an app that installs and updates the tools. The website
+      shows it as planned.
+- [ ] Install wizard: an app that installs one tool and is then done. The
+      website shows it as planned. The Hub covers the same job.
 
 ## Ideas
 
