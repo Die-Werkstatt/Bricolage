@@ -35,4 +35,4 @@ runs on what its host provides.
 
 | Dependency | Removed in | Why |
 |---|---|---|
-| matter-js 0.20 | Before the first site release | Tools leaned on every solid text line and twitched. The page needs one solid line, the footer. |
+| matter-js 0.20 | Before the first site release | Tools leaned on every solid text line and twitched. The page needs three solid sides: left, right and the footer. |

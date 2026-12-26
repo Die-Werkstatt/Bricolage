@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { STEP, brush, hold, letGo, lowest, makeTool, step } from "../public/swing.js";
+import { STEP, brush, hold, letGo, makeTool, reach, step } from "../public/swing.js";
 
 const FLOOR = 900;
+const ROOM = { left: 0, right: 1000, floor: FLOOR };
 const corners = [[10, 60], [360, 34], [360, 202], [100, 300], [54, 300]].map(([x, y]) => ({ x, y }));
 const hung = () => makeTool({ x: 189, y: 19 }, corners);
 
 function run(tool, seconds, each = () => {}) {
   for (let time = 0; time < seconds; time += STEP) {
-    step(tool, FLOOR, 1.2);
+    step(tool, ROOM, 1.2);
     each(time);
   }
 }
@@ -53,10 +54,29 @@ test("a falling tool lands on the floor", () => {
   letGo(tool);
   tool.spin = 3;
   let deepest = 0;
-  run(tool, 4, () => { deepest = Math.max(deepest, lowest(tool) - FLOOR); });
+  run(tool, 4, () => { deepest = Math.max(deepest, reach(tool).floor - FLOOR); });
   assert.ok(deepest < 12, `sank ${deepest}`);
-  assert.ok(Math.abs(lowest(tool) - FLOOR) < 1.5, `lies at ${lowest(tool)}`);
+  assert.ok(Math.abs(reach(tool).floor - FLOOR) < 1.5, `lies at ${reach(tool).floor}`);
   assert.ok(Math.hypot(tool.vx, tool.vy) < 15, `still moves at ${tool.vy}`);
+});
+
+test("a thrown tool stays between the walls", () => {
+  for (const vx of [-3000, 3000]) {
+    const tool = hung();
+    letGo(tool);
+    Object.assign(tool, { vx, spin: 5 });
+    let out = 0;
+    run(tool, 4, () => { out = Math.max(out, ROOM.left - reach(tool).left, reach(tool).right - ROOM.right); });
+    assert.ok(out < 20, `went ${out} px past a wall`);
+    assert.ok(Math.hypot(tool.vx, tool.vy) < 15, `still moves at ${tool.vx}, ${tool.vy}`);
+  }
+});
+
+test("a tool without a floor falls on", () => {
+  const tool = hung();
+  letGo(tool);
+  for (let time = 0; time < 2; time += STEP) step(tool, { ...ROOM, floor: Infinity }, 1.2);
+  assert.ok(reach(tool).floor > 4 * FLOOR, `fell to ${reach(tool).floor}`);
 });
 
 test("a jumpy pointer does not jerk the tool", () => {
@@ -79,7 +99,7 @@ test("gripping a tool does not move it", () => {
   run(tool, 0.3);
   const { x, y, vx, vy } = tool;
   hold(tool, { x: 200, y: 140 }, 40);
-  step(tool, FLOOR, 1.2);
+  step(tool, ROOM, 1.2);
   assert.ok(Math.hypot(tool.x - x, tool.y - y) < 2);
   assert.ok(Math.hypot(tool.vx - vx, tool.vy - vy) < 40);
 });

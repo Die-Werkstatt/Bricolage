@@ -80,9 +80,10 @@ legend { margin-bottom: 0.4rem; padding: 0; font-size: 1.4rem; line-height: 1.45
 .off .hook { z-index: 0; }
 
 .place { fill: var(--shade); stroke: var(--shade); stroke-width: 18; stroke-linejoin: round; transition: fill 0.2s, stroke 0.2s; }
-.off .place { fill: var(--signal); stroke: var(--signal); }
+.off:not(.taken) .place { fill: var(--signal); stroke: var(--signal); }
 .tool, .hanger:not(.off) .place { cursor: grab; }
 .held .tool { cursor: grabbing; }
+.taken .tool { display: none; }
 .off .tool { filter: drop-shadow(0 0.56rem 0.39rem rgb(0 0 0 / 0.3)); }
 .ink { fill: var(--ink); }
 .ground { fill: var(--ground); }

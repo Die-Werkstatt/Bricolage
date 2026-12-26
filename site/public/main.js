@@ -1,4 +1,4 @@
-import { STEP, brush, hold, letGo, lowest, makeTool, place, step } from "/swing.js";
+import { STEP, brush, hold, letGo, makeTool, place, reach, step } from "/swing.js";
 
 // Where each drawing hangs, and its outline, in the units of its viewBox.
 const DRAWINGS = {
@@ -27,7 +27,7 @@ let frame = 0;
 let last = 0;
 let owed = 0;
 let size = "";
-let floor = 0;
+let room = { left: 0, right: 0, floor: 0 };
 let fits = false;
 let said = 0;
 
@@ -41,12 +41,14 @@ function announce(name) {
   said = setTimeout(() => say(question), 3500);
 }
 
-/** Reads where the tools hang on the page and puts every one on its hook. */
+/** Reads where the tools hang on the page and puts every one on its hook, except those taken. */
 function hang() {
   size = `${page.offsetWidth} ${page.offsetHeight}`;
   // Without a page to scroll, a finger can pull a tool in any direction.
   fits = page.offsetHeight <= innerHeight;
   page.classList.toggle("fits", fits);
+  room = { left: 0, right: page.offsetWidth, floor: footer.getBoundingClientRect().top + scrollY };
+  const missing = tools.filter(({ state }) => state === "leaving" || state === "taken").map(({ hanger }) => hanger);
   tools = [...document.querySelectorAll("[data-tool]")].map((article) => {
     const hanger = article.querySelector(".hanger");
     const svg = hanger.querySelector("svg");
@@ -57,23 +59,29 @@ function hang() {
     const { hook, outline } = DRAWINGS[article.dataset.tool];
     const body = makeTool(at(hook), outline.map(at));
     const pivot = `${hook[0]} ${view.y + (body.home.y - box.top - scrollY) / scale}`;
-    hanger.classList.remove("off", "held");
+    const state = missing.includes(hanger) ? "taken" : "hung";
+    show(hanger, state);
     return {
       hanger, body, scale, pivot,
       hook: at(hook),
       drawing: svg.querySelector(".tool"),
       name: article.querySelector("h2").textContent,
       link: article.querySelector(".button"),
-      state: "hung", time: 0, landed: 0,
+      state, time: 0, landed: 0,
     };
   });
   hand = null;
 }
 
+function show(hanger, state) {
+  hanger.classList.toggle("off", state !== "hung");
+  hanger.classList.toggle("held", state === "held");
+  hanger.classList.toggle("taken", state === "taken");
+}
+
 function become(tool, state) {
   Object.assign(tool, { state, time: 0, landed: 0 });
-  tool.hanger.classList.toggle("off", state !== "hung");
-  tool.hanger.classList.toggle("held", state === "held");
+  show(tool.hanger, state);
   wake();
 }
 
@@ -91,17 +99,21 @@ function goHome(tool) {
 
 function carry(tool) {
   const { grip } = tool.body;
-  // A tool in the hand stops above the footer.
-  const reach = lowest(tool.body) - grip.y;
-  grip.target = { x: hand.x + scrollX, y: Math.min(hand.y + scrollY, floor - reach) };
+  // A tool in the hand stops at the edges of the page and above the footer.
+  const { left, right, floor } = reach(tool.body);
+  grip.target = {
+    x: Math.max(room.left + grip.x - left, Math.min(hand.x + scrollX, room.right + grip.x - right)),
+    y: Math.min(hand.y + scrollY, room.floor + grip.y - floor),
+  };
 }
 
 function advance(tool) {
   const { body } = tool;
   tool.time += STEP;
-  const touching = step(body, floor, tool.state === "held" ? 5 : 1.4);
+  const touching = step(body, tool.state === "leaving" ? { ...room, floor: Infinity } : room, tool.state === "held" ? 5 : 1.4);
   if (touching) tool.landed += STEP;
   if (tool.state === "falling" && (tool.landed > 0.8 || tool.time > 2.4)) goHome(tool);
+  if (tool.state === "leaving" && body.y > page.offsetHeight + tool.hanger.offsetWidth) become(tool, "taken");
   if (tool.state !== "returning") return;
   const { grip } = body;
   grip.pull = Math.min(IN_HAND, TO_HOOK + tool.time * 12);
@@ -120,7 +132,7 @@ function draw({ body, drawing, scale, pivot }) {
 }
 
 function resting({ state, body }) {
-  return state === "hung" && Math.abs(body.angle) < 0.002 && Math.abs(body.spin) < 0.01;
+  return state === "taken" || state === "hung" && Math.abs(body.angle) < 0.002 && Math.abs(body.spin) < 0.01;
 }
 
 function tick(now) {
@@ -148,7 +160,7 @@ function wayUnder(x, y) {
 /** The tool under the pointer. While it hangs, the gaps between its parts count too. */
 function toolAt(target) {
   const part = target.closest?.(".tool, .hanger:not(.off) .place");
-  return part && tools.find((tool) => tool.hanger.contains(part));
+  return part && tools.find((tool) => tool.state !== "leaving" && tool.hanger.contains(part));
 }
 
 function down(event) {
@@ -180,7 +192,6 @@ function move(event) {
     const scrolling = !fits && event.pointerType === "touch" && dy > dx;
     if (scrolling || Math.hypot(dx, dy) < 5) return;
     page.setPointerCapture(event.pointerId);
-    floor = footer.getBoundingClientRect().top + scrollY;
     hold(tool.body, { x: from.x + scrollX, y: from.y + scrollY }, IN_HAND);
     page.classList.add("carrying");
     become(tool, "held");
@@ -206,13 +217,16 @@ function up(event) {
   if (event.type === "pointerup" && wayUnder(event.clientX, event.clientY)) tool.link.click();
 }
 
+/** A downloaded tool falls past the footer and off the page, and its place stays empty. */
 function downloaded(tool) {
   announce(tool.name);
-  if (tool.state !== "hung") return;
-  floor = footer.getBoundingClientRect().top + scrollY;
+  const { state, body } = tool;
+  if (state === "held" || state === "leaving" || state === "taken") return;
+  letGo(body);
+  become(tool, "leaving");
+  if (state !== "hung") return;
   const side = Math.sign(page.offsetWidth / 2 - tool.hook.x) || 1;
-  drop(tool);
-  Object.assign(tool.body, { vx: 90 * side, vy: -320, spin: 2 * side });
+  Object.assign(body, { vx: 90 * side, vy: -320, spin: 2 * side });
 }
 
 function start() {

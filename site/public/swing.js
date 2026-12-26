@@ -48,8 +48,11 @@ export function place(tool, local) {
   return { x: tool.x + r.x, y: tool.y + r.y };
 }
 
-export function lowest(tool) {
-  return Math.max(...tool.outline.map((c) => place(tool, c).y));
+/** How far the tool reaches: its leftmost and rightmost x, its lowest y. */
+export function reach(tool) {
+  const corners = tool.outline.map((c) => place(tool, c));
+  const xs = corners.map((c) => c.x);
+  return { left: Math.min(...xs), right: Math.max(...xs), floor: Math.max(...corners.map((c) => c.y)) };
 }
 
 /** A pointer passing over a hung tool at `speed` for `time` drags it along, never faster than it moves itself. */
@@ -79,32 +82,41 @@ function swing(tool, drag) {
   tool.vy = grip.vy + tool.spin * now.x;
 }
 
-function bounce(tool, corner, floor) {
+/** Throws a corner back that runs into a side of the room. (nx, ny) points out of the room. */
+function bounce(tool, corner, nx, ny, side) {
   const r = turn(corner, tool.angle);
-  const down = tool.vy + tool.spin * r.x;
-  if (tool.y + r.y < floor || down <= 0) return;
-  const along = tool.vx - tool.spin * r.y;
-  const lift = ((down > 150 ? 1.3 : 1) * down) / (1 + r.x ** 2 / tool.inertia);
-  const rub = clamp(along / (1 + r.y ** 2 / tool.inertia), 0.5 * lift);
-  tool.vx -= rub;
-  tool.vy -= lift;
-  tool.spin += (r.y * rub - r.x * lift) / tool.inertia;
+  const vx = tool.vx - tool.spin * r.y;
+  const vy = tool.vy + tool.spin * r.x;
+  const into = vx * nx + vy * ny;
+  if ((tool.x + r.x) * nx + (tool.y + r.y) * ny < side || into <= 0) return;
+  const along = vx * ny - vy * nx;
+  const arm = r.x * ny - r.y * nx;
+  const slide = r.x * nx + r.y * ny;
+  const push = ((into > 150 ? 1.3 : 1) * into) / (1 + arm ** 2 / tool.inertia);
+  const rub = clamp(along / (1 + slide ** 2 / tool.inertia), 0.5 * push);
+  tool.vx -= push * nx + rub * ny;
+  tool.vy -= push * ny - rub * nx;
+  tool.spin += (slide * rub - arm * push) / tool.inertia;
 }
 
-/** Moves the tool one STEP. Returns whether it lies on the floor. */
-export function step(tool, floor, drag) {
+/** Moves the tool one STEP inside `room`. Returns whether it lies on the floor. */
+export function step(tool, room, drag) {
   if (tool.grip) {
     swing(tool, drag);
     return false;
   }
   tool.vy += GRAVITY * STEP;
-  for (const corner of tool.outline) bounce(tool, corner, floor);
+  for (const corner of tool.outline) {
+    bounce(tool, corner, 0, 1, room.floor);
+    bounce(tool, corner, -1, 0, -room.left);
+    bounce(tool, corner, 1, 0, room.right);
+  }
   tool.spin = clamp(tool.spin, MAX_SPIN);
   tool.x += tool.vx * STEP;
   tool.y += tool.vy * STEP;
   tool.angle += tool.spin * STEP;
-  const sunk = lowest(tool) - floor;
-  if (sunk < 0) return false;
-  tool.y -= sunk * 0.2;
-  return true;
+  const { left, right, floor } = reach(tool);
+  tool.x += (Math.max(0, room.left - left) - Math.max(0, right - room.right)) * 0.2;
+  tool.y -= Math.max(0, floor - room.floor) * 0.2;
+  return floor >= room.floor;
 }
