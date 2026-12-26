@@ -140,16 +140,21 @@ function wayUnder(x, y) {
   });
 }
 
+/** The tool under the pointer. While it hangs, the gaps between its parts count too. */
+function toolAt(target) {
+  const part = target.closest?.(".tool, .hanger:not(.off) .place");
+  return part && tools.find((tool) => tool.hanger.contains(part));
+}
+
 function down(event) {
-  const drawing = event.button === 0 && event.target.closest(".tool");
-  if (!drawing || hand) return;
+  const tool = event.button === 0 && toolAt(event.target);
+  if (!tool || hand) return;
   const { clientX: x, clientY: y, pointerId: id } = event;
-  hand = { tool: tools.find((tool) => tool.drawing === drawing), id, x, y, from: { x, y } };
+  hand = { tool, id, x, y, from: { x, y } };
 }
 
 function brush(event) {
-  const drawing = event.pointerType === "mouse" && !event.buttons && event.target.closest?.(".tool");
-  const tool = drawing && tools.find((candidate) => candidate.drawing === drawing);
+  const tool = event.pointerType === "mouse" && !event.buttons && toolAt(event.target);
   if (tool?.state !== "hung") return;
   const push = Math.max(-14, Math.min(14, event.movementX)) * 0.04;
   tool.body.spin = Math.max(-2.5, Math.min(2.5, tool.body.spin - push));
