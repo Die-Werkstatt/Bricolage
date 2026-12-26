@@ -29,6 +29,9 @@ __pycache__/
 # Tool zips from scripts/release.py
 dist/
 
+# Tool zips the site workflow copies from the releases
+site/public/download/
+
 # App backups
 backup/
 *.blend1

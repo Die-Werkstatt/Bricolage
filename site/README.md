@@ -1,0 +1,43 @@
+# Website
+
+`public/` is the whole site: one page, its style, fonts and favicon.
+`main.js` lets a visitor drag the tools off the rail, `swing.js` holds how a
+tool moves, `about.js` runs the "Learn more" pop-ups. It is not online yet. Its address on
+Cloudflare Pages will be `bricolage-site.pages.dev` (`wrangler.jsonc`).
+
+`.github/workflows/site.yml` deploys it, only when started by hand (Actions >
+site > Run workflow). It copies the zip of
+each tool's current release to `download/<host>/<tool>.zip`, for every
+download link in `index.html`. The links never change with a version. A link
+to a tool that has no release fails the deploy, and the site stays as it was.
+
+## Add a tool
+
+1. Copy an `<article>` in `public/index.html`. Set `data-tool` and both
+   download links to `<host>/<tool>`, and the read me link to its folder.
+2. Draw it as a hand tool, one numbered part per feature. The first group,
+   `place`, is the outline that stays behind; the second, `tool`, moves.
+3. In `DRAWINGS` in `public/main.js`, add the point it hangs from and its
+   outline.
+4. In its `<dialog>`, say what it does and show it at work in a drawing. Draw
+   only what the tool really does, and call a drawn picture drawn.
+5. The page and each pop-up fill one screen without a scroll bar. Check them
+   from 360 x 640 to a large monitor.
+
+## Preview
+
+```sh
+cd site
+npx wrangler@4.154.0 pages dev
+```
+
+The download links work only on the deployed site.
+
+## Set up Cloudflare once
+
+1. In GitHub, add the repository secrets `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID` (Settings > Secrets and variables > Actions). The
+   token is a custom one with the permission Account > Cloudflare Pages > Edit;
+   the one for the Kompass site works.
+2. Run the site workflow (Actions > site > Run workflow). The first run creates
+   the Pages project `bricolage-site`.

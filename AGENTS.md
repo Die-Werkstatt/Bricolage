@@ -32,6 +32,8 @@ not load that directory itself reads `working.md`, `writing.md` and
   - `test_<tool>.py`: unit tests that run without the host. Never zipped.
   - the tool's files, laid out the way its host loads them (below).
 - `scripts/release.py`: checks every tool, zips one, publishes releases.
+- `site/`: the website, one page that serves each tool's current release.
+  `site/README.md` says how to add a tool and how it is deployed.
 - `tests/`: tests for `scripts/`.
 - `README.md`: the tool index. Every tool folder is linked from it.
 - `agent_docs/`: roadmap, dependencies, health and security checklists.
@@ -83,6 +85,7 @@ python3 .claude/suite-check.py           # every health check in .claude/suite.j
 python3 -m pip install -r requirements-dev.txt
 python3 -m pytest -q                     # unit tests for scripts and tools
 python3 scripts/release.py check         # every tool.toml and README link
+node --test site/test/*.test.js          # how the tools on the website move
 python3 scripts/release.py zip houdini/<tool>   # dist/<tool>-<version>.zip
 ```
 

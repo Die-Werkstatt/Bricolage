@@ -26,3 +26,5 @@ jobs:
       - run: python3 -m pytest -q
 
       - run: python3 scripts/release.py check
+
+      - run: node --test site/test/*.test.js
