@@ -206,10 +206,7 @@ function up(event) {
   if (!hand || event.pointerId !== hand.id) return;
   const { tool } = hand;
   hand = null;
-  if (tool.state !== "held") {
-    if (event.type === "pointerup") tool.link.click();
-    return;
-  }
+  if (tool.state !== "held") return;
   page.classList.remove("carrying");
   ways.forEach((way) => way.classList.remove("under"));
   say(question);
