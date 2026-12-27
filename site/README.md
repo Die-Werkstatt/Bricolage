@@ -38,7 +38,8 @@ site stays as it was. It starts only by hand (Actions > site > Run workflow).
 3. In `DRAWINGS` in `public/main.js`, add the point it hangs from and its
    outline.
 4. In its `<dialog>`, say what it does and show it at work in a drawing. Draw
-   only what the tool really does, and call a drawn picture drawn.
+   only what the tool really does, and call a drawn picture drawn. List the
+   files it needs, with their sizes.
 5. The page and each pop-up fill one screen without a scroll bar. Check them
    from 360 x 640 to a large monitor.
 
