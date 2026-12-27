@@ -19,7 +19,13 @@ file says what is next and why. Unchecked items are not done.
 
 - [ ] Tools for Maya, Nuke and DaVinci Resolve: a host folder and a line in
       `AGENTS.md` each, with the first tool.
-- [ ] A download page on the website that lists each tool's latest release.
+- [ ] Put the website online once Previs and Asset Organizer are released: set
+      up Cloudflare (`site/README.md`) and run the `site` workflow. Then deploy
+      on every push to `site/` and, through `workflow_run`, after `tool-release`.
+- [ ] Bricolage Hub: an app that installs and updates the tools. The website
+      shows it as planned.
+- [ ] Install wizard: an app that installs one tool and is then done. The
+      website shows it as planned. The Hub covers the same job.
 
 ## Ideas
 

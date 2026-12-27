@@ -6,6 +6,7 @@ when main has a version that has no tag yet.
 
     python3 scripts/release.py check              # every tool.toml and README entry
     python3 scripts/release.py zip <host>/<tool>  # dist/<tool>-<version>.zip
+    python3 scripts/release.py tag <host>/<tool>  # the tag of its current version
     python3 scripts/release.py publish            # CI: release every untagged version
 """
 
@@ -158,6 +159,9 @@ def main(args):
         return 1 if problems else 0
     if len(args) == 2 and args[0] == "zip":
         print(make_zip(read_tool(TOOLS / args[1])))
+        return 0
+    if len(args) == 2 and args[0] == "tag":
+        print(read_tool(TOOLS / args[1])["tag"])
         return 0
     if args == ["publish"]:
         publish()

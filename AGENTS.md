@@ -14,8 +14,8 @@ not load that directory itself reads `working.md`, `writing.md` and
 
 ## Stack
 
-- Houdini 22 and 21, Maya 2027, Blender 5.3. Each tool runs in its app's own
-  Python: 3.13, except Houdini 21 on 3.11 (below).
+- Houdini 22 and 21, Maya 2027, Blender 5.3, Prism 2.1.5. Each tool runs in its
+  app's own Python: 3.13, except Houdini 21 on 3.11 (below).
 - ComfyUI workflows as JSON.
 - Python 3.13 for the repo's own scripts and tests (`scripts/`, `tests/`).
 - pytest for logic that runs without an app, ruff through aislop for lint.
@@ -32,6 +32,8 @@ not load that directory itself reads `working.md`, `writing.md` and
   - `test_<tool>.py`: unit tests that run without the host. Never zipped.
   - the tool's files, laid out the way its host loads them (below).
 - `scripts/release.py`: checks every tool, zips one, publishes releases.
+- `site/`: the website, one page that serves each tool's current release.
+  `site/README.md` says how to add a tool and how it is deployed.
 - `tests/`: tests for `scripts/`.
 - `README.md`: the tool index. Every tool folder is linked from it.
 - `agent_docs/`: roadmap, dependencies, health and security checklists.
@@ -47,9 +49,9 @@ How each host loads a tool:
   `ComfyUI/custom_nodes/`. Custom nodes are not on the Comfy Registry:
   `comfy node publish` packs the whole repo it runs in
   ([Comfy docs](https://docs.comfy.org/registry/publishing)).
-- `prism`: a Prism plugin: one `<Name>.py` holding class `Prism_<Name>`, or
-  the folder Prism's Create Plugin dialog makes
-  ([Prism docs](https://prism-pipeline.com/docs/latest/development/developingPlugins)).
+- `prism`: a Prism plugin: one `<Name>.py` holding class `Prism_<Name>`, its
+  other modules in a package beside it, or the folder Prism's Create Plugin
+  dialog makes ([Prism docs](https://prism-pipeline.com/docs/latest/development/developingPlugins)).
 - `standalone`: a script that runs outside any host.
 
 A new host gets a line here and its folder name in `HOSTS` in
@@ -83,6 +85,7 @@ python3 .claude/suite-check.py           # every health check in .claude/suite.j
 python3 -m pip install -r requirements-dev.txt
 python3 -m pytest -q                     # unit tests for scripts and tools
 python3 scripts/release.py check         # every tool.toml and README link
+node --test site/test/*.test.js          # how the tools on the website move
 python3 scripts/release.py zip houdini/<tool>   # dist/<tool>-<version>.zip
 ```
 

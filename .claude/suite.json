@@ -15,6 +15,10 @@
         "run": "python3 scripts/release.py check"
       },
       {
+        "name": "site",
+        "run": "node --test site/test/*.test.js"
+      },
+      {
         "name": "aislop",
         "run": "npx --yes aislop@0.16.0 ci"
       },
