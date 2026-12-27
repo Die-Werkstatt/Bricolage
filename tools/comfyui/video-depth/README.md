@@ -9,11 +9,13 @@ or later; the note inside the workflow explains the steps.
 | | Video | EXR sequence |
 |---|---|---|
 | For | mattes, fog, blur, simple 3D | projecting the video into 3D |
-| Files | one ProRes 4444 `.mov` | one 32-bit file per frame |
+| Files | one ProRes 422 HQ `.mov` | one 32-bit file per frame |
 | Values | grey, white is near | distance, small is near |
 | At the start | on | off |
 
-Select a save node and press Ctrl+B to switch it on or off.
+Select a save node and press Ctrl+B to switch it on or off. Windows' own player
+[cannot play ProRes](https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/supported-codecs);
+Resolve [can](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_Supported_Codec_List.pdf).
 
 - **Near and Far.** The video turns this range of distances into white to
   black, the same for every frame. What is closer than Near is flat white, what
@@ -25,8 +27,10 @@ Select a save node and press Ctrl+B to switch it on or off.
   finer edges and needs more memory.
 - **Length.** Every frame of the clip is in memory at once. Cut the clip to
   the shot first.
-
-Each frame is estimated on its own, so the depth can shimmer over time.
+- **Remove flicker.** Each frame is estimated on its own, and the depth jumps a
+  little from one to the next. This node evens it out by following the motion
+  in the video. If the depth still flickers, raise its threshold. If moving
+  things leave trails, lower it. Ctrl+B turns it off.
 
 ## In DaVinci Resolve
 
@@ -63,22 +67,26 @@ things close to the plane. Where a near object covers a far one, the surface
 stretches between them. To read a distance off the EXR, use the viewer's Color
 Inspector subview.
 
-## Model
+## Models
 
 | Folder | File | Size | Source | Licence |
 |---|---|---|---|---|
 | `geometry_estimation` | `depth_anything_3_metric_large.safetensors` | 1.3 GB | [Comfy-Org/Depth-Anything-3](https://huggingface.co/Comfy-Org/Depth-Anything-3/resolve/main/geometry_estimation/depth_anything_3_metric_large.safetensors) | Apache-2.0 |
+| `optical_flow` | `raft_large_C_T_SKHT_V2-ff5fadd5.safetensors` | 21 MB | [Comfy-Org/void-model](https://huggingface.co/Comfy-Org/void-model/resolve/main/optical_flow/raft_large_C_T_SKHT_V2-ff5fadd5.safetensors) | Apache-2.0 |
 
-It goes in ComfyUI's `models/` folder, or in the matching folder of an
+They go in ComfyUI's `models/` folder, or in the matching folders of an
 `extra_model_paths.yaml`. The workflow uses no custom nodes.
 
 ## Tried in
 
 ComfyUI 0.50.0 with frontend 1.62.3, on 120 frames of 1280x720, 24 fps, from a
 fixed camera in a furnished room. Edges are clean down to the leaves of a plant
-and a thin lamp arm. The distances ran from 0.27 to 2.25. Between two frames a
-still pixel changes by about 0.65 %; the worst frame changed by 4 %. Over the
-5 seconds the whole room drifted 9 % further away. The EXR files took 373 MB,
-the video 12 MB. On 4 CPU cores the run took 35 minutes; it has not been tried
-on a GPU. The EXR part ran inside ComfyUI, and the video was made from its EXR
-files with the workflow's own nodes, outside the server.
+and a thin lamp arm. The distances ran from 0.27 to 2.24.
+
+Between two frames a still pixel changed by 0.65 % before Remove flicker and by
+0.2 % after it; the worst frame went from 3.8 % to 1.1 %. Fast things leave a
+faint trail. Over the 5 seconds the room still drifts about 9 % further away.
+
+On 4 CPU cores the depth took 35 minutes and Remove flicker 15. It has not been
+tried on a GPU. The depth ran inside ComfyUI; the later steps ran on its result
+with the workflow's own nodes, outside the server.

@@ -13,19 +13,29 @@ def test_links_match_node_slots():
         assert NODES[target]["inputs"][target_slot]["link"] == link_id
 
 
-def test_exr_gets_unscaled_depth():
+def source(node_type, title, input_name):
+    (node,) = [
+        n for n in WORKFLOW["nodes"] if (n["type"], n["title"]) == (node_type, title)
+    ]
+    (link_id,) = [i["link"] for i in node["inputs"] if i["name"] == input_name]
+    (origin,) = [link[1] for link in WORKFLOW["links"] if link[0] == link_id]
+    return NODES[origin]
+
+
+def test_flicker_is_removed_from_unscaled_depth():
     # Any other normalization is set per frame, and the depth would pump.
-    (save,) = [n for n in WORKFLOW["nodes"] if n["type"] == "SaveImageAdvanced"]
-    assert save["widgets_values"][1:] == ["exr", "32-bit float", "linear"]
-    (image,) = [i for i in save["inputs"] if i["name"] == "images"]
-    (origin,) = [link[1] for link in WORKFLOW["links"] if link[0] == image["link"]]
-    assert NODES[origin]["widgets_values"][:2] == ["depth", "raw"]
+    raw = source("GLSLShader", "Distance to 0-1", "images.image0")
+    assert raw["widgets_values"][:2] == ["depth", "raw"]
+    assert source("VideoDeflicker", "Remove flicker", "images")["title"] == "Distance to 0-1"
+    assert source("GLSLShader", "Back to distance", "images.image0")["type"] == "VideoDeflicker"
 
 
-def test_video_gets_the_same_unscaled_depth():
-    (shader,) = [n for n in WORKFLOW["nodes"] if n["type"] == "GLSLShader"]
-    links = {i["name"]: i["link"] for i in shader["inputs"]}
-    origins = {link[0]: NODES[link[1]] for link in WORKFLOW["links"]}
-    assert origins[links["images.image0"]]["widgets_values"][:2] == ["depth", "raw"]
-    assert origins[links["floats.u_float0"]]["title"] == "Near"
-    assert origins[links["floats.u_float1"]]["title"] == "Far"
+def test_both_saves_get_the_steady_distance():
+    save = ("SaveImageAdvanced", "Save EXR sequence")
+    assert source(*save, "images")["title"] == "Back to distance"
+    (node,) = [n for n in WORKFLOW["nodes"] if n["type"] == save[0]]
+    assert node["widgets_values"][1:] == ["exr", "32-bit float", "linear"]
+    grey = ("GLSLShader", "Distance to grey")
+    assert source(*grey, "images.image0")["title"] == "Back to distance"
+    assert source(*grey, "floats.u_float0")["title"] == "Near"
+    assert source(*grey, "floats.u_float1")["title"] == "Far"
