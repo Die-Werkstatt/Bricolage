@@ -41,7 +41,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .wrap { width: 100%; max-width: 78rem; margin: 0 auto; padding-inline: 1.3rem; }
 
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 0.4rem; }
-.top a { padding-block: 0.67rem; text-decoration: none; }
+.top a { padding-block: 0.67rem; font-size: max(0.72rem, 12px); text-decoration: none; }
 .wordmark { font-size: 1.11rem; line-height: 1; }
 
 /* Layers: a hanging tool 1, its hook 2, a tool on its way back 3, the front and the footer 4, a loose tool 5, one in the hand 6. */
