@@ -1,5 +1,5 @@
 # Project-owned. Deploys site/ to Cloudflare Pages with the zip of each tool's
-# current release. Starts only by hand until the site is public.
+# current release. Starts only by hand until the site offers downloads.
 name: site
 
 on:

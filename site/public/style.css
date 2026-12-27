@@ -54,8 +54,9 @@ legend { margin-bottom: 0.4rem; padding: 0; font-size: 1.4rem; line-height: 1.45
 .way:has(:enabled) { cursor: pointer; }
 .way:has(:checked) { background: var(--ink); color: var(--ground); }
 .way:has(:disabled) { color: var(--muted); }
-.status { margin-left: auto; padding: 0.22rem 0.56rem; border-radius: 5.5rem; background: var(--shade); color: var(--ink); font: 500 0.83rem/1.3 "Barlow", sans-serif; }
+.status { padding: 0.22rem 0.56rem; border-radius: 5.5rem; background: var(--shade); color: var(--ink); font: 500 0.83rem/1.3 "Barlow", sans-serif; }
 .carrying .way:has(:enabled) { outline: 3px dashed var(--signal); outline-offset: -0.61rem; }
+.way .status { margin-left: auto; }
 .way.under:has(:enabled) { background: var(--signal); color: var(--ink); outline-color: var(--ink); }
 @media (max-aspect-ratio: 1/1), (max-width: 900px) {
   .way { gap: 0.5rem; padding: 0.8rem; font-size: 1.35rem; }

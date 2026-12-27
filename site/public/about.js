@@ -6,7 +6,7 @@ for (const button of document.querySelectorAll("[data-opens]")) {
   const dialog = document.getElementById(button.dataset.opens);
   button.addEventListener("click", () => dialog.showModal());
   // The page behind shows that the download has started.
-  dialog.querySelector("[download]").addEventListener("click", () => dialog.close());
+  dialog.querySelector("[download]")?.addEventListener("click", () => dialog.close());
 }
 
 const demo = document.querySelector("[data-demo]");
