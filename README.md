@@ -13,6 +13,8 @@ also be downloaded straight from its folder.
 
 - [Asset Organizer](tools/prism/asset-organizer/) for Prism: rename, move and
   delete assets from the right-click menu of the Project Browser.
+- [Previs](tools/comfyui/previs/) for ComfyUI: previs frames from a prompt and
+  up to four optional reference images.
 - [Video depth](tools/comfyui/video-depth/) for ComfyUI: save a depth map for
   every frame of a video, for DaVinci Resolve.
 
