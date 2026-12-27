@@ -6,6 +6,10 @@ const DRAWINGS = {
     hook: [189, 19],
     outline: [[12, 88], [170, 9], [208, 9], [362, 34], [362, 202], [108, 300], [54, 300], [12, 148]],
   },
+  "comfyui/video-depth": {
+    hook: [189, 19],
+    outline: [[14, 62], [28, 28], [170, 9], [208, 9], [294, 18], [402, 77], [378, 104], [240, 286], [78, 286], [14, 128]],
+  },
   "prism/asset-organizer": {
     hook: [190, -25],
     outline: [[0, 134], [171, -35], [209, -35], [292, 98], [402, 270], [364, 297], [306, 318], [0, 168]],
@@ -27,8 +31,7 @@ let frame = 0;
 let last = 0;
 let owed = 0;
 let size = "";
-let room = { left: 0, right: 0, floor: 0 };
-let fits = false;
+let room = { left: 0, right: 0, top: 0, floor: 0 };
 let said = 0;
 
 function say(text) {
@@ -41,13 +44,11 @@ function announce(name) {
   said = setTimeout(() => say(question), 3500);
 }
 
-/** Reads where the tools hang on the page and puts every one on its hook, except those taken. */
+/** Reads where the tools hang on the page and puts every one on its hook, except those taken.
+    A hung tool is measured from the top of the page, every other one from the top of the window. */
 function hang() {
   size = `${page.offsetWidth} ${page.offsetHeight}`;
-  // Without a page to scroll, a finger can pull a tool in any direction.
-  fits = page.offsetHeight <= innerHeight;
-  page.classList.toggle("fits", fits);
-  room = { left: 0, right: page.offsetWidth, floor: footer.getBoundingClientRect().top + scrollY };
+  room = { left: 0, right: page.offsetWidth, top: 0, floor: footer.getBoundingClientRect().top };
   const missing = tools.filter(({ state }) => state === "leaving" || state === "taken").map(({ hanger }) => hanger);
   tools = [...document.querySelectorAll("[data-tool]")].map((article) => {
     const hanger = article.querySelector(".hanger");
@@ -55,12 +56,15 @@ function hang() {
     const box = svg.getBoundingClientRect();
     const view = svg.viewBox.baseVal;
     const scale = box.width / view.width;
-    const at = ([x, y]) => ({ x: box.left + scrollX + x * scale, y: box.top + scrollY + (y - view.y) * scale });
+    const at = ([x, y]) => ({ x: box.left + x * scale, y: box.top + scrollY + (y - view.y) * scale });
     const { hook, outline } = DRAWINGS[article.dataset.tool];
     const body = makeTool(at(hook), outline.map(at));
     const pivot = `${hook[0]} ${view.y + (body.home.y - box.top - scrollY) / scale}`;
     const state = missing.includes(hanger) ? "taken" : "hung";
     show(hanger, state);
+    hanger.style.setProperty("--left", `${box.left}px`);
+    hanger.style.setProperty("--top", `${box.top + scrollY}px`);
+    hanger.style.setProperty("--width", `${box.width}px`);
     return {
       hanger, body, scale, pivot,
       hook: at(hook),
@@ -75,11 +79,17 @@ function hang() {
 
 function show(hanger, state) {
   hanger.classList.toggle("off", state !== "hung");
+  hanger.classList.toggle("loose", ["held", "falling", "leaving"].includes(state));
   hanger.classList.toggle("held", state === "held");
   hanger.classList.toggle("taken", state === "taken");
 }
 
+/** Off its hook, a tool is fixed to the window. Moving it along with the scrolling in here would come
+    a frame late, because the browser scrolls without waiting for scripts. */
 function become(tool, state) {
+  const way = ((state === "hung") - (tool.state === "hung")) * scrollY;
+  const { body } = tool;
+  for (const point of [body, body.grip, body.grip?.target]) if (point) point.y += way;
   Object.assign(tool, { state, time: 0, landed: 0 });
   show(tool.hanger, state);
   wake();
@@ -93,17 +103,20 @@ function drop(tool) {
 function goHome(tool) {
   const { body, hook } = tool;
   hold(body, place(body, { x: hook.x - body.home.x, y: hook.y - body.home.y }), TO_HOOK);
-  body.grip.target = { ...hook };
+  body.grip.target = { x: hook.x, y: hook.y - scrollY };
   become(tool, "returning");
 }
 
-function carry(tool) {
+/** The hook moves with its shelf, the hand on the window. */
+function aim(tool) {
   const { grip } = tool.body;
-  // A tool in the hand stops at the edges of the page and above the footer.
-  const { left, right, floor } = reach(tool.body);
+  if (tool.state === "returning") grip.target.y = tool.hook.y - scrollY;
+  if (tool.state !== "held") return;
+  // A tool in the hand stops at the edges of the window and above the footer.
+  const { left, right, top, floor } = reach(tool.body);
   grip.target = {
-    x: Math.max(room.left + grip.x - left, Math.min(hand.x + scrollX, room.right + grip.x - right)),
-    y: Math.min(hand.y + scrollY, room.floor + grip.y - floor),
+    x: Math.max(room.left + grip.x - left, Math.min(hand.x, room.right + grip.x - right)),
+    y: Math.max(room.top + grip.y - top, Math.min(hand.y, room.floor + grip.y - floor)),
   };
 }
 
@@ -113,11 +126,11 @@ function advance(tool) {
   const touching = step(body, tool.state === "leaving" ? { ...room, floor: Infinity } : room, tool.state === "held" ? 5 : 1.4);
   if (touching) tool.landed += STEP;
   if (tool.state === "falling" && (tool.landed > 0.8 || tool.time > 2.4)) goHome(tool);
-  if (tool.state === "leaving" && body.y > page.offsetHeight + tool.hanger.offsetWidth) become(tool, "taken");
+  if (tool.state === "leaving" && body.y > innerHeight + tool.hanger.offsetWidth) become(tool, "taken");
   if (tool.state !== "returning") return;
   const { grip } = body;
   grip.pull = Math.min(IN_HAND, TO_HOOK + tool.time * 12);
-  if (Math.hypot(tool.hook.x - grip.x, tool.hook.y - grip.y) < 0.5) {
+  if (Math.hypot(grip.target.x - grip.x, grip.target.y - grip.y) < 0.5) {
     grip.pull = IN_HAND;
     // Whole turns look the same, so the tool swings to rest the short way.
     body.angle = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
@@ -138,7 +151,8 @@ function resting({ state, body }) {
 function tick(now) {
   owed += Math.min(0.05, (now - (last || now)) / 1000);
   last = now;
-  if (hand?.tool.state === "held") carry(hand.tool);
+  room.floor = footer.getBoundingClientRect().top;
+  tools.forEach(aim);
   for (; owed >= STEP; owed -= STEP) tools.forEach(advance);
   tools.forEach(draw);
   frame = tools.every(resting) ? 0 : requestAnimationFrame(tick);
@@ -189,12 +203,12 @@ function move(event) {
   const dx = Math.abs(hand.x - from.x);
   const dy = Math.abs(hand.y - from.y);
   if (tool.state !== "held") {
-    const scrolling = !fits && event.pointerType === "touch" && dy > dx;
+    const scrolling = event.pointerType === "touch" && dy > dx;
     if (scrolling || Math.hypot(dx, dy) < 5) return;
     page.setPointerCapture(event.pointerId);
-    hold(tool.body, { x: from.x + scrollX, y: from.y + scrollY }, IN_HAND);
     page.classList.add("carrying");
     become(tool, "held");
+    hold(tool.body, from, IN_HAND);
   }
   if (!ways.length) return;
   const over = wayUnder(hand.x, hand.y);

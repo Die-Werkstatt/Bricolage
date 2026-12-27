@@ -32,15 +32,18 @@ site stays as it was. It starts only by hand (Actions > site > Run workflow).
 
 1. Copy an `<article>` in `public/index.html`. Set `data-tool` and both
    download links to `<host>/<tool>`, and the read me link to its folder.
+   It goes on the shelf of its software, a `<section>` with room for two
+   tools. A new shelf needs a link in the `tabs`.
 2. Draw it as a hand tool, one numbered part per feature. The first drawing,
    `place`, is the outline that stays behind; the second, `tool`, moves. Both
    have the same `viewBox`.
 3. In `DRAWINGS` in `public/main.js`, add the point it hangs from and its
    outline.
 4. In its `<dialog>`, say what it does and show it at work in a drawing. Draw
-   only what the tool really does, and call a drawn picture drawn.
-5. The page and each pop-up fill one screen without a scroll bar. Check them
-   from 360 x 640 to a large monitor.
+   only what the tool really does, and call a drawn picture drawn. List the
+   files it needs, with their sizes.
+5. The page with one shelf and each pop-up fill one screen without a scroll
+   bar. Check them from 360 x 640 to a large monitor.
 
 ## Preview
 
