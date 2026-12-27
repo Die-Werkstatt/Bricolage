@@ -173,6 +173,8 @@ h2 { font-size: 2.44rem; line-height: 1; }
 .more figure { grid-area: 1 / 2 / 3 / 3; padding-top: 1.4rem; }
 .more figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem; }
 .needs { margin: 1.2rem 0 0.2rem; }
+.note { display: flex; gap: 0.56rem; margin-top: 1rem; text-wrap: pretty; }
+.note b { flex: none; display: grid; place-items: center; width: 1.44rem; height: 1.44rem; border-radius: 50%; background: var(--signal); font-size: 1rem; line-height: 1; }
 .files { margin: 0; }
 .files div { display: flex; justify-content: space-between; gap: 0.6rem; }
 .files dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
