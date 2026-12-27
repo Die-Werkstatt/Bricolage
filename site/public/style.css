@@ -69,20 +69,24 @@ legend { margin-bottom: 0.4rem; padding: 0; font-size: 1.4rem; line-height: 1.45
 .tools { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.5rem; }
 .tools article { display: grid; grid-template: minmax(17rem, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
 .rail { position: relative; container-type: size; }
-.rail:has(.off) { z-index: 5; }
 .rail::before { content: ""; position: absolute; inset: 0 -100vw auto; height: 0.75rem; background: var(--signal); }
 
 /* As large as its part of the rail allows. Where the page scrolls, swiping up or down on a tool scrolls it. */
 .hanger { position: relative; top: 4.8rem; width: min(100cqw, (100cqh - 6rem) * 1.08, 21rem); margin: 0 auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .fits .hanger { touch-action: none; }
-.hanger svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+.hanger svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* The tool has its own layer, or the outline another tool leaves behind would cover it.
+   A z-index on the rail or the hanger would tie the two layers together again. */
+.hanger svg + svg { position: absolute; z-index: 1; top: 0; pointer-events: none; }
+.off svg + svg { z-index: 5; }
+.held svg + svg { z-index: 6; }
 .hook { position: absolute; z-index: 2; left: calc(47.1% - 4px); top: -4.4rem; bottom: 90.4%; width: 8px; border-radius: 0 0 4px 4px; background: var(--signal); }
-.off { z-index: 5; }
 .off .hook { z-index: 0; }
 
 .place { fill: var(--shade); stroke: var(--shade); stroke-width: 18; stroke-linejoin: round; transition: fill 0.2s, stroke 0.2s; }
 .off:not(.taken) .place { fill: var(--signal); stroke: var(--signal); }
 .tool, .hanger:not(.off) .place { cursor: grab; }
+.tool { pointer-events: auto; }
 .held .tool { cursor: grabbing; }
 .taken .tool { display: none; }
 .off .tool { filter: drop-shadow(0 0.56rem 0.39rem rgb(0 0 0 / 0.3)); }

@@ -64,7 +64,7 @@ function hang() {
     return {
       hanger, body, scale, pivot,
       hook: at(hook),
-      drawing: svg.querySelector(".tool"),
+      drawing: hanger.querySelector(".tool"),
       name: article.querySelector("h2").textContent,
       link: article.querySelector(".button"),
       state, time: 0, landed: 0,
