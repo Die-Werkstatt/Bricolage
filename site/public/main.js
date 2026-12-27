@@ -240,6 +240,8 @@ function start() {
   page.addEventListener("pointermove", move);
   page.addEventListener("pointerup", up);
   page.addEventListener("pointercancel", up);
+  // Selected text reaches across the tools, and the browser would drag a picture of it instead of the tool.
+  page.addEventListener("dragstart", (event) => hand && event.preventDefault());
   new ResizeObserver(() => {
     if (size === `${page.offsetWidth} ${page.offsetHeight}`) return;
     hang();
