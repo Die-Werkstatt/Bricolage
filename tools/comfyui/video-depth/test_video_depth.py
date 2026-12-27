@@ -20,3 +20,12 @@ def test_exr_gets_unscaled_depth():
     (image,) = [i for i in save["inputs"] if i["name"] == "images"]
     (origin,) = [link[1] for link in WORKFLOW["links"] if link[0] == image["link"]]
     assert NODES[origin]["widgets_values"][:2] == ["depth", "raw"]
+
+
+def test_video_gets_the_same_unscaled_depth():
+    (shader,) = [n for n in WORKFLOW["nodes"] if n["type"] == "GLSLShader"]
+    links = {i["name"]: i["link"] for i in shader["inputs"]}
+    origins = {link[0]: NODES[link[1]] for link in WORKFLOW["links"]}
+    assert origins[links["images.image0"]]["widgets_values"][:2] == ["depth", "raw"]
+    assert origins[links["floats.u_float0"]]["title"] == "Near"
+    assert origins[links["floats.u_float1"]]["title"] == "Far"

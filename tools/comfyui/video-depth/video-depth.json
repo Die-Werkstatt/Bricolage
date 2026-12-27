@@ -1,8 +1,8 @@
 {
-  "id": "dc0c958f-febe-4dd7-a412-2ef757600837",
+  "id": "5511228d-c89a-4aed-9aa7-2133ed902510",
   "revision": 0,
-  "last_node_id": 10,
-  "last_link_id": 9,
+  "last_node_id": 12,
+  "last_link_id": 11,
   "nodes": [
     {
       "id": 1,
@@ -13,7 +13,7 @@
       ],
       "size": [
         380,
-        330
+        420
       ],
       "flags": {},
       "order": 0,
@@ -23,10 +23,10 @@
       "outputs": [],
       "title": "How to use",
       "widgets_values": [
-        "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Run.\n3. ComfyUI/output/video-depth/ holds depth_00001.exr and on: one frame each, 32-bit, the distance from the camera. Small numbers are near.\n4. In Fusion, load the EXR sequence with a Loader and feed it to Displace 3D with Point to Camera on. The README has the values.\n\nPreview is only for looking: its brightness is set per frame, so never use it as the depth.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
+        "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Pick how to save. Save as video is on, Save as EXR is off. To switch one on or off, select its save node and press Ctrl+B.\n3. Run. The files are in ComfyUI/output/video-depth/.\n\nVideo: one grey ProRes clip, white is near. For mattes, fog, blur and simple 3D. Near things flat white: lower Near. Far things flat black: raise Far. A second run is quick, the depth is kept.\n\nEXR: one 32-bit file per frame with the exact distance, small is near. For projecting the video into 3D in Fusion. The README has the values.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
       ],
       "widgets_values_named": {
-        "text": "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Run.\n3. ComfyUI/output/video-depth/ holds depth_00001.exr and on: one frame each, 32-bit, the distance from the camera. Small numbers are near.\n4. In Fusion, load the EXR sequence with a Loader and feed it to Displace 3D with Point to Camera on. The README has the values.\n\nPreview is only for looking: its brightness is set per frame, so never use it as the depth.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
+        "text": "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Pick how to save. Save as video is on, Save as EXR is off. To switch one on or off, select its save node and press Ctrl+B.\n3. Run. The files are in ComfyUI/output/video-depth/.\n\nVideo: one grey ProRes clip, white is near. For mattes, fog, blur and simple 3D. Near things flat white: lower Near. Far things flat black: raise Far. A second run is quick, the depth is kept.\n\nEXR: one 32-bit file per frame with the exact distance, small is near. For projecting the video into 3D in Fusion. The README has the values.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -124,7 +124,7 @@
           "name": "fps",
           "type": "FLOAT",
           "links": [
-            8
+            10
           ]
         },
         {
@@ -263,8 +263,7 @@
           "name": "da3_geometry",
           "type": "DA3_GEOMETRY",
           "links": [
-            4,
-            5
+            4
           ]
         }
       ],
@@ -284,11 +283,11 @@
       "id": 6,
       "type": "DA3Render",
       "pos": [
-        1300,
-        60
+        860,
+        400
       ],
       "size": [
-        340,
+        380,
         130
       ],
       "flags": {},
@@ -338,11 +337,12 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
+            5,
             6
           ]
         }
       ],
-      "title": "Distance for Fusion",
+      "title": "Distance",
       "widgets_values": [
         "depth",
         "raw",
@@ -356,172 +356,264 @@
     },
     {
       "id": 7,
-      "type": "SaveImageAdvanced",
+      "type": "PrimitiveFloat",
+      "pos": [
+        1300,
+        60
+      ],
+      "size": [
+        340,
+        80
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Near",
+      "widgets_values": [
+        0.5
+      ],
+      "widgets_values_named": {
+        "value": 0.5
+      }
+    },
+    {
+      "id": 8,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1300,
+        180
+      ],
+      "size": [
+        340,
+        80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Far",
+      "widgets_values": [
+        2.5
+      ],
+      "widgets_values_named": {
+        "value": 2.5
+      }
+    },
+    {
+      "id": 9,
+      "type": "GLSLShader",
+      "pos": [
+        1300,
+        300
+      ],
+      "size": [
+        340,
+        330
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "localized_name": "fragment_shader",
+          "name": "fragment_shader",
+          "type": "STRING",
+          "widget": {
+            "name": "fragment_shader"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "size_mode",
+          "name": "size_mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "size_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "image0",
+          "name": "images.image0",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "localized_name": "image1",
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_float0",
+          "name": "floats.u_float0",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 7
+        },
+        {
+          "localized_name": "u_float1",
+          "name": "floats.u_float1",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 8
+        },
+        {
+          "localized_name": "u_float2",
+          "name": "floats.u_float2",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_int0",
+          "name": "ints.u_int0",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_bool0",
+          "name": "bools.u_bool0",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_curve0",
+          "name": "curves.u_curve0",
+          "shape": 7,
+          "type": "CURVE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE0",
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "localized_name": "IMAGE1",
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "IMAGE2",
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "IMAGE3",
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Distance to grey",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\n\nuniform sampler2D u_image0;\nuniform float u_float0; // Near: this distance and closer is white\nuniform float u_float1; // Far: this distance and beyond is black\n\nin vec2 v_texCoord;\nout vec4 fragColor;\n\nvoid main() {\n    float depth = texture(u_image0, v_texCoord).r;\n    float grey = clamp((u_float1 - depth) / (u_float1 - u_float0), 0.0, 1.0);\n    fragColor = vec4(vec3(grey), 1.0);\n}",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\n\nuniform sampler2D u_image0;\nuniform float u_float0; // Near: this distance and closer is white\nuniform float u_float1; // Far: this distance and beyond is black\n\nin vec2 v_texCoord;\nout vec4 fragColor;\n\nvoid main() {\n    float depth = texture(u_image0, v_texCoord).r;\n    float grey = clamp((u_float1 - depth) / (u_float1 - u_float0), 0.0, 1.0);\n    fragColor = vec4(vec3(grey), 1.0);\n}",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 10,
+      "type": "CreateVideo",
       "pos": [
         1700,
         60
       ],
       "size": [
         380,
-        170
-      ],
-      "flags": {},
-      "order": 6,
-      "mode": 0,
-      "properties": {},
-      "inputs": [
-        {
-          "localized_name": "images",
-          "name": "images",
-          "type": "IMAGE",
-          "link": 6
-        },
-        {
-          "localized_name": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "format",
-          "name": "format",
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "format"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bit_depth",
-          "name": "format.bit_depth",
-          "type": "COMBO",
-          "widget": {
-            "name": "format.bit_depth"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "input_color_space",
-          "name": "format.input_color_space",
-          "type": "COMBO",
-          "widget": {
-            "name": "format.input_color_space"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "images",
-          "name": "images",
-          "type": "IMAGE",
-          "links": null
-        }
-      ],
-      "title": "Save EXR sequence",
-      "widgets_values": [
-        "video-depth/depth",
-        "exr",
-        "32-bit float",
-        "linear"
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "video-depth/depth",
-        "format": "exr",
-        "format.bit_depth": "32-bit float",
-        "format.input_color_space": "linear"
-      }
-    },
-    {
-      "id": 8,
-      "type": "DA3Render",
-      "pos": [
-        1300,
-        370
-      ],
-      "size": [
-        340,
-        130
-      ],
-      "flags": {},
-      "order": 7,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "DA3Render"
-      },
-      "inputs": [
-        {
-          "localized_name": "da3_geometry",
-          "name": "da3_geometry",
-          "type": "DA3_GEOMETRY",
-          "link": 5
-        },
-        {
-          "localized_name": "output",
-          "name": "output",
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "output"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "normalization",
-          "name": "output.normalization",
-          "type": "COMBO",
-          "widget": {
-            "name": "output.normalization"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "apply_sky_clip",
-          "name": "output.apply_sky_clip",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "output.apply_sky_clip"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            7
-          ]
-        }
-      ],
-      "title": "Grey picture",
-      "widgets_values": [
-        "depth",
-        "v2_style",
-        false
-      ],
-      "widgets_values_named": {
-        "output": "depth",
-        "output.normalization": "v2_style",
-        "output.apply_sky_clip": false
-      }
-    },
-    {
-      "id": 9,
-      "type": "CreateVideo",
-      "pos": [
-        1300,
-        570
-      ],
-      "size": [
-        340,
         174
       ],
       "flags": {},
-      "order": 8,
+      "order": 9,
       "mode": 0,
       "properties": {
         "Node name for S&R": "CreateVideo"
@@ -531,7 +623,7 @@
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 7
+          "link": 9
         },
         {
           "localized_name": "fps",
@@ -540,7 +632,7 @@
           "widget": {
             "name": "fps"
           },
-          "link": 8
+          "link": 10
         },
         {
           "localized_name": "audio",
@@ -596,39 +688,39 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            9
+            11
           ]
         }
       ],
       "title": "Join frames",
       "widgets_values": [
         30,
-        "auto",
+        10,
         "sRGB",
         "auto",
         "none"
       ],
       "widgets_values_named": {
         "fps": 30,
-        "bit_depth": "auto",
+        "bit_depth": 10,
         "color_space": "sRGB",
         "chroma_subsampling": "auto",
         "codec": "none"
       }
     },
     {
-      "id": 10,
+      "id": 11,
       "type": "SaveVideo",
       "pos": [
         1700,
-        370
+        290
       ],
       "size": [
         380,
-        374
+        140
       ],
       "flags": {},
-      "order": 9,
+      "order": 10,
       "mode": 0,
       "properties": {},
       "inputs": [
@@ -636,7 +728,7 @@
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 9
+          "link": 11
         },
         {
           "localized_name": "filename_prefix",
@@ -648,20 +740,20 @@
           "link": null
         },
         {
-          "localized_name": "codec",
-          "name": "format.codec",
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "format.codec"
-          },
-          "link": null
-        },
-        {
           "localized_name": "format",
           "name": "format",
           "type": "COMFY_DYNAMICCOMBO_V3",
           "widget": {
             "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
           },
           "link": null
         },
@@ -684,18 +776,99 @@
           "links": null
         }
       ],
-      "title": "Save preview",
+      "title": "Save video",
       "widgets_values": [
-        "video-depth/preview",
-        "auto",
-        "auto",
+        "video-depth/depth",
+        "mov",
+        "prores",
         "auto"
       ],
       "widgets_values_named": {
-        "filename_prefix": "video-depth/preview",
-        "format": "auto",
-        "format.codec": "auto",
+        "filename_prefix": "video-depth/depth",
+        "format": "mov",
+        "format.codec": "prores",
         "codec": "auto"
+      }
+    },
+    {
+      "id": 12,
+      "type": "SaveImageAdvanced",
+      "pos": [
+        1300,
+        740
+      ],
+      "size": [
+        780,
+        170
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 4,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "format.bit_depth",
+          "type": "COMBO",
+          "widget": {
+            "name": "format.bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "input_color_space",
+          "name": "format.input_color_space",
+          "type": "COMBO",
+          "widget": {
+            "name": "format.input_color_space"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Save EXR sequence",
+      "widgets_values": [
+        "video-depth/exr/depth",
+        "exr",
+        "32-bit float",
+        "linear"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video-depth/exr/depth",
+        "format": "exr",
+        "format.bit_depth": "32-bit float",
+        "format.input_color_space": "linear"
       }
     }
   ],
@@ -734,34 +907,34 @@
     ],
     [
       5,
-      5,
-      0,
-      8,
-      0,
-      "DA3_GEOMETRY"
-    ],
-    [
-      6,
       6,
       0,
-      7,
+      12,
       0,
       "IMAGE"
     ],
     [
-      7,
-      8,
+      6,
+      6,
       0,
       9,
-      0,
-      "IMAGE"
-    ],
-    [
-      8,
       3,
-      2,
+      "IMAGE"
+    ],
+    [
+      7,
+      7,
+      0,
       9,
-      1,
+      6,
+      "FLOAT"
+    ],
+    [
+      8,
+      8,
+      0,
+      9,
+      7,
       "FLOAT"
     ],
     [
@@ -769,6 +942,22 @@
       9,
       0,
       10,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      3,
+      2,
+      10,
+      1,
+      "FLOAT"
+    ],
+    [
+      11,
+      10,
+      0,
+      11,
       0,
       "VIDEO"
     ]
@@ -793,31 +982,31 @@
         840,
         -20,
         420,
-        390
+        570
       ],
       "color": "#3f789e",
       "flags": {}
     },
     {
       "id": 3,
-      "title": "Depth for Fusion",
+      "title": "Save as video",
       "bounding": [
         1280,
         -20,
         820,
-        270
+        670
       ],
       "color": "#3f789e",
       "flags": {}
     },
     {
       "id": 4,
-      "title": "Preview",
+      "title": "Save as EXR",
       "bounding": [
         1280,
-        290,
+        660,
         820,
-        474
+        270
       ],
       "color": "#3f789e",
       "flags": {}
