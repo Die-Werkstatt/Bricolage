@@ -2,14 +2,31 @@
 
 `public/` is the whole site: one page, its style, fonts and favicon.
 `main.js` lets a visitor drag the tools off the rail, `swing.js` holds how a
-tool moves, `about.js` runs the "Learn more" pop-ups. It is not online yet. Its address on
-Cloudflare Pages will be `bricolage-site.pages.dev` (`wrangler.jsonc`).
+tool moves, `about.js` runs the "Learn more" pop-ups.
 
-`.github/workflows/site.yml` deploys it, only when started by hand (Actions >
-site > Run workflow). It copies the zip of
-each tool's current release to `download/<host>/<tool>.zip`, for every
-download link in `index.html`. The links never change with a version. A link
-to a tool that has no release fails the deploy, and the site stays as it was.
+Cloudflare Pages serves it at <https://bricolage-site.pages.dev>. The project
+`bricolage-site` is connected to this repository: a push to `main` that touches
+`site/` puts `public/` online, without a build step.
+
+No tool can be downloaded yet. Each is marked "Coming soon", and so is "Manual
+download".
+
+## Turn the downloads on
+
+`.github/workflows/site.yml` copies the zip of each tool's current release to
+`download/<host>/<tool>.zip`, for every download link in `index.html`, and
+deploys the site. A link to a tool that has no release fails the run, and the
+site stays as it was. It starts only by hand (Actions > site > Run workflow).
+
+1. Turn off automatic deployments in the Pages project (Settings > Build >
+   Branch control). They would put the site online without the zips.
+2. In GitHub, add the repository secrets `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID` (Settings > Secrets and variables > Actions). The
+   token is a custom one with the permission Account > Cloudflare Pages > Edit;
+   the one for the Kompass site works.
+3. Put the download buttons and read me links back in `index.html` and enable
+   "Manual download". The commit that added "Coming soon" shows what it took out.
+4. Run the site workflow.
 
 ## Add a tool
 
@@ -32,12 +49,3 @@ npx wrangler@4.154.0 pages dev
 ```
 
 The download links work only on the deployed site.
-
-## Set up Cloudflare once
-
-1. In GitHub, add the repository secrets `CLOUDFLARE_API_TOKEN` and
-   `CLOUDFLARE_ACCOUNT_ID` (Settings > Secrets and variables > Actions). The
-   token is a custom one with the permission Account > Cloudflare Pages > Edit;
-   the one for the Kompass site works.
-2. Run the site workflow (Actions > site > Run workflow). The first run creates
-   the Pages project `bricolage-site`.
