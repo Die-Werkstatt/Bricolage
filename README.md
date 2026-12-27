@@ -11,7 +11,8 @@ also be downloaded straight from its folder.
 
 ## Tools
 
-None yet.
+- [Asset Organizer](tools/prism/asset-organizer/) for Prism: rename, move and
+  delete assets from the right-click menu of the Project Browser.
 
 ## Licence
 
