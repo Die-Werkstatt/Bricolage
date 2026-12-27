@@ -196,6 +196,7 @@ function move(event) {
     page.classList.add("carrying");
     become(tool, "held");
   }
+  if (!ways.length) return;
   const over = wayUnder(hand.x, hand.y);
   ways.forEach((way) => way.classList.toggle("under", way === over));
   const text = over ? `Let go to download ${tool.name}` : `Drop ${tool.name} below to download`;
