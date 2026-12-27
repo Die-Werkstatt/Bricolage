@@ -32,8 +32,9 @@ site stays as it was. It starts only by hand (Actions > site > Run workflow).
 
 1. Copy an `<article>` in `public/index.html`. Set `data-tool` and both
    download links to `<host>/<tool>`, and the read me link to its folder.
-2. Draw it as a hand tool, one numbered part per feature. The first group,
-   `place`, is the outline that stays behind; the second, `tool`, moves.
+2. Draw it as a hand tool, one numbered part per feature. The first drawing,
+   `place`, is the outline that stays behind; the second, `tool`, moves. Both
+   have the same `viewBox`.
 3. In `DRAWINGS` in `public/main.js`, add the point it hangs from and its
    outline.
 4. In its `<dialog>`, say what it does and show it at work in a drawing. Draw
