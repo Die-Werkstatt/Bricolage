@@ -20,7 +20,9 @@ def test_every_reference_is_an_optional_input():
     # Bypassing an image node drops its link; only an optional input runs without it.
     (refs,) = [n for n in WORKFLOW["nodes"] if n["type"] == "ReferenceMultiLatent"]
     images = [n for n in WORKFLOW["nodes"] if n["type"] == "LoadImage"]
-    linked = {i["link"] for i in refs["inputs"] if i["name"].startswith("images.")}
+    inputs = [i for i in refs["inputs"] if i["name"].startswith("images.")]
+    # ComfyUI's editor saves an optional input with shape 7.
+    linked = {i["link"] for i in inputs if i.get("shape") == 7}
     assert len(images) == 5
     for image in images:
         assert set(image["outputs"][0]["links"]) <= linked
