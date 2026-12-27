@@ -48,11 +48,12 @@ export function place(tool, local) {
   return { x: tool.x + r.x, y: tool.y + r.y };
 }
 
-/** How far the tool reaches: its leftmost and rightmost x, its lowest y. */
+/** How far the tool reaches: its leftmost and rightmost x, its highest and lowest y. */
 export function reach(tool) {
   const corners = tool.outline.map((c) => place(tool, c));
   const xs = corners.map((c) => c.x);
-  return { left: Math.min(...xs), right: Math.max(...xs), floor: Math.max(...corners.map((c) => c.y)) };
+  const ys = corners.map((c) => c.y);
+  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), floor: Math.max(...ys) };
 }
 
 /** A pointer passing over a hung tool at `speed` for `time` drags it along, never faster than it moves itself. */
@@ -108,6 +109,7 @@ export function step(tool, room, drag) {
   tool.vy += GRAVITY * STEP;
   for (const corner of tool.outline) {
     bounce(tool, corner, 0, 1, room.floor);
+    bounce(tool, corner, 0, -1, -room.top);
     bounce(tool, corner, -1, 0, -room.left);
     bounce(tool, corner, 1, 0, room.right);
   }
@@ -115,8 +117,8 @@ export function step(tool, room, drag) {
   tool.x += tool.vx * STEP;
   tool.y += tool.vy * STEP;
   tool.angle += tool.spin * STEP;
-  const { left, right, floor } = reach(tool);
+  const { left, right, top, floor } = reach(tool);
   tool.x += (Math.max(0, room.left - left) - Math.max(0, right - room.right)) * 0.2;
-  tool.y -= Math.max(0, floor - room.floor) * 0.2;
+  tool.y += (Math.max(0, room.top - top) - Math.max(0, floor - room.floor)) * 0.2;
   return floor >= room.floor;
 }

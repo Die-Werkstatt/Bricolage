@@ -71,8 +71,10 @@ legend { margin-bottom: 0.4rem; padding: 0; font-size: 1.4rem; line-height: 1.45
   .way + .way { margin-left: 0; margin-top: -2.5px; }
 }
 
-.tabs { display: flex; gap: 0.3rem; }
-.tabs a { padding: 0.35rem 1.2rem; background: var(--shade); font: 600 1.22rem/1.2 "Barlow Condensed", sans-serif; text-decoration: none; }
+.tabs { display: flex; gap: 0.4rem; padding-bottom: 0.6rem; }
+.tabs a { position: relative; padding: 0.2rem 0.7rem; background: var(--shade); font: 600 1rem/1.2 "Barlow Condensed", sans-serif; text-decoration: none; }
+/* A finger gets the space around a tab too. */
+.tabs a::after { content: ""; position: absolute; inset: -0.6rem -0.2rem; }
 .tabs a[aria-current="true"] { background: var(--signal); color: var(--ink); }
 
 .shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; min-height: calc(100dvh - var(--front) - var(--back)); scroll-snap-align: start; }
@@ -86,7 +88,7 @@ legend { margin-bottom: 0.4rem; padding: 0; font-size: 1.4rem; line-height: 1.45
 /* The tool has its own layer, or the outline another tool leaves behind would cover it.
    A z-index on the rail or the hanger would tie the two layers together again. */
 .hanger svg + svg { position: absolute; z-index: 1; top: 0; pointer-events: none; }
-.off svg + svg { z-index: 3; }
+.off svg + svg { position: fixed; z-index: 3; left: var(--left); top: var(--top); width: var(--width); }
 .loose svg + svg { z-index: 5; }
 .held svg + svg { z-index: 6; }
 .hook { position: absolute; z-index: 2; left: calc(47.1% - 4px); top: -4.4rem; bottom: 90.4%; width: 8px; border-radius: 0 0 4px 4px; background: var(--signal); }
@@ -151,7 +153,6 @@ h2 { font-size: 2.44rem; line-height: 1; }
   fieldset { margin: 0.8rem 0 0.6rem; }
   legend { font-size: 1.25rem; }
   .way { padding: 0.3rem 0.9rem; font-size: 1.35rem; }
-  .tabs a { padding-block: 0.25rem; }
   .hanger { top: 3.2rem; width: min(100cqw, (100cqh - 4rem) * 1.08); }
   .hook { top: -2.8rem; width: 6px; }
   .shelf { grid-template-rows: minmax(8rem, 1fr) auto; gap: 1rem; }

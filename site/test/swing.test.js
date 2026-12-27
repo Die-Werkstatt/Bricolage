@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { STEP, brush, hold, letGo, makeTool, reach, step } from "../public/swing.js";
 
 const FLOOR = 900;
-const ROOM = { left: 0, right: 1000, floor: FLOOR };
+const ROOM = { left: 0, right: 1000, top: 0, floor: FLOOR };
 const corners = [[10, 60], [360, 34], [360, 202], [100, 300], [54, 300]].map(([x, y]) => ({ x, y }));
 const hung = () => makeTool({ x: 189, y: 19 }, corners);
 
@@ -70,6 +70,17 @@ test("a thrown tool stays between the walls", () => {
     assert.ok(out < 20, `went ${out} px past a wall`);
     assert.ok(Math.hypot(tool.vx, tool.vy) < 15, `still moves at ${tool.vx}, ${tool.vy}`);
   }
+});
+
+test("a tool thrown up bounces off the top", () => {
+  const tool = hung();
+  tool.y += 300;
+  letGo(tool);
+  Object.assign(tool, { vy: -3000, spin: 5 });
+  let out = 0;
+  run(tool, 4, () => { out = Math.max(out, ROOM.top - reach(tool).top); });
+  assert.ok(out < 20, `went ${out} px past the top`);
+  assert.ok(Math.abs(reach(tool).floor - FLOOR) < 1.5, `lies at ${reach(tool).floor}`);
 });
 
 test("a tool without a floor falls on", () => {
