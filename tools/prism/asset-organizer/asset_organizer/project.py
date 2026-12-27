@@ -191,7 +191,17 @@ def assets_in(core, entity):
 
 
 def read(core, config):
-    return core.getConfig(config=config, allowCache=False) or {}
+    return read_file(core, core.configs.getConfigPath(config))
+
+
+def read_file(core, path):
+    """Return the data in a Prism config file, {} when there is no such file."""
+    data = core.getConfig(configPath=path, allowCache=False)
+    # Prism returns None for a locked or broken file too. Taken for empty, it
+    # would be overwritten.
+    if data is None and os.path.exists(path):
+        raise AssetError(f"This file could not be read:\n{path}")
+    return data or {}
 
 
 def dependents(core, entities):
@@ -273,9 +283,7 @@ def check_closed(core, entity):
     """Raise AssetError when the scene open in this app is in the entity."""
     scene = core.getCurrentFileName()
     if scene and any(below(scene, f) is not None for f in locations(core, entity)):
-        raise AssetError(
-            'The open scene is in "{}". Close it first.'.format(entity["asset_path"])
-        )
+        raise AssetError('The open scene is in "{}".'.format(entity["asset_path"]))
 
 
 def check_relocation(core, entity, path):

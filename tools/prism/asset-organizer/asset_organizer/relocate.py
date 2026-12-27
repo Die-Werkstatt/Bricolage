@@ -19,6 +19,7 @@ from .project import (
     moved,
     name_of,
     read,
+    read_file,
     renamed,
     with_assets_moved,
 )
@@ -69,7 +70,7 @@ def _update_sidecars(core, changes, folders, paths, names):
             for filename in files:
                 if filename.endswith(ending):
                     file = os.path.join(root, filename)
-                    data = core.getConfig(configPath=file, allowCache=False)
+                    data = read_file(core, file)
                     result = with_assets_moved(repointed(data, folders, names), *paths)
                     if result != data:
                         changes.write(file, result)

@@ -62,7 +62,7 @@ class Prism_AssetOrganizer:
         if not accepted or new == old:
             return False
         if "/" in new or "\\" in new:
-            raise AssetError("A name cannot contain a slash. Use Move instead.")
+            raise AssetError("A name cannot contain a slash.")
         path = os.path.join(os.path.dirname(entity["asset_path"]), new)
         check_relocation(self.core, entity, path)
         if not self.confirm(f'Rename "{old}" to "{new}"?', "Rename", [entity]):
@@ -91,7 +91,9 @@ class Prism_AssetOrganizer:
             check_relocation(self.core, entity, path)
         names = ", ".join(name_of(entity) for entity, _ in targets)
         question = 'Move {} to "{}"?'.format(names, folder or "/")
-        if not targets or not self.confirm(question, "Move", entities):
+        if not targets or not self.confirm(
+            question, "Move", [entity for entity, _ in targets]
+        ):
             return False
         with Changes(self.core) as changes:
             for entity, path in targets:

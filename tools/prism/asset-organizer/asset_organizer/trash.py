@@ -61,7 +61,7 @@ def delete(core, changes, entity):
     record = {
         "type": entity["type"],
         "asset_path": path,
-        "deleted": time.strftime("%Y-%m-%d %H:%M", now),
+        "deleted": time.strftime("%Y-%m-%d %H:%M:%S", now),
         "assets": inside,
         "info": {name: info[name] for name in names if name in info},
         "details": {name: details[name] for name in names if name in details},

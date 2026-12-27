@@ -79,7 +79,10 @@ class Core:
 
     def getConfig(self, config=None, configPath=None, allowCache=True):
         path = configPath or self.getConfigPath(config)
-        return json.loads(Path(path).read_text()) if os.path.exists(path) else None
+        try:
+            return json.loads(Path(path).read_text())
+        except (OSError, ValueError):
+            return None
 
     def setConfig(self, configPath, data, updateNestedData):
         os.makedirs(os.path.dirname(configPath), exist_ok=True)
@@ -239,7 +242,7 @@ def test_move_creates_the_folder(core):
     assert "Car" in core.getConfig("assetinfo")
 
 
-def test_slotrename_keeps_asset_names(core):
+def test_folder_rename_keeps_asset_names(core):
     add_scene(core, asset("Props/Props"), "Rig")
     relocate(core, folder("Props"), "Kit")
     info = core.getConfig(
@@ -281,7 +284,7 @@ def test_relocation_refused(core, path, message):
 
 def test_rename_refused_for_open_scene(core):
     core.scene = os.path.join(core.assetPath, "Props/Car/Scenefiles/Carpet/x.hip")
-    with pytest.raises(project.AssetError, match="Close it first"):
+    with pytest.raises(project.AssetError, match="The open scene is in"):
         relocate(core, asset("Props/Car"), "Props/Truck")
 
 
@@ -346,6 +349,17 @@ def test_restore_refused_when_path_is_taken(core):
     [(slot, record)] = trash.trashed(core)
     with pytest.raises(project.AssetError, match="already exists"):
         trash.restore(core, slot, record)
+    assert len(trash.trashed(core)) == 1
+
+
+@pytest.mark.parametrize("config", ["assetinfo", "omit"])
+def test_unreadable_file_is_never_overwritten(core, config):
+    delete(core, asset("Props/Car"))
+    [(slot, record)] = trash.trashed(core)
+    Path(core.getConfigPath(config)).write_text('{"Bob": {"descr')
+    with pytest.raises(project.AssetError, match="could not be read"):
+        trash.restore(core, slot, record)
+    assert Path(core.getConfigPath(config)).read_text() == '{"Bob": {"descr'
     assert len(trash.trashed(core)) == 1
 
 

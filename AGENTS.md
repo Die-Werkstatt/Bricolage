@@ -49,9 +49,9 @@ How each host loads a tool:
   `ComfyUI/custom_nodes/`. Custom nodes are not on the Comfy Registry:
   `comfy node publish` packs the whole repo it runs in
   ([Comfy docs](https://docs.comfy.org/registry/publishing)).
-- `prism`: a Prism plugin: one `<Name>.py` holding class `Prism_<Name>`, or
-  the folder Prism's Create Plugin dialog makes
-  ([Prism docs](https://prism-pipeline.com/docs/latest/development/developingPlugins)).
+- `prism`: a Prism plugin: one `<Name>.py` holding class `Prism_<Name>`, its
+  other modules in a package beside it, or the folder Prism's Create Plugin
+  dialog makes ([Prism docs](https://prism-pipeline.com/docs/latest/development/developingPlugins)).
 - `standalone`: a script that runs outside any host.
 
 A new host gets a line here and its folder name in `HOSTS` in
