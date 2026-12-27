@@ -11,14 +11,15 @@
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/about.js"></script>
 <script type="module" src="/main.js"></script>
+<script type="module" src="/shelf.js"></script>
 </head>
 <body>
   <div class="page">
-    <header class="wrap top">
-      <span class="wordmark">Bricolage</span>
-      <a href="https://github.com/Die-Werkstatt/Bricolage">Source</a>
-    </header>
-    <main class="wrap">
+    <header class="wrap front">
+      <div class="top">
+        <span class="wordmark">Bricolage</span>
+        <a href="https://github.com/Die-Werkstatt/Bricolage">Source</a>
+      </div>
       <div class="intro">
         <h1>Take what you need</h1>
         <p>Small tools for 3D work</p>
@@ -31,7 +32,13 @@
           <label class="way"><input type="radio" name="way" value="hub" disabled>Bricolage Hub<span class="status">Planned</span></label>
         </div>
       </fieldset>
-      <div class="tools">
+      <nav class="tabs" aria-label="Software">
+        <a href="#comfyui">ComfyUI</a>
+        <a href="#prism">Prism</a>
+      </nav>
+    </header>
+    <main>
+      <section class="wrap shelf" id="comfyui" aria-label="ComfyUI">
         <article data-tool="comfyui/previs">
           <div class="rail">
             <div class="hanger">
@@ -174,6 +181,97 @@
             </div>
           </dialog>
         </article>
+        <article data-tool="comfyui/video-depth">
+          <div class="rail">
+            <div class="hanger">
+              <svg viewBox="0 -10 402 372" aria-hidden="true">
+                <g class="place">
+                  <path d="M170 58V28a19 19 0 0 1 38 0v30h-9V28a10 10 0 0 0-20 0v30Z M14 62H378V104H14Z M378 77H402V89H378Z M14 62H28V28L60 62H92V286H78L40 150L14 128Z M226 50H262L294 18V50H318V118H298L240 286H226Z"/>
+                </g>
+              </svg>
+              <svg viewBox="0 -10 402 372" aria-hidden="true">
+                <g class="tool">
+                  <path d="M170 58V28a19 19 0 0 1 38 0v30h-9V28a10 10 0 0 0-20 0v30Z M14 62H378V104H14Z M378 77H402V89H378Z" class="ink"/>
+                  <path d="M100 104V88M112 104V94M124 104V94M136 104V88M148 104V94M160 104V94M172 104V88M184 104V94M196 104V94M208 104V88M220 104V94" class="cut"/>
+                  <path d="M14 62H28V28L60 62H92V286H78L40 150L14 128Z" class="ink"/>
+                  <path d="M226 50H262L294 18V50H318V118H298L240 286H226Z" class="signal"/>
+                  <path d="M238 66H306V100H238Z" class="ink"/>
+                  <path d="M242 70H257V96H242Z" class="ground"/>
+                  <path d="M257 70H272V96H257Z" class="light"/>
+                  <path d="M272 70H287V96H272Z" class="dark"/>
+                  <g class="number">
+                    <circle cx="73" cy="200" r="14"/><text x="73" y="206">1</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="244" cy="206" r="14"/><text x="244" y="212">2</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="306" cy="66" r="14"/><text x="306" y="72">3</text>
+                  </g>
+                  <g class="number">
+                    <circle cx="136" cy="76" r="14"/><text x="136" y="82">4</text>
+                  </g>
+                </g>
+              </svg>
+              <div class="hook"></div>
+            </div>
+          </div>
+          <div class="facts">
+            <div>
+              <h2>Video Depth</h2>
+              <p class="host">For ComfyUI 0.50 or later</p>
+              <p class="about">Makes the depth map of a video.</p>
+              <div class="actions">
+                <span class="status">Coming soon</span>
+                <button type="button" class="text" data-opens="about-depth" aria-haspopup="dialog" aria-label="Learn more about Video Depth">Learn more</button>
+              </div>
+            </div>
+            <ol class="parts">
+              <li>Near limit</li>
+              <li>Far limit</li>
+              <li>Grey video</li>
+              <li>EXR sequence</li>
+            </ol>
+          </div>
+          <dialog class="more" id="about-depth" aria-labelledby="about-depth-name" closedby="any">
+            <div class="sheet">
+              <form method="dialog"><button class="text">Close</button></form>
+              <div>
+                <h2 id="about-depth-name">Video Depth</h2>
+                <p class="host">For ComfyUI 0.50 or later</p>
+                <p class="about">Save the depth as a grey video for mattes, fog and blur, or as an EXR sequence to project the clip into 3D. It needs no custom nodes.</p>
+                <h3 class="needs">Model to download</h3>
+                <dl class="files">
+                  <div><dt>Depth Anything 3 Metric</dt><dd>1.34 GB</dd></div>
+                </dl>
+              </div>
+              <figure data-depth>
+                <svg class="graph" viewBox="0 0 1240 412" role="img" aria-label="A clip of a truck in front of mountains, and its depth in greys.">
+                  <g class="node">
+                    <path d="M0 0H604V412H0Z"/>
+                    <text x="16" y="50">Video</text>
+                    <g transform="translate(16 72) scale(2)"><path d="M0 0H286V161H0Z" class="signal"/><circle cx="214" cy="62" r="34" class="ground"/><path d="M0 126L46 84 78 104 128 58 176 104 204 88 286 126Z" class="ink"/><path d="M0 126H286V161H0Z" class="ground"/><path d="M0 140H286V161H0Z" class="ground"/><path d="M84 68h70v52h-70Z M158 84h20l14 18v18h-34Z" class="ground"/><path d="M104 120a11 11 0 1 0 .1 0Z M150 120a11 11 0 1 0 .1 0Z M176 120a11 11 0 1 0 .1 0Z" class="ink"/></g>
+                  </g>
+                  <g class="node" transform="translate(636 0)">
+                    <path d="M0 0H604V412H0Z"/>
+                    <text x="16" y="50">Depth</text>
+                    <g transform="translate(16 72) scale(2)"><path d="M0 0H286V161H0Z" data-distance="9"/><circle cx="214" cy="62" r="34" data-distance="9"/><path d="M0 126L46 84 78 104 128 58 176 104 204 88 286 126Z" data-distance="6"/><path d="M0 126H286V161H0Z" data-distance="4"/><path d="M0 140H286V161H0Z" data-distance="2.5"/><path d="M84 68h70v52h-70Z M158 84h20l14 18v18h-34Z" data-distance="3"/><path d="M104 120a11 11 0 1 0 .1 0Z M150 120a11 11 0 1 0 .1 0Z M176 120a11 11 0 1 0 .1 0Z" data-distance="3"/></g>
+                  </g>
+                </svg>
+                <div class="limits">
+                  <label>Near <input type="range" min="0" max="5" step="0.5" value="2" data-near><output>2</output></label>
+                  <label>Far <input type="range" min="5.5" max="12" step="0.5" value="9.5" data-far><output>9.5</output></label>
+                </div>
+                <figcaption>A drawn example. White is near, black is far.</figcaption>
+              </figure>
+              <div class="actions">
+                <span class="status">Coming soon</span>
+              </div>
+            </div>
+          </dialog>
+        </article>
+      </section>
+      <section class="wrap shelf" id="prism" aria-label="Prism">
         <article data-tool="prism/asset-organizer">
           <div class="rail">
             <div class="hanger">
@@ -269,7 +367,7 @@
             </div>
           </dialog>
         </article>
-      </div>
+      </section>
     </main>
     <footer>
       <div class="wrap">

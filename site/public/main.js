@@ -6,6 +6,10 @@ const DRAWINGS = {
     hook: [189, 19],
     outline: [[12, 88], [170, 9], [208, 9], [362, 34], [362, 202], [108, 300], [54, 300], [12, 148]],
   },
+  "comfyui/video-depth": {
+    hook: [189, 19],
+    outline: [[14, 62], [28, 28], [170, 9], [208, 9], [294, 18], [402, 77], [378, 104], [240, 286], [78, 286], [14, 128]],
+  },
   "prism/asset-organizer": {
     hook: [190, -25],
     outline: [[0, 134], [171, -35], [209, -35], [292, 98], [402, 270], [364, 297], [306, 318], [0, 168]],
@@ -28,7 +32,7 @@ let last = 0;
 let owed = 0;
 let size = "";
 let room = { left: 0, right: 0, floor: 0 };
-let fits = false;
+let scrolled = 0;
 let said = 0;
 
 function say(text) {
@@ -44,9 +48,7 @@ function announce(name) {
 /** Reads where the tools hang on the page and puts every one on its hook, except those taken. */
 function hang() {
   size = `${page.offsetWidth} ${page.offsetHeight}`;
-  // Without a page to scroll, a finger can pull a tool in any direction.
-  fits = page.offsetHeight <= innerHeight;
-  page.classList.toggle("fits", fits);
+  scrolled = scrollY;
   room = { left: 0, right: page.offsetWidth, floor: footer.getBoundingClientRect().top + scrollY };
   const missing = tools.filter(({ state }) => state === "leaving" || state === "taken").map(({ hanger }) => hanger);
   tools = [...document.querySelectorAll("[data-tool]")].map((article) => {
@@ -75,6 +77,7 @@ function hang() {
 
 function show(hanger, state) {
   hanger.classList.toggle("off", state !== "hung");
+  hanger.classList.toggle("loose", ["held", "falling", "leaving"].includes(state));
   hanger.classList.toggle("held", state === "held");
   hanger.classList.toggle("taken", state === "taken");
 }
@@ -113,7 +116,7 @@ function advance(tool) {
   const touching = step(body, tool.state === "leaving" ? { ...room, floor: Infinity } : room, tool.state === "held" ? 5 : 1.4);
   if (touching) tool.landed += STEP;
   if (tool.state === "falling" && (tool.landed > 0.8 || tool.time > 2.4)) goHome(tool);
-  if (tool.state === "leaving" && body.y > page.offsetHeight + tool.hanger.offsetWidth) become(tool, "taken");
+  if (tool.state === "leaving" && body.y > scrollY + innerHeight + tool.hanger.offsetWidth) become(tool, "taken");
   if (tool.state !== "returning") return;
   const { grip } = body;
   grip.pull = Math.min(IN_HAND, TO_HOOK + tool.time * 12);
@@ -157,6 +160,20 @@ function wayUnder(x, y) {
   });
 }
 
+/** The shelves scroll past a loose tool, which stays where it is on the screen. */
+function scroll() {
+  const way = scrollY - scrolled;
+  scrolled = scrollY;
+  room.floor = footer.getBoundingClientRect().top + scrollY;
+  for (const { hanger, body } of tools) {
+    if (!hanger.classList.contains("loose")) continue;
+    body.y += way;
+    if (!body.grip) continue;
+    body.grip.y += way;
+    body.grip.target.y += way;
+  }
+}
+
 /** The tool under the pointer. While it hangs, the gaps between its parts count too. */
 function toolAt(target) {
   const part = target.closest?.(".tool, .hanger:not(.off) .place");
@@ -189,7 +206,7 @@ function move(event) {
   const dx = Math.abs(hand.x - from.x);
   const dy = Math.abs(hand.y - from.y);
   if (tool.state !== "held") {
-    const scrolling = !fits && event.pointerType === "touch" && dy > dx;
+    const scrolling = event.pointerType === "touch" && dy > dx;
     if (scrolling || Math.hypot(dx, dy) < 5) return;
     page.setPointerCapture(event.pointerId);
     hold(tool.body, { x: from.x + scrollX, y: from.y + scrollY }, IN_HAND);
@@ -242,6 +259,7 @@ function start() {
   page.addEventListener("pointercancel", up);
   // Selected text reaches across the tools, and the browser would drag a picture of it instead of the tool.
   page.addEventListener("dragstart", (event) => hand && event.preventDefault());
+  addEventListener("scroll", scroll);
   new ResizeObserver(() => {
     if (size === `${page.offsetWidth} ${page.offsetHeight}`) return;
     hang();

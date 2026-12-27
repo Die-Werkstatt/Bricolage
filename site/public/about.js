@@ -1,4 +1,5 @@
-// The "Learn more" pop-ups, and the project in one of them that shows what Asset Organizer does.
+// The "Learn more" pop-ups, the project that shows what Asset Organizer does and the clip that shows what
+// Video Depth does.
 const TYPING = 45; // ms per letter
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -67,3 +68,18 @@ for (const button of buttons) {
   });
 }
 arrange();
+
+const clip = document.querySelector("[data-depth]");
+const near = clip.querySelector("[data-near]");
+const far = clip.querySelector("[data-far]");
+
+/** The greys of the workflow: white at the near limit, black at the far one, the same steps in between. */
+function shade() {
+  for (const limit of [near, far]) limit.nextElementSibling.textContent = limit.value;
+  for (const part of clip.querySelectorAll("[data-distance]")) {
+    const white = Math.max(0, Math.min(1, (far.value - part.dataset.distance) / (far.value - near.value)));
+    part.style.fill = `rgb(${Array(3).fill(Math.round(white * 255))})`;
+  }
+}
+clip.addEventListener("input", shade);
+shade();
