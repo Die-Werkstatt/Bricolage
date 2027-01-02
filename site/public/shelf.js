@@ -1,4 +1,5 @@
 // The shelves, one per software, that scroll between the front of the page and the footer.
+const scroller = document.body;
 const front = document.querySelector(".front");
 const footer = document.querySelector("footer");
 const tabs = [...document.querySelectorAll(".tabs a")];
@@ -8,7 +9,7 @@ let shown = 0;
 let next = 0;
 
 function measure() {
-  const { style } = document.documentElement;
+  const { style } = scroller;
   style.setProperty("--front", `${front.offsetHeight}px`);
   style.setProperty("--back", `${footer.offsetHeight}px`);
   // Snapping with the heights guessed in the style sheet would leave the page between two shelves.
@@ -32,7 +33,7 @@ function show(index) {
 /** One notch of a mouse wheel is one shelf, and quick notches add up. On its own, snapping swallows a single notch. */
 function turn(event) {
   const notched = event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL || (event.wheelDeltaY && event.wheelDeltaY % 120 === 0);
-  const snaps = getComputedStyle(document.documentElement).scrollSnapType !== "none";
+  const snaps = getComputedStyle(scroller).scrollSnapType !== "none";
   if (!snaps || !notched || event.ctrlKey || event.shiftKey || !event.deltaY || document.querySelector("dialog[open]")) return;
   event.preventDefault();
   show(next + Math.sign(event.deltaY));
@@ -41,12 +42,16 @@ function turn(event) {
 const sizes = new ResizeObserver(measure);
 sizes.observe(front);
 sizes.observe(footer);
-mark();
 measure();
+// A browser restores where the document was scrolled after a reload, but not the body.
+shelves.find((shelf) => `#${shelf.id}` === location.hash)?.scrollIntoView();
+mark();
+// Firefox sends the arrow and page keys to the body only once it has the focus.
+scroller.focus({ preventScroll: true });
 tabs.forEach((tab, index) => tab.addEventListener("click", (event) => {
   event.preventDefault();
   show(index);
 }));
-addEventListener("scroll", mark);
-addEventListener("scrollend", () => (next = shown));
+scroller.addEventListener("scroll", mark);
+scroller.addEventListener("scrollend", () => (next = shown));
 addEventListener("wheel", turn, { passive: false });

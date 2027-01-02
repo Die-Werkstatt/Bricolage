@@ -32,10 +32,15 @@ a:hover { color: var(--signal-deep); }
 a:focus-visible, button:focus-visible, .limits input:focus-visible, .way:has(:focus-visible) { outline: 3px solid var(--signal-deep); outline-offset: 3px; }
 h1, h2, h3, legend, .wordmark, .button, .menu button, .label, .way, .parts li::before { font-family: "Barlow Condensed", sans-serif; font-weight: 600; }
 
+/* A phone that hides its address bar while the page scrolls must not change the height of the shelves
+   under the finger. So the body scrolls instead of the document, which keeps the bar in most browsers,
+   and both are as high as the window with the bar showing (svh). */
+html { overflow: hidden; }
 /* The shelves scroll between the front and the footer, which stay. The tabs stand in for the scroll bar.
    shelf.js measures --front and --back, then switches the snapping on. */
-html { --front: 20rem; --back: 3rem; scroll-snap-type: var(--snap, none); scroll-padding-block: var(--front) var(--back); scrollbar-width: none; }
-html:has(dialog[open]) { overflow: hidden; }
+body { --front: 20rem; --back: 3rem; height: 100svh; overflow-y: auto; overscroll-behavior: none; scroll-snap-type: var(--snap, none); scroll-padding-block: var(--front) var(--back); scrollbar-width: none; }
+body:focus { outline: none; }
+body:has(dialog[open]) { overflow: hidden; }
 /* The tools fly past the edges of their column, but never widen the page. */
 .page { overflow: clip; }
 .wrap { width: 100%; max-width: 78rem; margin: 0 auto; padding-inline: 1.3rem; }
@@ -77,7 +82,7 @@ legend { margin-bottom: 0.4rem; padding: 0; font-size: 1.4rem; line-height: 1.45
 .tabs a::after { content: ""; position: absolute; inset: -0.6rem -0.2rem; }
 .tabs a[aria-current="true"] { background: var(--signal); color: var(--ink); }
 
-.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; min-height: calc(100dvh - var(--front) - var(--back)); scroll-snap-align: start; }
+.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; min-height: calc(100svh - var(--front) - var(--back)); scroll-snap-align: start; }
 .shelf article { display: grid; grid-template: minmax(17rem, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
 .rail { position: relative; container-type: size; }
 .rail::before { content: ""; position: absolute; inset: 0 -100vw auto; height: 0.75rem; background: var(--signal); }
@@ -252,7 +257,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 
 /* A phone on its side has no room for a front that stays: there the whole page scrolls. */
 @media (max-height: 559px) {
-  html { scroll-snap-type: none; scroll-padding-block: 0; }
+  body { scroll-snap-type: none; scroll-padding-block: 0; }
   .front, footer { position: relative; }
   .shelf { min-height: 0; }
 }
