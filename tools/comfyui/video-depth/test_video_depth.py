@@ -37,5 +37,13 @@ def test_both_saves_get_the_steady_distance():
     assert node["widgets_values"][1:] == ["exr", "32-bit float", "linear"]
     grey = ("GLSLShader", "Distance to grey")
     assert source(*grey, "images.image0")["title"] == "Back to distance"
-    assert source(*grey, "floats.u_float0")["title"] == "Near"
-    assert source(*grey, "floats.u_float1")["title"] == "Far"
+
+
+def test_grey_range_comes_from_the_whole_clip():
+    # A range per frame would pump. The repeated range is the same for every frame.
+    grey = ("GLSLShader", "Distance to grey")
+    assert source(*grey, "images.image1")["title"] == "Same for all"
+    assert source("RepeatImageBatch", "Same for all", "image")["title"] == "Nearest and farthest"
+    nearest = ("GLSLShader", "Nearest and farthest")
+    assert source(*nearest, "images.image0")["type"] == "ImageGrid"
+    assert source("ImageGrid", "All frames in one picture", "images")["type"] == "VideoDeflicker"

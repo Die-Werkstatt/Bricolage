@@ -17,12 +17,13 @@ Select a save node and press Ctrl+B to switch it on or off. Windows' own player
 [cannot play ProRes](https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/supported-codecs);
 Resolve [can](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_Supported_Codec_List.pdf).
 
-- **Near and Far.** The video turns this range of distances into white to
-  black, the same for every frame. What is closer than Near is flat white, what
-  is beyond Far is flat black. Changing them does not estimate the depth again.
+- **Near and far.** In the video the nearest thing in the clip is white and the
+  farthest black, the same for every frame. After a run, the "Near, far" node
+  shows the two distances as its first two numbers.
 - **Distances.** The numbers are proportional to metres, not metres: Depth
   Anything 3 needs the focal length for that
-  ([DA3 FAQ](https://github.com/ByteDance-Seed/Depth-Anything-3#-faq)).
+  ([DA3 FAQ](https://github.com/ByteDance-Seed/Depth-Anything-3#-faq)). Another
+  Resolution gives other numbers for the same shot.
 - **Resolution.** The size the model works at, in steps of 14. Higher finds
   finer edges and needs more memory.
 - **Length.** Every frame of the clip is in memory at once. Cut the clip to
@@ -59,13 +60,29 @@ the adjustment, far things do not.
 | | Plane at Z | Bias | Scale |
 |---|---|---|---|
 | EXR | -1.5, or minus the subject's distance | the same number | -1 |
-| Video | minus Far | 0 | Far minus Near |
+| Video | minus far | 0 | far minus near |
 
 Through that camera the video looks unchanged; from any other camera it has
 depth. Distances are slightly off towards the edges of the picture, less for
 things close to the plane. Where a near object covers a far one, the surface
 stretches between them. To read a distance off the EXR, use the viewer's Color
 Inspector subview.
+
+## Shots that work and shots that do not
+
+One clip each, 24 frames of 1280x720 at Resolution 1008:
+
+| Shot | Depth |
+|---|---|
+| Tree branches in fog | Trunks, branches and layers of fog are right. Fine twigs and leaves melt into patches. |
+| Flying hair | The body and the mass of hair are right. Single strands are missing. |
+| Wine glass | One solid surface. Nothing behind it is seen through it. |
+| Mirror | Nearly flat, just behind the frame. The reflection does not get its own distance. |
+| Breaking wave | A smooth slope. The spray is missing. |
+| Water splash, blurred background | Patches without a clear shape. |
+
+At Resolution 1512 the gaps between twigs get a little cleaner, hair hardly
+changes and spray is still missing, for 3.5 to 5 times the time.
 
 ## Models
 
@@ -88,5 +105,4 @@ Between two frames a still pixel changed by 0.65 % before Remove flicker and by
 faint trail. Over the 5 seconds the room still drifts about 9 % further away.
 
 On 4 CPU cores the depth took 35 minutes and Remove flicker 15. It has not been
-tried on a GPU. The depth ran inside ComfyUI; the later steps ran on its result
-with the workflow's own nodes, outside the server.
+tried on a GPU.
