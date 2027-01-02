@@ -33,6 +33,22 @@ Resolve [can](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolv
   in the video. If the depth still flickers, raise its threshold. If moving
   things leave trails, lower it. Ctrl+B turns it off.
 
+## Flat area
+
+Spray, mirrors and glass often come out at the wrong depth. This puts an area
+you paint at one distance, in the video and in the EXR files:
+
+1. Load a still of the clip into "Painted frame".
+2. Right-click the node, pick Open in Mask Editor, paint over the area and save.
+3. Set "Flat distance": 0 is the nearest thing in the clip, 1 the farthest.
+4. Select "Make it flat" and press Ctrl+B.
+
+After the first run, a new mask or distance does not estimate the depth again.
+The painted area stays in place for the whole clip. For a mask that moves, make
+a black and white video as long as the clip, white where it should be flat. Add
+Load Video, Get Video Components and Convert Image to Mask, and connect the
+last one to the mask input of "Make it flat".
+
 ## In DaVinci Resolve
 
 The steps are from the
@@ -82,7 +98,8 @@ One clip each, 24 frames of 1280x720 at Resolution 1008:
 | Water splash, blurred background | Patches without a clear shape. |
 
 At Resolution 1512 the gaps between twigs get a little cleaner, hair hardly
-changes and spray is still missing, for 3.5 to 5 times the time.
+changes and spray is still missing, for 3.5 to 5 times the time. For the mirror and
+the spray, use a flat area.
 
 ## Models
 

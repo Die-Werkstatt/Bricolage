@@ -32,11 +32,13 @@ def test_flicker_is_removed_from_unscaled_depth():
 
 def test_both_saves_get_the_steady_distance():
     save = ("SaveImageAdvanced", "Save EXR sequence")
-    assert source(*save, "images")["title"] == "Back to distance"
+    flat = ("ImageCompositeMasked", "Make it flat")
+    assert source(*flat, "destination")["title"] == "Back to distance"
+    assert source(*save, "images")["title"] == "Make it flat"
     (node,) = [n for n in WORKFLOW["nodes"] if n["type"] == save[0]]
     assert node["widgets_values"][1:] == ["exr", "32-bit float", "linear"]
     grey = ("GLSLShader", "Distance to grey")
-    assert source(*grey, "images.image0")["title"] == "Back to distance"
+    assert source(*grey, "images.image0")["title"] == "Make it flat"
 
 
 def test_grey_range_comes_from_the_whole_clip():
@@ -47,3 +49,12 @@ def test_grey_range_comes_from_the_whole_clip():
     nearest = ("GLSLShader", "Nearest and farthest")
     assert source(*nearest, "images.image0")["type"] == "ImageGrid"
     assert source("ImageGrid", "All frames in one picture", "images")["type"] == "VideoDeflicker"
+
+
+def test_flat_area_is_off_and_uses_the_painted_mask():
+    flat = ("ImageCompositeMasked", "Make it flat")
+    (node,) = [n for n in WORKFLOW["nodes"] if n["type"] == flat[0]]
+    assert node["mode"] == 4  # bypassed: the first image input passes through
+    assert node["inputs"][0]["name"] == "destination"
+    assert source(*flat, "mask")["title"] == "Painted frame"
+    assert source(*flat, "source")["title"] == "To the clip's distances"

@@ -1,8 +1,8 @@
 {
-  "id": "0395072f-17b0-4b42-bc32-806b6ad18918",
+  "id": "846f6230-dbfe-41d6-9861-d0c67ff2933c",
   "revision": 0,
-  "last_node_id": 19,
-  "last_link_id": 21,
+  "last_node_id": 23,
+  "last_link_id": 26,
   "nodes": [
     {
       "id": 1,
@@ -23,10 +23,10 @@
       "outputs": [],
       "title": "How to use",
       "widgets_values": [
-        "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Pick how to save. Save as video is on, Save as EXR is off. To switch one on or off, select its save node and press Ctrl+B.\n3. Run. The files are in ComfyUI/output/video-depth/.\n\nVideo: one grey ProRes clip, white is near. For mattes, fog, blur and simple 3D. The nearest thing in the clip is white, the farthest black. Open it in Resolve: Windows' own player can't play ProRes.\n\nEXR: one 32-bit file per frame with the distance, small is near. For projecting the video into 3D in Fusion. The README has the values.\n\nRemove flicker: still flickers, raise threshold. Moving things leave trails, lower it. Ctrl+B turns it off.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
+        "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Pick how to save. Save as video is on, Save as EXR is off. To switch one on or off, select its save node and press Ctrl+B.\n3. Run. The files are in ComfyUI/output/video-depth/.\n\nVideo: one grey ProRes clip, white is near. For mattes, fog, blur and simple 3D. The nearest thing in the clip is white, the farthest black. Open it in Resolve: Windows' own player can't play ProRes.\n\nEXR: one 32-bit file per frame with the distance, small is near. For projecting the video into 3D in Fusion. The README has the values.\n\nFlat area: for spray, mirrors and glass, where the depth comes out wrong. Load a still of the clip into Painted frame, right-click it, Open in Mask Editor, paint the area and save. Set Flat distance: 0 is the nearest thing in the clip, 1 the farthest. Switch on Make it flat with Ctrl+B.\n\nRemove flicker: still flickers, raise threshold. Moving things leave trails, lower it. Ctrl+B turns it off.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
       ],
       "widgets_values_named": {
-        "text": "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Pick how to save. Save as video is on, Save as EXR is off. To switch one on or off, select its save node and press Ctrl+B.\n3. Run. The files are in ComfyUI/output/video-depth/.\n\nVideo: one grey ProRes clip, white is near. For mattes, fog, blur and simple 3D. The nearest thing in the clip is white, the farthest black. Open it in Resolve: Windows' own player can't play ProRes.\n\nEXR: one 32-bit file per frame with the distance, small is near. For projecting the video into 3D in Fusion. The README has the values.\n\nRemove flicker: still flickers, raise threshold. Moving things leave trails, lower it. Ctrl+B turns it off.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
+        "text": "1. Video: pick the clip, already cut to the shot. All frames are held in memory at once.\n2. Pick how to save. Save as video is on, Save as EXR is off. To switch one on or off, select its save node and press Ctrl+B.\n3. Run. The files are in ComfyUI/output/video-depth/.\n\nVideo: one grey ProRes clip, white is near. For mattes, fog, blur and simple 3D. The nearest thing in the clip is white, the farthest black. Open it in Resolve: Windows' own player can't play ProRes.\n\nEXR: one 32-bit file per frame with the distance, small is near. For projecting the video into 3D in Fusion. The README has the values.\n\nFlat area: for spray, mirrors and glass, where the depth comes out wrong. Load a still of the clip into Painted frame, right-click it, Open in Mask Editor, paint the area and save. Set Flat distance: 0 is the nearest thing in the clip, 1 the farthest. Switch on Make it flat with Ctrl+B.\n\nRemove flicker: still flickers, raise threshold. Moving things leave trails, lower it. Ctrl+B turns it off.\n\nSoft edges: raise resolution in Estimate depth (steps of 14). Out of memory: lower it."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -125,7 +125,7 @@
           "name": "fps",
           "type": "FLOAT",
           "links": [
-            20
+            25
           ]
         },
         {
@@ -613,8 +613,8 @@
           "type": "IMAGE",
           "links": [
             9,
-            12,
-            15
+            15,
+            18
           ]
         }
       ],
@@ -739,8 +739,7 @@
           "name": "IMAGE0",
           "type": "IMAGE",
           "links": [
-            10,
-            11
+            10
           ]
         },
         {
@@ -794,7 +793,7 @@
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 12
+          "link": 15
         },
         {
           "localized_name": "columns",
@@ -839,7 +838,7 @@
           "name": "images",
           "type": "IMAGE",
           "links": [
-            13
+            16
           ]
         }
       ],
@@ -920,7 +919,7 @@
           "localized_name": "image0",
           "name": "images.image0",
           "type": "IMAGE",
-          "link": 13
+          "link": 16
         },
         {
           "localized_name": "image1",
@@ -984,8 +983,9 @@
           "name": "IMAGE0",
           "type": "IMAGE",
           "links": [
-            14,
-            16
+            17,
+            19,
+            22
           ]
         },
         {
@@ -1043,7 +1043,7 @@
           "localized_name": "source",
           "name": "source",
           "type": "*",
-          "link": 14
+          "link": 17
         }
       ],
       "outputs": [
@@ -1080,7 +1080,7 @@
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 15
+          "link": 18
         }
       ],
       "outputs": [
@@ -1101,7 +1101,7 @@
           "name": "batch_size",
           "type": "INT",
           "links": [
-            17
+            20
           ]
         }
       ],
@@ -1129,7 +1129,7 @@
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 16
+          "link": 19
         },
         {
           "localized_name": "amount",
@@ -1138,7 +1138,7 @@
           "widget": {
             "name": "amount"
           },
-          "link": 17
+          "link": 20
         }
       ],
       "outputs": [
@@ -1147,7 +1147,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            18
+            21
           ]
         }
       ],
@@ -1163,7 +1163,7 @@
       "id": 16,
       "type": "GLSLShader",
       "pos": [
-        2600,
+        3060,
         60
       ],
       "size": [
@@ -1204,14 +1204,14 @@
           "localized_name": "image0",
           "name": "images.image0",
           "type": "IMAGE",
-          "link": 11
+          "link": 14
         },
         {
           "localized_name": "image1",
           "name": "images.image1",
           "shape": 7,
           "type": "IMAGE",
-          "link": 18
+          "link": 21
         },
         {
           "localized_name": "image2",
@@ -1275,7 +1275,7 @@
           "name": "IMAGE0",
           "type": "IMAGE",
           "links": [
-            19
+            24
           ]
         },
         {
@@ -1309,9 +1309,367 @@
     },
     {
       "id": 17,
-      "type": "CreateVideo",
+      "type": "LoadImage",
+      "pos": [
+        1740,
+        790
+      ],
+      "size": [
+        340,
+        440
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "Painted frame",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 18,
+      "type": "PrimitiveFloat",
+      "pos": [
+        2140,
+        790
+      ],
+      "size": [
+        380,
+        80
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "Flat distance, 0 near to 1 far",
+      "widgets_values": [
+        0.5
+      ],
+      "widgets_values_named": {
+        "value": 0.5
+      }
+    },
+    {
+      "id": 19,
+      "type": "GLSLShader",
+      "pos": [
+        2140,
+        920
+      ],
+      "size": [
+        380,
+        330
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "localized_name": "fragment_shader",
+          "name": "fragment_shader",
+          "type": "STRING",
+          "widget": {
+            "name": "fragment_shader"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "size_mode",
+          "name": "size_mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "size_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "size_mode.width",
+          "type": "INT",
+          "widget": {
+            "name": "size_mode.width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "size_mode.height",
+          "type": "INT",
+          "widget": {
+            "name": "size_mode.height"
+          },
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "image0",
+          "name": "images.image0",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "localized_name": "image1",
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_float0",
+          "name": "floats.u_float0",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 23
+        },
+        {
+          "localized_name": "u_float1",
+          "name": "floats.u_float1",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_int0",
+          "name": "ints.u_int0",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_bool0",
+          "name": "bools.u_bool0",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "u_curve0",
+          "name": "curves.u_curve0",
+          "shape": 7,
+          "type": "CURVE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE0",
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "localized_name": "IMAGE1",
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "IMAGE2",
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "IMAGE3",
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "To the clip's distances",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\n\nuniform sampler2D u_image0; // Red: the nearest distance in the clip. Green: the farthest.\nuniform float u_float0; // 0 is the nearest, 1 the farthest\n\nout vec4 fragColor;\n\nvoid main() {\n    vec2 range = texture(u_image0, vec2(0.5)).rg;\n    fragColor = vec4(vec3(mix(range.r, range.g, u_float0)), 1.0);\n}",
+        "custom",
+        1,
+        1
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\n\nuniform sampler2D u_image0; // Red: the nearest distance in the clip. Green: the farthest.\nuniform float u_float0; // 0 is the nearest, 1 the farthest\n\nout vec4 fragColor;\n\nvoid main() {\n    vec2 range = texture(u_image0, vec2(0.5)).rg;\n    fragColor = vec4(vec3(mix(range.r, range.g, u_float0)), 1.0);\n}",
+        "size_mode": "custom",
+        "size_mode.width": 1,
+        "size_mode.height": 1
+      }
+    },
+    {
+      "id": 20,
+      "type": "ImageCompositeMasked",
       "pos": [
         2600,
+        790
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "localized_name": "destination",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resize_source",
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "resize_source"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13,
+            14
+          ]
+        }
+      ],
+      "title": "Make it flat",
+      "widgets_values": [
+        0,
+        0,
+        true
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": true
+      }
+    },
+    {
+      "id": 21,
+      "type": "CreateVideo",
+      "pos": [
+        3060,
         340
       ],
       "size": [
@@ -1319,7 +1677,7 @@
         174
       ],
       "flags": {},
-      "order": 16,
+      "order": 20,
       "mode": 0,
       "properties": {
         "Node name for S&R": "CreateVideo"
@@ -1329,7 +1687,7 @@
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 19
+          "link": 24
         },
         {
           "localized_name": "fps",
@@ -1338,7 +1696,7 @@
           "widget": {
             "name": "fps"
           },
-          "link": 20
+          "link": 25
         },
         {
           "localized_name": "audio",
@@ -1394,7 +1752,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            21
+            26
           ]
         }
       ],
@@ -1415,10 +1773,10 @@
       }
     },
     {
-      "id": 18,
+      "id": 22,
       "type": "SaveVideo",
       "pos": [
-        2600,
+        3060,
         570
       ],
       "size": [
@@ -1426,7 +1784,7 @@
         140
       ],
       "flags": {},
-      "order": 17,
+      "order": 21,
       "mode": 0,
       "properties": {},
       "inputs": [
@@ -1434,7 +1792,7 @@
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 21
+          "link": 26
         },
         {
           "localized_name": "filename_prefix",
@@ -1497,18 +1855,18 @@
       }
     },
     {
-      "id": 19,
+      "id": 23,
       "type": "SaveImageAdvanced",
       "pos": [
-        1740,
-        790
+        3060,
+        850
       ],
       "size": [
-        780,
+        380,
         170
       ],
       "flags": {},
-      "order": 18,
+      "order": 22,
       "mode": 4,
       "properties": {},
       "inputs": [
@@ -1516,7 +1874,7 @@
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 10
+          "link": 13
         },
         {
           "localized_name": "filename_prefix",
@@ -1655,12 +2013,36 @@
       10,
       10,
       0,
-      19,
+      20,
       0,
       "IMAGE"
     ],
     [
+      11,
+      19,
+      0,
+      20,
+      1,
+      "IMAGE"
+    ],
+    [
       12,
+      17,
+      1,
+      20,
+      5,
+      "MASK"
+    ],
+    [
+      13,
+      20,
+      0,
+      23,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
       9,
       0,
       11,
@@ -1668,7 +2050,7 @@
       "IMAGE"
     ],
     [
-      13,
+      16,
       11,
       0,
       12,
@@ -1676,7 +2058,7 @@
       "IMAGE"
     ],
     [
-      14,
+      17,
       12,
       0,
       13,
@@ -1684,7 +2066,7 @@
       "IMAGE"
     ],
     [
-      15,
+      18,
       9,
       0,
       14,
@@ -1692,7 +2074,7 @@
       "IMAGE"
     ],
     [
-      16,
+      19,
       12,
       0,
       15,
@@ -1700,7 +2082,7 @@
       "IMAGE"
     ],
     [
-      17,
+      20,
       14,
       2,
       15,
@@ -1708,15 +2090,15 @@
       "INT"
     ],
     [
-      11,
-      10,
+      14,
+      20,
       0,
       16,
       3,
       "IMAGE"
     ],
     [
-      18,
+      21,
       15,
       0,
       16,
@@ -1724,26 +2106,42 @@
       "IMAGE"
     ],
     [
+      22,
+      12,
+      0,
       19,
+      5,
+      "IMAGE"
+    ],
+    [
+      23,
+      18,
+      0,
+      19,
+      8,
+      "FLOAT"
+    ],
+    [
+      24,
       16,
       0,
-      17,
+      21,
       0,
       "IMAGE"
     ],
     [
-      20,
+      25,
       3,
       2,
-      17,
+      21,
       1,
       "FLOAT"
     ],
     [
+      26,
       21,
-      17,
       0,
-      18,
+      22,
       0,
       "VIDEO"
     ]
@@ -1801,7 +2199,7 @@
       "id": 5,
       "title": "Save as video",
       "bounding": [
-        2580,
+        3040,
         -20,
         420,
         750
@@ -1813,10 +2211,22 @@
       "id": 6,
       "title": "Save as EXR",
       "bounding": [
+        3040,
+        770,
+        420,
+        270
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Flat area",
+      "bounding": [
         1720,
         710,
-        820,
-        270
+        1280,
+        560
       ],
       "color": "#3f789e",
       "flags": {}
