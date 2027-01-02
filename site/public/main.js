@@ -18,6 +18,7 @@ const DRAWINGS = {
 const IN_HAND = 40; // how fast a tool follows: the pointer, its hook
 const TO_HOOK = 9;
 
+const scroller = document.body;
 const page = document.querySelector(".page");
 const footer = document.querySelector("footer");
 const legend = document.querySelector("legend");
@@ -56,14 +57,14 @@ function hang() {
     const box = svg.getBoundingClientRect();
     const view = svg.viewBox.baseVal;
     const scale = box.width / view.width;
-    const at = ([x, y]) => ({ x: box.left + x * scale, y: box.top + scrollY + (y - view.y) * scale });
+    const at = ([x, y]) => ({ x: box.left + x * scale, y: box.top + scroller.scrollTop + (y - view.y) * scale });
     const { hook, outline } = DRAWINGS[article.dataset.tool];
     const body = makeTool(at(hook), outline.map(at));
-    const pivot = `${hook[0]} ${view.y + (body.home.y - box.top - scrollY) / scale}`;
+    const pivot = `${hook[0]} ${view.y + (body.home.y - box.top - scroller.scrollTop) / scale}`;
     const state = missing.includes(hanger) ? "taken" : "hung";
     show(hanger, state);
     hanger.style.setProperty("--left", `${box.left}px`);
-    hanger.style.setProperty("--top", `${box.top + scrollY}px`);
+    hanger.style.setProperty("--top", `${box.top + scroller.scrollTop}px`);
     hanger.style.setProperty("--width", `${box.width}px`);
     return {
       hanger, body, scale, pivot,
@@ -87,7 +88,7 @@ function show(hanger, state) {
 /** Off its hook, a tool is fixed to the window. Moving it along with the scrolling in here would come
     a frame late, because the browser scrolls without waiting for scripts. */
 function become(tool, state) {
-  const way = ((state === "hung") - (tool.state === "hung")) * scrollY;
+  const way = ((state === "hung") - (tool.state === "hung")) * scroller.scrollTop;
   const { body } = tool;
   for (const point of [body, body.grip, body.grip?.target]) if (point) point.y += way;
   Object.assign(tool, { state, time: 0, landed: 0 });
@@ -103,14 +104,14 @@ function drop(tool) {
 function goHome(tool) {
   const { body, hook } = tool;
   hold(body, place(body, { x: hook.x - body.home.x, y: hook.y - body.home.y }), TO_HOOK);
-  body.grip.target = { x: hook.x, y: hook.y - scrollY };
+  body.grip.target = { x: hook.x, y: hook.y - scroller.scrollTop };
   become(tool, "returning");
 }
 
 /** The hook moves with its shelf, the hand on the window. */
 function aim(tool) {
   const { grip } = tool.body;
-  if (tool.state === "returning") grip.target.y = tool.hook.y - scrollY;
+  if (tool.state === "returning") grip.target.y = tool.hook.y - scroller.scrollTop;
   if (tool.state !== "held") return;
   // A tool in the hand stops at the edges of the window and above the footer.
   const { left, right, top, floor } = reach(tool.body);
