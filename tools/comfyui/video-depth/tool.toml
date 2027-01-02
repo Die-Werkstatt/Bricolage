@@ -1,0 +1,2 @@
+version = "0.1.0"
+summary = "A video's depth map, saved as a grey video or an EXR sequence, for DaVinci Resolve"
